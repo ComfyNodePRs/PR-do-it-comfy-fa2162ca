@@ -74,6 +74,11 @@ class Routes(AioHTTPTestCase):
         try:
             self.assertEqual((await self.rpc("ping")).status, 401)
             self.assertEqual((await self.rpc("ping", headers={"Authorization": "Bearer t0k"})).status, 200)
+            self.assertEqual((await self.rpc("ping", headers={"X-API-Key": "t0k"})).status, 200)
+            self.assertEqual((await self.rpc("ping", headers={"X-API-Key": "nope"})).status, 401)
+            body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "ping"})
+            res = await self.client.post("/harness/mcp?key=t0k", data=body, headers={"Content-Type": "application/json"})
+            self.assertEqual(res.status, 200)
         finally:
             del os.environ["HARNESS_TOKEN"]
 

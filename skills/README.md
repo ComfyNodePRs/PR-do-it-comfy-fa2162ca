@@ -1,4 +1,4 @@
-# Skills
+# Skills `ᕦ(ò‿ó)ᕤ`
 
 Creative playbooks for agents that drive Harness for ComfyUI. Each folder holds one `SKILL.md`
 in the Agent Skills format. They use only the six harness tools (`find`, `describe`, `prepare`,

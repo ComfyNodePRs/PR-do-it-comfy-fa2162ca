@@ -41,12 +41,14 @@ def origin_allowed(origin: str | None, host: str | None) -> bool:
     return (o.hostname or "") in LOCAL_HOSTS and (urlparse(f"//{host}").hostname or "") in LOCAL_HOSTS
 
 
-def token_ok(header: str | None) -> bool:
+def token_ok(header: str | None, *others: str | None) -> bool:
+    """`header` is Authorization (Bearer). `others` are the fallbacks some agents need: a custom header
+    (X-API-Key, X-Harness-Token) or, for clients that take only a URL, the `?key=` query value."""
     token = os.environ.get("HARNESS_TOKEN")
     if not token:
         return True
-    given = (header or "").removeprefix("Bearer ").strip()
-    return hmac.compare_digest(given.encode(), token.encode())
+    given = [(header or "").removeprefix("Bearer ").strip(), *((o or "").strip() for o in others)]
+    return any(g and hmac.compare_digest(g.encode(), token.encode()) for g in given)
 
 
 def setup(prompt_server=None) -> Harness:
@@ -67,7 +69,12 @@ def setup(prompt_server=None) -> Harness:
     def guard(request):
         if not origin_allowed(request.headers.get("Origin"), request.host):
             return web.json_response({"error": "Cross-site requests are refused"}, status=403)
-        if not token_ok(request.headers.get("Authorization")):
+        if not token_ok(
+            request.headers.get("Authorization"),
+            request.headers.get("X-API-Key"),
+            request.headers.get("X-Harness-Token"),
+            request.query.get("key"),
+        ):
             return web.json_response({"error": "Missing or wrong bearer token (HARNESS_TOKEN)"}, status=401)
         return None
 

@@ -1,14 +1,23 @@
-# Publishes docs/ to GitHub Pages. Turn Pages on first (Settings > Pages > Source: GitHub Actions),
-# then run this from the Actions tab. Add a push trigger here once it works.
+# Publishes docs/ to GitHub Pages.
+# Once: make the repo public (or use a plan with private Pages), then Settings > Pages > Source: GitHub Actions.
+# After that every push to main that touches docs/ deploys, and you can run it by hand from the Actions tab.
 name: pages
 on:
+  push:
+    branches: [main]
+    paths: ['docs/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
 jobs:
   deploy:
+    # A private repo on a free plan has no Pages: skip quietly instead of failing every push.
+    if: github.event_name == 'workflow_dispatch' || github.event.repository.private == false
     runs-on: ubuntu-latest
     environment:
       name: github-pages

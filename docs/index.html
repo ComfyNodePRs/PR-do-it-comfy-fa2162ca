@@ -201,6 +201,14 @@ dialog.peek::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(4px)}
 footer{padding:48px 0 64px;color:var(--mute);font-size:14.5px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;align-items:flex-start}
 footer p{max-width:620px}
+
+/* Watch: the stage-show GIFs */
+.watch{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px;margin-top:32px}
+.watch figure{margin:0;display:grid;gap:10px;align-content:start}
+.watch img{width:100%;height:auto;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px var(--line,#e5e5e5),0 18px 40px -24px rgb(0 0 0 / .25)}
+.watch figcaption{display:grid;gap:2px;font-size:14px;color:var(--mute,#525252);line-height:1.4}
+.watch figcaption b{color:var(--ink,#0a0a0a);font-size:15px}
+a.surface{color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
@@ -215,7 +223,7 @@ footer p{max-width:620px}
 <nav>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Harness for ComfyUI, home"><span class="eyes" aria-hidden="true"><span class="eye"></span><span class="eye"></span></span><span class="word">harness</span></a>
-    <div class="links"><a href="#make">What it makes</a><a href="#surfaces">Surfaces</a><a href="#how">How it works</a><a href="#recipes">Recipes</a><a href="#install">Install</a><a href="duet/">In Duet</a></div>
+    <div class="links"><a href="#make">What it makes</a><a href="#surfaces">Surfaces</a><a href="#how">How it works</a><a href="#recipes">Recipes</a><a href="#install">Install</a><a href="#watch">Watch</a><a href="connect/">Connect an agent</a></div>
     <a class="key" href="https://github.com/saitec/comfyui-harness">GitHub</a>
   </div>
 </nav>
@@ -228,7 +236,7 @@ footer p{max-width:620px}
       <p class="lede">The terminal, the chat window, your editor, the ComfyUI canvas: whatever your agent lives in becomes a full creative studio. It picks a GPU-tested recipe, fills in the inputs and hands back the files. Nobody needs one more app.</p>
       <div class="cta">
         <a class="key" href="#install">Install in a minute</a>
-        <a class="key flat" href="#make">See what it makes</a>
+        <a class="key flat" href="connect/">Connect Claude, Grok Bot or Muse</a>
       </div>
       <div class="term" aria-label="Example agent session">
         <button class="copy" data-copy="claude mcp add --transport http comfyui http://127.0.0.1:8188/harness/mcp">Copy</button>
@@ -266,6 +274,31 @@ footer p{max-width:620px}
   </div>
 </div>
 
+<section id="watch">
+  <div class="wrap">
+    <p class="eyebrow">Watch it work</p>
+    <h2>Fifteen short films of the harness.</h2>
+    <p class="lede">Each one is a single beat: setting it up in a cloud agent, finding a recipe, asking before a download, rendering, and recovering when a run fails.</p>
+    <div class="watch">
+      <figure><img src="stages/connect-every.gif" alt="One server, every agent: Claude, Grok Bot and Muse calling the same find tool." loading="lazy" width="500" height="640"><figcaption><b>One server, every agent</b>Claude, Grok Bot and Muse calling the same find tool.</figcaption></figure>
+      <figure><img src="stages/connect-serve.gif" alt="A safe public address: Token, Caddy, tunnel: only /harness/mcp gets through." loading="lazy" width="500" height="640"><figcaption><b>A safe public address</b>Token, Caddy, tunnel: only /harness/mcp gets through.</figcaption></figure>
+      <figure><img src="stages/connect-claude.gif" alt="Claude: a custom connector: The address, and the token as a request header." loading="lazy" width="500" height="640"><figcaption><b>Claude: a custom connector</b>The address, and the token as a request header.</figcaption></figure>
+      <figure><img src="stages/connect-grok.gif" alt="Grok Bot: ask, then approve: The approval card, then six tools." loading="lazy" width="500" height="640"><figcaption><b>Grok Bot: ask, then approve</b>The approval card, then six tools.</figcaption></figure>
+      <figure><img src="stages/connect-muse.gif" alt="Muse: Connectors: URL, then the key in Muse’s own prompt." loading="lazy" width="500" height="640"><figcaption><b>Muse: Connectors</b>URL, then the key in Muse’s own prompt.</figcaption></figure>
+      <figure><img src="stages/duet-first.gif" alt="Duet texts first: New photos in Drive, and an offer." loading="lazy" width="500" height="640"><figcaption><b>Duet texts first</b>New photos in Drive, and an offer.</figcaption></figure>
+      <figure><img src="stages/duet-find.gif" alt="It picks what fits: Recipes checked against your GPU." loading="lazy" width="500" height="640"><figcaption><b>It picks what fits</b>Recipes checked against your GPU.</figcaption></figure>
+      <figure><img src="stages/duet-prepare.gif" alt="It asks before downloads: 35.6 GB, listed, then fetched." loading="lazy" width="500" height="640"><figcaption><b>It asks before downloads</b>35.6 GB, listed, then fetched.</figcaption></figure>
+      <figure><img src="stages/duet-presets.gif" alt="Pick a shot by name: 497 presets, as pictures." loading="lazy" width="500" height="640"><figcaption><b>Pick a shot by name</b>497 presets, as pictures.</figcaption></figure>
+      <figure><img src="stages/duet-run.gif" alt="Render and watch: Queued, rendering, done." loading="lazy" width="500" height="640"><figcaption><b>Render and watch</b>Queued, rendering, done.</figcaption></figure>
+      <figure><img src="stages/grid-snap.gif" alt="On the model’s grid: 7.3 s becomes 117 frames; 21:9 becomes 1280×544." loading="lazy" width="500" height="640"><figcaption><b>On the model’s grid</b>7.3 s becomes 117 frames; 21:9 becomes 1280×544.</figcaption></figure>
+      <figure><img src="stages/recover.gif" alt="It recovers: Out of memory, then a smaller run that works." loading="lazy" width="500" height="640"><figcaption><b>It recovers</b>Out of memory, then a smaller run that works.</figcaption></figure>
+      <figure><img src="stages/duet-gallery.gif" alt="A whole launch: Every tile is a preset." loading="lazy" width="500" height="640"><figcaption><b>A whole launch</b>Every tile is a preset.</figcaption></figure>
+      <figure><img src="stages/duet-surfaces.gif" alt="Every surface: The same calls from a terminal." loading="lazy" width="500" height="640"><figcaption><b>Every surface</b>The same calls from a terminal.</figcaption></figure>
+      <figure><img src="stages/duet-brief.gif" alt="The morning brief: What your GPU made overnight." loading="lazy" width="500" height="640"><figcaption><b>The morning brief</b>What your GPU made overnight.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section id="surfaces">
   <div class="wrap">
     <p class="eyebrow">One harness, every surface</p>
@@ -278,6 +311,7 @@ footer p{max-width:620px}
       <div class="surface"><div class="bar"><i></i><i></i><i></i><b>codex</b></div><div class="body"><h3>Codex and other agents</h3><p>The stdio server runs anywhere uv does, and talks to any ComfyUI on your network.</p><div class="say"><b>&gt;</b> run(preset: "effect-sand-storm", …)</div></div></div>
       <div class="surface"><div class="bar"><i></i><i></i><i></i><b>comfyui</b></div><div class="body"><h3>The ComfyUI canvas</h3><p>A sidebar panel shows the MCP URL, every recipe and its models, and opens any card on the canvas.</p><div class="say"><b>&gt;</b> Open on canvas</div></div></div>
       <div class="surface"><div class="bar"><i></i><i></i><i></i><b>shell</b></div><div class="body"><h3>Scripts and CI</h3><p>The same tools as commands. Batch a catalogue overnight, or render assets in a build.</p><div class="say"><b>$</b> comfyui-harness run --preset motion-dolly-in image=shot.jpg</div></div></div>
+      <a class="surface" href="connect/"><div class="bar"><i></i><i></i><i></i><b>cloud</b></div><div class="body"><h3>Claude, Duet, Grok Bot, Muse</h3><p>Cloud agents reach your GPU through a tunnel, with only the harness let through. The setup page writes every step for you.</p><div class="say"><b>&gt;</b> Connect an agent →</div></div></a>
     </div>
   </div>
 </section>

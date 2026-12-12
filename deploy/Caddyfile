@@ -1,0 +1,17 @@
+# Put this in front of ComfyUI before you tunnel it to the internet.
+# Only the harness gets through: /harness/mcp (the MCP server, which checks
+# HARNESS_TOKEN) and /harness/status. Everything else, ComfyUI's own UI and
+# /prompt API included, answers 404.
+#
+#   caddy run --config deploy/Caddyfile
+#   cloudflared tunnel --url http://localhost:8190
+
+:8190 {
+	@harness path /harness/mcp /harness/status
+	handle @harness {
+		reverse_proxy 127.0.0.1:8188
+	}
+	handle {
+		respond "Not here" 404
+	}
+}

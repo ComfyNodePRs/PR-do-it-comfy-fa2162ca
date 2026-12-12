@@ -1,0 +1,199 @@
+/* The connect page: the Duet page's ground plus the configurator. */
+
+.pg-bar__link {
+  margin-left: auto;
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.pg-bar__link + .pg-key { margin-left: 0; }
+
+.pg-cta {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  margin-top: 28px;
+  padding: 0 22px 5px;
+  border-radius: 14px;
+  background: #0a0a0a;
+  box-shadow: inset 0 -5px 0 0 #3a3a3a;
+  color: #fff;
+  font: 800 16px/1 var(--head);
+  text-decoration: none;
+}
+
+.pg-scene--cf {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  padding-top: 120px;
+  padding-bottom: 96px;
+}
+
+.pg-scene--cf .pg-copy { position: sticky; top: 120px; }
+
+/* Configurator */
+.cf {
+  display: grid;
+  gap: 18px;
+  padding: 22px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -30px rgb(0 0 0 / 0.25);
+}
+
+.cf-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 14px;
+  background: #f4f4f4;
+}
+
+.cf-tabs button {
+  flex: 1 1 auto;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--mute);
+  font: 650 14px/1 inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.cf-tabs button[aria-selected='true'] {
+  background: var(--y);
+  box-shadow: inset 0 -3px 0 0 var(--edge);
+  color: #0a0a0a;
+}
+
+.cf-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.cf-fields label {
+  display: grid;
+  gap: 6px;
+  color: var(--mute);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.cf-fields input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: 500 15px/1 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.cf-fields input:focus { outline: 2px solid var(--y); outline-offset: 1px; border-color: var(--edge); }
+
+.cf-token { display: flex; gap: 6px; }
+.cf-token input { flex: 1; min-width: 0; }
+
+.cf-key {
+  flex: none;
+  height: 44px;
+  padding: 0 14px 3px;
+  border: 0;
+  border-radius: 10px;
+  background: #0a0a0a;
+  box-shadow: inset 0 -4px 0 0 #3a3a3a;
+  color: #fff;
+  font: 800 14px/1 var(--head);
+  cursor: pointer;
+}
+
+.cf-warn {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff1f0;
+  color: #a1261b;
+  font-size: 14px;
+}
+
+.cf-step {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.cf-step > b {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #0a0a0a;
+  color: var(--y);
+  font: 800 14px/1 var(--head);
+}
+
+.cf-step--serve > b { background: var(--y); color: #0a0a0a; }
+
+.cf-step p {
+  margin: 4px 0 8px;
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+.cf-code {
+  position: relative;
+  border-radius: 12px;
+  background: #0d0d0d;
+}
+
+.cf-code pre {
+  margin: 0;
+  padding: 14px 84px 14px 14px;
+  overflow-x: auto;
+  color: #e5e5e5;
+  font: 500 13px/1.6 'JetBrains Mono', ui-monospace, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cf-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  height: 32px;
+  padding: 0 12px 3px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--y);
+  box-shadow: inset 0 -3px 0 0 var(--edge);
+  color: #0a0a0a;
+  font: 800 13px/1 var(--head);
+  cursor: pointer;
+}
+
+.cf-note {
+  margin: 0;
+  color: var(--mute);
+  font-size: 13.5px;
+}
+
+@media (max-width: 860px) {
+  .pg-scene--cf { grid-template-columns: minmax(0, 1fr); padding-top: 80px; }
+  .pg-scene--cf .pg-copy { position: static; }
+  .pg-bar__link { display: none; }
+  .pg-bar__link + .pg-key { margin-left: auto; }
+  .cf { padding: 14px; }
+  .cf-fields { grid-template-columns: minmax(0, 1fr); }
+  .cf-tabs button { min-height: 44px; }
+}

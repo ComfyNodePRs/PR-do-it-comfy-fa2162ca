@@ -38,6 +38,7 @@ def main() -> None:
     L: list[str] = []
     L.append('<p align="center"><img src="docs/banner.png" alt="Harness for ComfyUI" width="100%"></p>\n')
     L.append("# What you can make\n")
+    L.append('<p align="center"><code>(ﾉ◕ヮ◕)ﾉ✧  one picture in, a whole launch out  ✧ヽ(◕ヮ◕ヽ)</code></p>\n')
     L.append(
         "Every picture on this page is a real render: Fuobe made each preview on ComfyUI, on one GPU, "
         "and the harness ships the same graphs. Ask your agent for any of them by name.\n")
@@ -50,7 +51,8 @@ def main() -> None:
              "[Apps](#apps) · [Before and after](#before-and-after) · [FX tools](#fx-tools) · "
              "[Film looks](#film-looks) · [Templates](#templates) · [Stills](#stills)\n")
     L.append("> Moving tiles are short loops of the preset's own clip. A preset marked *needs glue* uses a "
-             "recipe the harness can't fill in alone yet; see the README.\n")
+             "recipe the harness can't fill in alone yet; see the README. To watch an agent make these, see "
+             "[Watch it work](README.md#watch).\n")
 
     L.append("## Reels\n")
     L.append(grid([img(s["src"], f'Showcase reel: {s["id"]}', 420) + f'<br><b>{s["id"].replace("-", " ").title()}</b>'

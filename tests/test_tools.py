@@ -195,6 +195,11 @@ class Guard(unittest.TestCase):
             self.assertFalse(token_ok(None))
             self.assertFalse(token_ok("Bearer wrong"))
             self.assertTrue(token_ok("Bearer s3cret"))
+            # Fallbacks for agents that can't send Authorization: a custom header or ?key=
+            self.assertTrue(token_ok(None, "s3cret"))
+            self.assertTrue(token_ok(None, None, None, "s3cret"))
+            self.assertFalse(token_ok(None, "wrong", "", None))
+            self.assertFalse(token_ok("", ""))
         finally:
             del os.environ["HARNESS_TOKEN"]
 

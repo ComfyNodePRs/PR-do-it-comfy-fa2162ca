@@ -2,6 +2,8 @@
 
 # What you can make
 
+<p align="center"><code>(ﾉ◕ヮ◕)ﾉ✧  one picture in, a whole launch out  ✧ヽ(◕ヮ◕ヽ)</code></p>
+
 Every picture on this page is a real render: Fuobe made each preview on ComfyUI, on one GPU, and the harness ships the same graphs. Ask your agent for any of them by name.
 
 ```text
@@ -13,7 +15,7 @@ Every picture on this page is a real render: Fuobe made each preview on ComfyUI,
 
 Jump to: [Reels](#reels) · [Camera motions](#camera-motions) · [Effects](#effects) · [Apps](#apps) · [Before and after](#before-and-after) · [FX tools](#fx-tools) · [Film looks](#film-looks) · [Templates](#templates) · [Stills](#stills)
 
-> Moving tiles are short loops of the preset's own clip. A preset marked *needs glue* uses a recipe the harness can't fill in alone yet; see the README.
+> Moving tiles are short loops of the preset's own clip. A preset marked *needs glue* uses a recipe the harness can't fill in alone yet; see the README. To watch an agent make these, see [Watch it work](README.md#watch).
 
 ## Reels
 

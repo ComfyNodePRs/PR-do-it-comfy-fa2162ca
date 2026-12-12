@@ -19,9 +19,10 @@ ComfyUI, under the MIT licence (Copyright (c) 2026 workingprototype and the Fuob
 
 ## Stageshow (MIT)
 
-`docs/duet/` is built with the React kit from [Stageshow](https://github.com/benjitaylor/skills) (MIT, Copyright (c)
-2026 Benji Taylor; the licence ships as `docs/duet/LICENSE-stageshow.txt`). Its product photos and clips are Fuobe renders, as above. Claude Duet is Anthropic's product; the page
-is a concept, not made or endorsed by Anthropic.
+`docs/duet/`, `docs/connect/` and the GIFs in `docs/stages/` are built with the React kit from [Stageshow](https://github.com/benjitaylor/skills) (MIT, Copyright (c)
+2026 Benji Taylor; the licence ships as `docs/duet/LICENSE-stageshow.txt`). Its product photos and clips are Fuobe renders, as above. Claude and Claude Duet are Anthropic's, Grok Bot is xAI's
+and Muse is Meta's. Their screens are drawn plainly, without logos, from public docs; the pages are not made or
+endorsed by any of them.
 
 ## Workflow sources
 
