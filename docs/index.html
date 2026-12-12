@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Do It Comfy</title>
-<meta name="description" content="Every interface is a harness now. Your agent drives ComfyUI: 284 GPU-tested recipes, 497 presets, six MCP tools. No new UI.">
+<meta name="description" content="Nobody needs another app. Tell your agent what you want, and ComfyUI makes it.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="critters/cat-disc-64.png" type="image/png">
 <link rel="apple-touch-icon" href="critters/cat-disc-180.png">
 <meta property="og:image" content="banner.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Bowlby+One&family=JetBrains+Mono:wght@400;600&family=Geist:wght@400;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:light-dark(#fff,#0a0a0a); --ink:light-dark(#0a0a0a,#fafafa); --mute:light-dark(#525252,#a3a3a3);
   --card:light-dark(#fafafa,#171717); --line:light-dark(#e5e5e5,#262626);
-  --y:#fecc15; --edge:#af8705; --red:#f28b82; --redd:#b5463c; --cream:#f4ead5;
+  --y:#fecc15; --edge:#af8705; --red:#f28b82; --green:light-dark(#15803d,#4ade80);
   --head:"Bricolage Grotesque",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
   color-scheme:light dark;
 }
@@ -25,128 +25,71 @@ body{background:var(--bg);color:var(--ink);font:500 16.5px/1.55 "SF Pro Text",-a
 a{color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.04;letter-spacing:-.015em}
-h1{font-size:clamp(44px,7vw,84px)}
-h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:14px}
-h3{font-size:22px;margin-bottom:6px}
-p.lede{font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:620px}
-.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
-code,kbd,pre{font-family:var(--mono)}
-section{padding:96px 0}
+h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.02;letter-spacing:-.02em}
+h1{font-size:clamp(52px,8.4vw,104px)}
+h2{font-size:clamp(34px,4.6vw,56px)}
+h3{font-size:24px}
+em{font-style:normal;background:var(--y);color:#0a0a0a;padding:0 .12em;border-radius:12px;box-shadow:inset 0 -6px 0 0 var(--edge);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+code,pre{font-family:var(--mono)}
+section{padding:104px 0}
 
-/* logo: Purl the clay cat in a Sloosh-yellow disc, then the wordmark */
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
 .logo img{width:34px;height:34px;display:block}
 .word{font:800 22px/1 var(--head);letter-spacing:-.02em}
 
-/* buttons */
-.key{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:12px;
-  background:var(--y);color:#0a0a0a;font:700 16px/1 var(--head);text-decoration:none;cursor:pointer;
-  box-shadow:inset 0 -5px 0 0 var(--edge);padding-bottom:5px;transition:transform .12s}
+.key{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px 5px;border:0;border-radius:14px;
+  background:var(--y);color:#0a0a0a;font:700 17px/1 var(--head);text-decoration:none;cursor:pointer;
+  box-shadow:inset 0 -5px 0 0 var(--edge);transition:transform .12s}
 .key:hover{transform:translateY(-2px)} .key:active{transform:translateY(1px);box-shadow:inset 0 -2px 0 0 var(--edge)}
-.key.ink{background:var(--ink);color:var(--bg);box-shadow:inset 0 -5px 0 0 light-dark(#404040,#a3a3a3)}
 .key.flat{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);padding-bottom:0}
 .chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:5px 12px;font:600 13px/1.2 var(--mono);background:var(--card);border:1px solid var(--line)}
 .chip.y{background:var(--y);color:#0a0a0a;border-color:var(--edge)}
 
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:24px;height:68px}
+nav .wrap{display:flex;align-items:center;gap:22px;height:68px}
 nav .links{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px}
 nav .links a{text-decoration:none;color:var(--mute)} nav .links a:hover{color:var(--ink)}
 nav .key{min-height:40px;font-size:14px}
 @media (max-width:760px){nav .links{display:none} nav .key{margin-left:auto}}
 
 /* hero */
-.hero{padding:72px 0 80px;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
-.hero h1 em{font-style:normal;background:var(--y);color:#0a0a0a;padding:0 .12em;border-radius:12px;box-shadow:inset 0 -6px 0 0 var(--edge);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.hero .wrap>*,.step,.tool{min-width:0}
-.hero .lede{margin:22px 0 30px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.stage{max-width:340px;margin:0 auto}}
-
-.term{background:#0d0d0d;color:#e5e5e5;border-radius:16px;padding:18px 20px;font:400 14px/1.7 var(--mono);border:1px solid #262626;overflow-x:auto;position:relative}
-.term b{color:var(--y);font-weight:600} .term .ok{color:#4ade80} .term .dim{color:#737373}
-.term pre{white-space:pre;margin:0;font:inherit}
-.copy{position:absolute;top:10px;right:10px;background:#262626;color:#e5e5e5;border:0;border-radius:8px;font:600 12px/1 var(--mono);padding:7px 10px;cursor:pointer}
-.copy:hover{background:#404040}
-
-/* critter stage: Purl the cat, bare on yellow */
+.hero{padding:72px 0 88px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:center}
+.hero .wrap>*{min-width:0}
+.hero p{font-size:clamp(20px,2.3vw,26px);color:var(--mute);margin:24px 0 34px;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.stage{max-width:300px;margin:0 auto}}
 .stage{position:relative;width:100%;aspect-ratio:1;background:var(--y);border-radius:32px;box-shadow:inset 0 -10px 0 0 var(--edge);overflow:hidden}
-.stage .pal{position:absolute;inset:4% 4% 6%;width:auto;height:auto;background:none}
-.stage video{width:100%;height:100%}
+.stage .pal{position:absolute;inset:4% 4% 6%;width:auto;height:auto;background:none!important;border-radius:0!important}
 
-/* one calm clay critter per section, as company */
-.head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
-.pal{width:132px;height:132px;flex:none}
+/* one calm clay critter per section */
+.head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:40px}
+.pal{width:120px;height:120px;flex:none}
 .pal video{width:100%;height:100%;display:block;object-fit:contain}
-.band .pal{background:var(--y);border-radius:50%}
 @media (prefers-color-scheme:dark){.pal{background:var(--y);border-radius:50%}}
-@media (max-width:700px){.head{align-items:start}.pal{width:84px;height:84px}}
-.empty{display:grid;justify-items:center;text-align:center;gap:6px;padding:40px 16px 48px}
-.empty .pal{width:120px;height:120px;margin-bottom:6px}
-.empty h3{margin:0}
-.empty p{color:var(--mute);margin-bottom:10px}
+@media (max-width:700px){.pal{width:80px;height:80px}}
 
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stats div{padding:28px 24px;border-left:1px solid var(--line)} .stats div:first-child{border-left:0}
-.stats b{display:block;font:800 clamp(36px,5vw,56px)/1 var(--head);letter-spacing:-.02em}
-.stats span{color:var(--mute);font-size:15px}
-@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.stats div:nth-child(3){border-left:0}.stats div{border-top:1px solid var(--line)}}
-
-/* diagram */
-.flow{margin-top:36px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px;overflow-x:auto}
-.flow svg{min-width:900px;width:100%;height:auto;display:block}
-
-/* tools */
-.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
-.tool{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
-.tool .n{font:600 13px/1 var(--mono);color:var(--edge);margin-bottom:16px;display:block}
-.tool h3 code{font:800 26px/1 var(--head)}
-.tool p{color:var(--mute);font-size:15.5px}
-.tool pre{margin-top:14px;font:400 12.5px/1.6 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;overflow-x:auto;color:var(--ink)}
-@media (max-width:900px){.tools{grid-template-columns:1fr 1fr}} @media (max-width:600px){.tools{grid-template-columns:1fr}}
-
-/* recipes */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 16px}
-.filter{border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);color:var(--ink);border-radius:12px;padding:7px 12px;font:600 14px/1 var(--mono);cursor:pointer}
-.filter[aria-pressed="true"]{background:var(--y);color:#0a0a0a;border-color:var(--edge)}
-.search{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.search input[type=search]{flex:1;min-width:220px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px;font:500 16px/1 inherit}
-.search input[type=checkbox]{width:20px;height:20px;accent-color:var(--edge)}
-.search label{display:flex;gap:8px;align-items:center;font-weight:600;color:var(--mute);font-size:15px}
-.table{margin-top:16px;border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.table .scroll{max-height:560px;overflow:auto}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{position:sticky;top:0;background:var(--card);text-align:left;font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:14px 16px;border-bottom:1px solid var(--line)}
-td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
-td.num{font-family:var(--mono);font-size:14px;white-space:nowrap}
-td code{font-size:12.5px;color:var(--mute)}
-tr:last-child td{border-bottom:0}
-.st{font:600 12px/1 var(--mono);border-radius:99px;padding:4px 9px;white-space:nowrap}
-.st.ready{background:var(--y);color:#0a0a0a} .st.glue,.st.untested{background:var(--card);color:var(--mute);border:1px solid var(--line)}
-.count{color:var(--mute);font-size:14px;margin-top:10px}
-
-/* install */
-.install{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px}
-.step p{color:var(--mute);font-size:15.5px}
-.step .term{font-size:13px}
-@media (max-width:860px){.install{grid-template-columns:1fr}}
-
-/* dark band */
-.band{background:#0a0a0a;color:#fafafa}
-.band h2{color:var(--y)}
-.band p{color:#a3a3a3;max-width:640px}
-.band .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
-.band .box{background:#171717;border:1px solid #262626;border-radius:20px;padding:24px}
-.band .box h3{color:#fafafa}
-.band .box p{font-size:15.5px}
-@media (max-width:860px){.band .grid{grid-template-columns:1fr}}
+/* the whole idea, in three pictures */
+.idea{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.panel .pic{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:230px}
+.panel h3{display:flex;gap:10px;align-items:center}
+.panel h3 span{flex:none;width:34px;height:34px;border-radius:50%;background:var(--y);color:#0a0a0a;display:grid;place-items:center;font-size:18px;box-shadow:inset 0 -3px 0 0 var(--edge)}
+.idea .arrow{align-self:center;font:800 34px/1 var(--head);color:var(--edge)}
+.photo{width:100%;height:auto;border-radius:14px;display:block;aspect-ratio:4/3;object-fit:cover}
+.bubble{align-self:flex-end;background:var(--y);color:#0a0a0a;font:600 16px/1.35 var(--head);padding:12px 16px;border-radius:18px 18px 4px 18px;max-width:92%}
+.thumbmsg{align-self:flex-end;width:62%;height:auto;border-radius:14px 14px 4px 14px;display:block}
+.pick{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:4px}
+.pick b{font:800 18px/1.15 var(--head)}
+.pick small{font:600 12px/1.3 var(--mono);color:var(--mute)}
+.pick .ok{color:var(--green);font:600 13px/1.3 var(--mono)}
+.pick.dim{opacity:.5}
+.pick.dim .no{color:var(--mute);font:600 13px/1.3 var(--mono)}
+@media (max-width:900px){.idea{grid-template-columns:1fr}.idea .arrow{transform:rotate(90deg);justify-self:center}}
 
 /* marquee of preset loops */
-.reel{overflow:hidden;padding:6px 0 0;display:grid;gap:12px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.reel{overflow:hidden;display:grid;gap:12px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .reel .row{display:flex;gap:12px;width:max-content;animation:slide 90s linear infinite}
 .reel .row.back{animation-direction:reverse;animation-duration:110s}
 .reel:hover .row{animation-play-state:paused}
@@ -156,21 +99,18 @@ tr:last-child td{border-bottom:0}
 @keyframes slide{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.reel .row{animation:none}}
 
-/* surfaces */
-.surfaces{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
-.surface{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.surface .bar{display:flex;gap:6px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);font:600 12px/1 var(--mono);color:var(--mute)}
-.surface .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)} .surface .bar i:first-child{background:var(--y)}
-.surface .bar b{margin-left:6px;font-weight:600}
-.surface .body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.surface p{color:var(--mute);font-size:15.5px}
-.surface .say{font:500 14px/1.5 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:auto}
-.surface .say b{color:var(--edge)}
-@media (max-width:900px){.surfaces{grid-template-columns:1fr 1fr}} @media (max-width:600px){.surfaces{grid-template-columns:1fr}}
+/* where it works */
+.where{display:flex;flex-wrap:wrap;gap:12px}
+.where span{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 20px;border-radius:16px;background:var(--card);border:1px solid var(--line);font:800 20px/1 var(--head)}
+.where span i{width:10px;height:10px;border-radius:50%;background:var(--y);box-shadow:0 0 0 2px var(--edge)}
+.where a.key{min-height:56px}
 
 /* gallery */
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.filter{border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);color:var(--ink);border-radius:12px;padding:7px 12px;font:600 14px/1 var(--mono);cursor:pointer}
+.filter[aria-pressed="true"]{background:var(--y);color:#0a0a0a;border-color:var(--edge)}
 .tabs .filter small{opacity:.65;margin-left:6px}
+.search input{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px;font:500 16px/1 inherit}
 .wall{columns:4 220px;column-gap:14px;margin-top:18px}
 .tile{break-inside:avoid;margin:0 0 14px;display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;color:inherit;font:inherit;padding:0;transition:transform .15s,box-shadow .15s}
 .tile:hover{transform:translateY(-3px);box-shadow:0 10px 0 -4px var(--y),0 10px 0 -2px var(--edge)}
@@ -178,10 +118,10 @@ tr:last-child td{border-bottom:0}
 .tile .cap{display:flex;gap:8px;align-items:baseline;justify-content:space-between;padding:10px 12px 12px}
 .tile .cap b{font:800 16px/1.15 var(--head);letter-spacing:-.01em}
 .tile .cap small{font:600 11px/1.2 var(--mono);color:var(--mute);text-align:right}
-.tile .live{position:absolute}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
 .pair figure{position:relative} .pair figcaption{position:absolute;left:6px;top:6px;background:rgba(10,10,10,.72);color:#fafafa;font:600 10px/1 var(--mono);padding:4px 6px;border-radius:6px;text-transform:uppercase;letter-spacing:.08em}
 .more{display:flex;justify-content:center;margin-top:12px}
+.count{color:var(--mute);font-size:14px;margin-top:10px;text-align:center}
 
 /* preset dialog */
 dialog.peek{margin:auto;max-height:92vh;overflow:auto;border:0;border-radius:24px;padding:0;max-width:min(920px,94vw);width:100%;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
@@ -199,26 +139,43 @@ dialog.peek::backdrop{background:rgba(10,10,10,.6);backdrop-filter:blur(4px)}
 .peek .x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:12px;border:0;background:var(--y);box-shadow:inset 0 -4px 0 0 var(--edge);font:800 18px/1 var(--head);cursor:pointer;color:#0a0a0a}
 @media (max-width:760px){.peek .in{grid-template-columns:1fr}}
 
-footer{padding:48px 0 64px;color:var(--mute);font-size:14.5px;border-top:1px solid var(--line)}
-footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;align-items:flex-start}
-footer p{max-width:620px}
+/* terminal */
+.term{background:#0d0d0d;color:#e5e5e5;border-radius:16px;padding:18px 20px;font:400 14px/1.7 var(--mono);border:1px solid #262626;overflow-x:auto;position:relative}
+.term b{color:var(--y);font-weight:600} .term .dim{color:#737373}
+.term pre{white-space:pre;margin:0;font:inherit}
+.copy{position:absolute;top:10px;right:10px;background:#262626;color:#e5e5e5;border:0;border-radius:8px;font:600 12px/1 var(--mono);padding:7px 10px;cursor:pointer}
+.copy:hover{background:#404040}
 
-/* Watch: the stage-show GIFs */
-.watch{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px;margin-top:32px}
+/* watch */
+.watch{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:18px}
 .watch figure{margin:0;display:grid;gap:10px;align-content:start}
-.watch img{width:100%;height:auto;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px var(--line,#e5e5e5),0 18px 40px -24px rgb(0 0 0 / .25)}
-.watch figcaption{display:grid;gap:2px;font-size:14px;color:var(--mute,#525252);line-height:1.4}
-.watch figcaption b{color:var(--ink,#0a0a0a);font-size:15px}
-a.surface{color:inherit;text-decoration:none}
+.watch img{width:100%;height:auto;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 18px 40px -24px rgb(0 0 0 / .25)}
+.watch figcaption{font:800 17px/1.2 var(--head);text-align:center}
+
+/* numbers */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:30px 24px;border-left:1px solid var(--line);text-align:center} .stats div:first-child{border-left:0}
+.stats b{display:block;font:800 clamp(40px,5.4vw,64px)/1 var(--head);letter-spacing:-.02em}
+.stats span{color:var(--mute);font-size:16px}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.stats div:nth-child(3){border-left:0}.stats div{border-top:1px solid var(--line)}}
+
+/* start */
+.start{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.step .term{font-size:13px}
+.also{margin-top:22px;color:var(--mute);text-align:center}
+@media (max-width:860px){.start{grid-template-columns:1fr}}
+
+footer{padding:40px 0 56px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;align-items:center}
 </style>
 </head>
 <body>
 
-
 <nav>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Do It Comfy, home"><img src="critters/cat-disc-64.png" alt="" width="34" height="34"><span class="word">do it comfy</span></a>
-    <div class="links"><a href="#make">What it makes</a><a href="#surfaces">Surfaces</a><a href="#how">How it works</a><a href="#recipes">Recipes</a><a href="#install">Install</a><a href="#watch">Watch</a><a href="connect/">Connect an agent</a></div>
+    <div class="links"><a href="#make">What it makes</a><a href="#watch">Watch</a><a href="connect/">Connect an agent</a></div>
     <a class="key" href="https://github.com/saitec/do-it-comfy">GitHub</a>
   </div>
 </nav>
@@ -226,20 +183,11 @@ a.surface{color:inherit;text-decoration:none}
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <p class="eyebrow">ComfyUI node pack · MCP server · agent skills</p>
-      <h1>Every interface is <em>a harness</em> now.</h1>
-      <p class="lede">The terminal, the chat window, your editor, the ComfyUI canvas: whatever your agent lives in becomes a full creative studio. It picks a GPU-tested recipe, fills in the inputs and hands back the files. Nobody needs one more app.</p>
+      <h1>Nobody needs <em>another app</em>.</h1>
+      <p>Tell your agent what you want. ComfyUI makes it.</p>
       <div class="cta">
-        <a class="key" href="#install">Install in a minute</a>
-        <a class="key flat" href="connect/">Connect Claude, Grok Bot or Muse</a>
-      </div>
-      <div class="term" aria-label="Example agent session">
-        <button class="copy" data-copy="claude mcp add --transport http comfyui http://127.0.0.1:8188/harness/mcp">Copy</button>
-<pre><span class="dim">$</span> <b>claude mcp add</b> --transport http comfyui http://127.0.0.1:8188/harness/mcp
-<span class="dim">&gt;</span> make a 5 s clip of this photo, slow dolly in
-<span class="dim">  find(does: "i2v", max_vram_gb: 24)</span>
-<span class="dim">  run(preset: "motion-dolly-in", inputs: {image, duration: 5})</span>
-<span class="ok">✓ done</span>  output/harness/wan22-i2v-14b/…_00001_.mp4</pre>
+        <a class="key" href="#start">Get it</a>
+        <a class="key flat" href="#idea">How?</a>
       </div>
     </div>
     <div class="stage">
@@ -248,191 +196,59 @@ a.surface{color:inherit;text-decoration:none}
   </div>
 </header>
 
-<div class="reel" id="reel" aria-label="Preset clips, rendered on ComfyUI"></div>
-
-<div class="wrap" style="margin-top:56px">
-  <div class="stats" id="stats">
-    <div><b data-stat="recipes">284</b><span>ComfyUI recipes</span></div>
-    <div><b data-stat="ready">187</b><span>ready to run from the harness</span></div>
-    <div><b>497</b><span>presets: motions, effects, apps</span></div>
-    <div><b>6</b><span>tools. That's the whole API.</span></div>
-  </div>
-</div>
-
-<section id="watch">
+<section id="idea" style="padding-top:24px">
   <div class="wrap">
     <div class="head">
-      <div>
-      <p class="eyebrow">Watch it work</p>
-      <h2>Fifteen short films of the harness.</h2>
-      <p class="lede">Each one is a single beat: setting it up in a cloud agent, finding a recipe, asking before a download, rendering, and recovering when a run fails.</p>
-      </div>
-      <div class="pal" aria-hidden="true"><video muted loop playsinline preload="none" poster="critters/bird-tilt.webp" data-pal><source src="critters/bird-tilt.mov" type='video/mp4; codecs="hvc1"'><source src="critters/bird-tilt.webm" type="video/webm"></video></div>
-    </div>
-    <div class="watch">
-      <figure><img src="stages/connect-every.gif" alt="One server, every agent: Claude, Grok Bot and Muse calling the same find tool." loading="lazy" width="500" height="640"><figcaption><b>One server, every agent</b>Claude, Grok Bot and Muse calling the same find tool.</figcaption></figure>
-      <figure><img src="stages/connect-serve.gif" alt="A safe public address: Token, Caddy, tunnel: only /harness/mcp gets through." loading="lazy" width="500" height="640"><figcaption><b>A safe public address</b>Token, Caddy, tunnel: only /harness/mcp gets through.</figcaption></figure>
-      <figure><img src="stages/connect-claude.gif" alt="Claude: a custom connector: The address, and the token as a request header." loading="lazy" width="500" height="640"><figcaption><b>Claude: a custom connector</b>The address, and the token as a request header.</figcaption></figure>
-      <figure><img src="stages/connect-grok.gif" alt="Grok Bot: ask, then approve: The approval card, then six tools." loading="lazy" width="500" height="640"><figcaption><b>Grok Bot: ask, then approve</b>The approval card, then six tools.</figcaption></figure>
-      <figure><img src="stages/connect-muse.gif" alt="Muse: Connectors: URL, then the key in Muse’s own prompt." loading="lazy" width="500" height="640"><figcaption><b>Muse: Connectors</b>URL, then the key in Muse’s own prompt.</figcaption></figure>
-      <figure><img src="stages/duet-first.gif" alt="Duet texts first: New photos in Drive, and an offer." loading="lazy" width="500" height="640"><figcaption><b>Duet texts first</b>New photos in Drive, and an offer.</figcaption></figure>
-      <figure><img src="stages/duet-find.gif" alt="It picks what fits: Recipes checked against your GPU." loading="lazy" width="500" height="640"><figcaption><b>It picks what fits</b>Recipes checked against your GPU.</figcaption></figure>
-      <figure><img src="stages/duet-prepare.gif" alt="It asks before downloads: 35.6 GB, listed, then fetched." loading="lazy" width="500" height="640"><figcaption><b>It asks before downloads</b>35.6 GB, listed, then fetched.</figcaption></figure>
-      <figure><img src="stages/duet-presets.gif" alt="Pick a shot by name: 497 presets, as pictures." loading="lazy" width="500" height="640"><figcaption><b>Pick a shot by name</b>497 presets, as pictures.</figcaption></figure>
-      <figure><img src="stages/duet-run.gif" alt="Render and watch: Queued, rendering, done." loading="lazy" width="500" height="640"><figcaption><b>Render and watch</b>Queued, rendering, done.</figcaption></figure>
-      <figure><img src="stages/grid-snap.gif" alt="On the model’s grid: 7.3 s becomes 117 frames; 21:9 becomes 1280×544." loading="lazy" width="500" height="640"><figcaption><b>On the model’s grid</b>7.3 s becomes 117 frames; 21:9 becomes 1280×544.</figcaption></figure>
-      <figure><img src="stages/recover.gif" alt="It recovers: Out of memory, then a smaller run that works." loading="lazy" width="500" height="640"><figcaption><b>It recovers</b>Out of memory, then a smaller run that works.</figcaption></figure>
-      <figure><img src="stages/duet-gallery.gif" alt="A whole launch: Every tile is a preset." loading="lazy" width="500" height="640"><figcaption><b>A whole launch</b>Every tile is a preset.</figcaption></figure>
-      <figure><img src="stages/duet-surfaces.gif" alt="Every surface: The same calls from a terminal." loading="lazy" width="500" height="640"><figcaption><b>Every surface</b>The same calls from a terminal.</figcaption></figure>
-      <figure><img src="stages/duet-brief.gif" alt="The morning brief: What your GPU made overnight." loading="lazy" width="500" height="640"><figcaption><b>The morning brief</b>What your GPU made overnight.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section id="surfaces">
-  <div class="wrap">
-    <div class="head">
-      <div>
-      <p class="eyebrow">One harness, every surface</p>
-      <h2>Your agent is the interface.</h2>
-      <p class="lede">The harness speaks MCP, so any place an agent can work is now a front end for ComfyUI. Same six tools, same recipes, same files on your disk.</p>
-      </div>
-      <div class="pal" aria-hidden="true"><video muted loop playsinline preload="none" poster="critters/dog-wag.webp" data-pal><source src="critters/dog-wag.mov" type='video/mp4; codecs="hvc1"'><source src="critters/dog-wag.webm" type="video/webm"></video></div>
-    </div>
-    <div class="surfaces">
-      <div class="surface"><div class="bar"><i></i><i></i><i></i><b>terminal</b></div><div class="body"><h3>Claude Code</h3><p>A plugin with the MCP server and 23 skills: product shoots, faceless videos, ad sets, thumbnails.</p><div class="say"><b>&gt;</b> shoot this bottle on marble, four angles</div></div></div>
-      <div class="surface"><div class="bar"><i></i><i></i><i></i><b>chat</b></div><div class="body"><h3>Claude Desktop and other MCP apps</h3><p>Add the server to the app's MCP settings. Ask in plain words; the agent finds the recipe and runs it.</p><div class="say"><b>&gt;</b> make my logo a 5 s spinning 3D clip</div></div></div>
-      <div class="surface"><div class="bar"><i></i><i></i><i></i><b>editor</b></div><div class="body"><h3>Cursor, VS Code, Zed</h3><p>Generate the hero image, the app icons and the demo loop without leaving the code.</p><div class="say"><b>&gt;</b> fill public/ with 6 hero shots for this page</div></div></div>
-      <div class="surface"><div class="bar"><i></i><i></i><i></i><b>codex</b></div><div class="body"><h3>Codex and other agents</h3><p>The stdio server runs anywhere uv does, and talks to any ComfyUI on your network.</p><div class="say"><b>&gt;</b> run(preset: "effect-sand-storm", …)</div></div></div>
-      <div class="surface"><div class="bar"><i></i><i></i><i></i><b>comfyui</b></div><div class="body"><h3>The ComfyUI canvas</h3><p>A sidebar panel shows the MCP URL, every recipe and its models, and opens any card on the canvas.</p><div class="say"><b>&gt;</b> Open on canvas</div></div></div>
-      <div class="surface"><div class="bar"><i></i><i></i><i></i><b>shell</b></div><div class="body"><h3>Scripts and CI</h3><p>The same tools as commands. Batch a catalogue overnight, or render assets in a build.</p><div class="say"><b>$</b> do-it-comfy run --preset motion-dolly-in image=shot.jpg</div></div></div>
-      <a class="surface" href="connect/"><div class="bar"><i></i><i></i><i></i><b>cloud</b></div><div class="body"><h3>Claude, Duet, Grok Bot, Muse</h3><p>Cloud agents reach your GPU through a tunnel, with only the harness let through. The setup page writes every step for you.</p><div class="say"><b>&gt;</b> Connect an agent →</div></div></a>
-    </div>
-  </div>
-</section>
-
-<section id="how">
-  <div class="wrap">
-    <div class="head">
-      <div>
-      <p class="eyebrow">How it works</p>
-      <h2>The graph is already built. The agent only fills it in.</h2>
-      <p class="lede">Agents are good at deciding what to make and bad at wiring nodes. Every recipe here is a ComfyUI graph that rendered on a real GPU, with its inputs named and typed. The agent never touches the graph.</p>
-      </div>
+      <h2>The whole idea.</h2>
       <div class="pal" aria-hidden="true"><video muted loop playsinline preload="none" poster="critters/mouse-sniff.webp" data-pal><source src="critters/mouse-sniff.mov" type='video/mp4; codecs="hvc1"'><source src="critters/mouse-sniff.webm" type="video/webm"></video></div>
     </div>
-    <div class="flow"><svg viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="harness-flow-title harness-flow-desc">
-      <title id="harness-flow-title">How a request flows through the harness</title>
-      <desc id="harness-flow-desc">An AI agent calls the harness over MCP; the harness reads a recipe card and presets, sends a filled graph to ComfyUI, which saves outputs the agent collects.</desc>
-      <defs>
-        <pattern id="harness-flow-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(10,10,10,0.08)"/></pattern>
-        <marker id="harness-flow-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#525252"/></marker>
-        <marker id="harness-flow-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#af8705"/></marker>
-      </defs>
+    <div class="idea">
+      <div class="panel">
+        <h3><span>1</span>You ask.</h3>
+        <div class="pic">
+          <img class="thumbmsg" src="gallery/examples/motion-dolly-in/1/in-image.webp" alt="A photo of a woman in a red suit in an old library" width="320" height="240">
+          <div class="bubble">Make it move. Slow dolly in.</div>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="panel">
+        <h3><span>2</span>It picks a recipe.</h3>
+        <div class="pic">
+          <div class="pick"><b>Wan 2.2, photo to video</b><span class="ok">✓ fits your 24 GB GPU</span></div>
+          <div class="pick dim"><b>LTX-2, photo to video</b><span class="no">✕ needs 32 GB</span></div>
+          <div class="pick"><b>Dolly In</b><small>one of 497 shots</small></div>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="panel">
+        <h3><span>3</span>You get the clip.</h3>
+        <div class="pic">
+          <img class="photo" src="gallery/loops/motion-dolly-in.webp" alt="The same photo as a clip, the camera moving slowly in" width="288" height="216">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-      <rect width="100%" height="100%" fill="#ffffff"/>
-      <rect width="100%" height="100%" fill="url(#harness-flow-dots)" opacity="0.55"/>
+<div class="reel" id="reel" aria-label="Preset clips, rendered on ComfyUI"></div>
 
-      <!-- Zone: the node pack -->
-      <rect x="316" y="88" width="208" height="336" rx="8" fill="rgba(10,10,10,0.02)" stroke="rgba(10,10,10,0.10)" stroke-width="0.8"/>
-      <rect x="364" y="92" width="112" height="12" rx="2" fill="#ffffff"/>
-      <text x="420" y="101" fill="#525252" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">COMFYUI-HARNESS</text>
-
-      <!-- Arrows first -->
-      <line x1="216" y1="252" x2="340" y2="252" stroke="#af8705" stroke-width="1.4" marker-end="url(#harness-flow-arrow-accent)"/>
-      <line x1="340" y1="280" x2="216" y2="280" stroke="#525252" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#harness-flow-arrow)"/>
-      <line x1="500" y1="264" x2="608" y2="264" stroke="#af8705" stroke-width="1.4" marker-end="url(#harness-flow-arrow-accent)"/>
-      <line x1="768" y1="264" x2="816" y2="264" stroke="#525252" stroke-width="1.2" marker-end="url(#harness-flow-arrow)"/>
-      <line x1="420" y1="184" x2="420" y2="232" stroke="#525252" stroke-width="1.2" marker-end="url(#harness-flow-arrow)"/>
-      <line x1="420" y1="344" x2="420" y2="296" stroke="#525252" stroke-width="1.2" marker-end="url(#harness-flow-arrow)"/>
-
-      <!-- Arrow labels -->
-      <rect x="258" y="232" width="40" height="12" rx="2" fill="#ffffff"/>
-      <text x="278" y="241" fill="#af8705" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">MCP</text>
-      <rect x="240" y="288" width="76" height="12" rx="2" fill="#ffffff"/>
-      <text x="278" y="297" fill="#525252" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">JOB · OUTPUTS</text>
-      <rect x="532" y="244" width="68" height="12" rx="2" fill="#ffffff"/>
-      <text x="566" y="253" fill="#af8705" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">FILLED GRAPH</text>
-      <rect x="776" y="244" width="32" height="12" rx="2" fill="#ffffff"/>
-      <text x="792" y="253" fill="#525252" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SAVE</text>
-      <rect x="428" y="202" width="32" height="12" rx="2" fill="#ffffff"/>
-      <text x="444" y="211" fill="#525252" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CARD</text>
-      <rect x="428" y="314" width="44" height="12" rx="2" fill="#ffffff"/>
-      <text x="450" y="323" fill="#525252" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PRESET</text>
-
-      <!-- Node: Agent -->
-      <rect x="40" y="232" width="176" height="64" rx="6" fill="#ffffff"/>
-      <rect x="40" y="232" width="176" height="64" rx="6" fill="rgba(82,82,82,0.08)" stroke="#525252" stroke-width="1"/>
-      <rect x="48" y="240" width="28" height="12" rx="2" fill="transparent" stroke="rgba(82,82,82,0.40)" stroke-width="0.8"/>
-      <text x="62" y="249" fill="#525252" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">EXT</text>
-      <text x="128" y="268" fill="#0a0a0a" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">AI agent</text>
-      <text x="128" y="284" fill="#525252" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Claude Code · Codex · Cursor</text>
-
-      <!-- Node: Recipe cards -->
-      <rect x="340" y="120" width="160" height="64" rx="6" fill="#ffffff"/>
-      <rect x="340" y="120" width="160" height="64" rx="6" fill="rgba(10,10,10,0.04)" stroke="#525252" stroke-width="1"/>
-      <rect x="348" y="128" width="32" height="12" rx="2" fill="transparent" stroke="rgba(82,82,82,0.50)" stroke-width="0.8"/>
-      <text x="364" y="137" fill="#525252" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DATA</text>
-      <text x="420" y="156" fill="#0a0a0a" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Recipe cards</text>
-      <text x="420" y="172" fill="#525252" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">284 GPU-tested graphs</text>
-
-      <!-- Node: Harness (focal) -->
-      <rect x="340" y="232" width="160" height="64" rx="6" fill="#ffffff"/>
-      <rect x="340" y="232" width="160" height="64" rx="6" fill="rgba(254,204,21,0.28)" stroke="#af8705" stroke-width="1.2"/>
-      <rect x="348" y="240" width="32" height="12" rx="2" fill="transparent" stroke="rgba(175,135,5,0.60)" stroke-width="0.8"/>
-      <text x="364" y="249" fill="#7a5e00" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">MCP</text>
-      <text x="420" y="268" fill="#0a0a0a" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Harness</text>
-      <text x="420" y="284" fill="#525252" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">six tools</text>
-
-      <!-- Node: Presets -->
-      <rect x="340" y="344" width="160" height="64" rx="6" fill="#ffffff"/>
-      <rect x="340" y="344" width="160" height="64" rx="6" fill="rgba(10,10,10,0.04)" stroke="#525252" stroke-width="1"/>
-      <rect x="348" y="352" width="32" height="12" rx="2" fill="transparent" stroke="rgba(82,82,82,0.50)" stroke-width="0.8"/>
-      <text x="364" y="361" fill="#525252" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DATA</text>
-      <text x="420" y="380" fill="#0a0a0a" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Presets</text>
-      <text x="420" y="396" fill="#525252" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">motions · effects · apps</text>
-
-      <!-- Node: ComfyUI -->
-      <rect x="608" y="232" width="160" height="64" rx="6" fill="#ffffff"/>
-      <rect x="608" y="232" width="160" height="64" rx="6" fill="#ffffff" stroke="#0a0a0a" stroke-width="1"/>
-      <rect x="616" y="240" width="28" height="12" rx="2" fill="transparent" stroke="rgba(10,10,10,0.40)" stroke-width="0.8"/>
-      <text x="630" y="249" fill="#0a0a0a" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">GPU</text>
-      <text x="688" y="268" fill="#0a0a0a" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">ComfyUI</text>
-      <text x="688" y="284" fill="#525252" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">queue · models · GPU</text>
-
-      <!-- Node: Outputs -->
-      <rect x="816" y="232" width="144" height="64" rx="6" fill="#ffffff"/>
-      <rect x="816" y="232" width="144" height="64" rx="6" fill="rgba(10,10,10,0.04)" stroke="#525252" stroke-width="1"/>
-      <rect x="824" y="240" width="28" height="12" rx="2" fill="transparent" stroke="rgba(82,82,82,0.50)" stroke-width="0.8"/>
-      <text x="838" y="249" fill="#525252" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OUT</text>
-      <text x="888" y="268" fill="#0a0a0a" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Outputs</text>
-      <text x="888" y="284" fill="#525252" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">saved media files</text>
-
-      <!-- Legend strip -->
-      <line x1="40" y1="448" x2="960" y2="448" stroke="rgba(10,10,10,0.10)" stroke-width="0.8"/>
-      <text x="40" y="464" fill="#525252" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
-      <rect x="40" y="476" width="14" height="10" rx="2" fill="rgba(254,204,21,0.28)" stroke="#af8705" stroke-width="1"/>
-      <text x="60" y="484" fill="#525252" font-size="8.5" font-family="'Geist', sans-serif">The harness</text>
-      <rect x="160" y="476" width="14" height="10" rx="2" fill="rgba(10,10,10,0.04)" stroke="#525252" stroke-width="1"/>
-      <text x="180" y="484" fill="#525252" font-size="8.5" font-family="'Geist', sans-serif">Shipped data / results</text>
-      <rect x="320" y="476" width="14" height="10" rx="2" fill="rgba(82,82,82,0.08)" stroke="#525252" stroke-width="1"/>
-      <text x="340" y="484" fill="#525252" font-size="8.5" font-family="'Geist', sans-serif">Your agent</text>
-      <line x1="440" y1="481" x2="468" y2="481" stroke="#af8705" stroke-width="1.4" marker-end="url(#harness-flow-arrow-accent)"/>
-      <text x="476" y="484" fill="#525252" font-size="8.5" font-family="'Geist', sans-serif">Request path</text>
-      <line x1="576" y1="481" x2="604" y2="481" stroke="#525252" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#harness-flow-arrow)"/>
-      <text x="612" y="484" fill="#525252" font-size="8.5" font-family="'Geist', sans-serif">Answer</text>
-    </svg></div>
+<section id="where">
+  <div class="wrap">
+    <div class="head">
+      <h2>Use the agent you already have.</h2>
+      <div class="pal" aria-hidden="true"><video muted loop playsinline preload="none" poster="critters/dog-wag.webp" data-pal><source src="critters/dog-wag.mov" type='video/mp4; codecs="hvc1"'><source src="critters/dog-wag.webm" type="video/webm"></video></div>
+    </div>
+    <div class="where">
+      <span><i></i>Claude Code</span><span><i></i>Claude</span><span><i></i>Cursor</span><span><i></i>Codex</span><span><i></i>Duet</span><span><i></i>Grok Bot</span><span><i></i>Muse</span><span><i></i>The ComfyUI canvas</span>
+      <a class="key" href="connect/">Connect a cloud agent →</a>
+    </div>
   </div>
 </section>
 
 <section id="make" style="padding-top:0">
   <div class="wrap">
     <div class="head">
-      <div>
-      <p class="eyebrow">What it makes</p>
-      <h2>Ask for any of these by name.</h2>
-      <p class="lede">Every tile was rendered on ComfyUI by the graphs this harness ships. Hover to play, tap for the exact call your agent makes.</p>
-      </div>
+      <h2>Ask for any of these.</h2>
       <div class="pal" aria-hidden="true"><video muted loop playsinline preload="none" poster="critters/fish-bubble.webp" data-pal><source src="critters/fish-bubble.mov" type='video/mp4; codecs="hvc1"'><source src="critters/fish-bubble.webm" type="video/webm"></video></div>
     </div>
     <div class="tabs" id="tabs" role="group" aria-label="Gallery"></div>
@@ -448,8 +264,8 @@ a.surface{color:inherit;text-decoration:none}
   <div class="in">
     <div class="media" id="peekMedia"></div>
     <div class="info">
-      <p class="eyebrow" id="peekKind" style="margin:0"></p>
-      <h2 id="peekTitle" style="font-size:36px;margin:0"></h2>
+      <p class="eyebrow" id="peekKind"></p>
+      <h2 id="peekTitle" style="font-size:36px"></h2>
       <p id="peekDesc"></p>
       <div class="chips" id="peekChips"></div>
       <div class="ex" id="peekEx"></div>
@@ -458,167 +274,78 @@ a.surface{color:inherit;text-decoration:none}
   </div>
 </dialog>
 
-<section id="tools">
-  <div class="wrap">
-    <p class="eyebrow">The tools</p>
-    <h2>Six tools. Read the card, run the card.</h2>
-    <div class="tools">
-      <div class="tool"><span class="n">01</span><h3><code>find</code></h3><p>Search recipes by job and words. Filters by what fits your GPU, which it reports.</p><pre>find(does: "t2i", max_vram_gb: 12)</pre></div>
-      <div class="tool"><span class="n">02</span><h3><code>describe</code></h3><p>The card: inputs as JSON Schema, models, node packs, licence, and whether this ComfyUI has them.</p><pre>describe(recipe: "flux1-schnell-t2i")</pre></div>
-      <div class="tool"><span class="n">03</span><h3><code>prepare</code></h3><p>What's missing, with links and commands. With your OK, it downloads the models itself.</p><pre>prepare(recipe, download: true)</pre></div>
-      <div class="tool"><span class="n">04</span><h3><code>run</code></h3><p>Queue it. <code>aspect_ratio</code>, <code>resolution</code> and <code>duration</code> land on the model's own grid.</p><pre>run(recipe, inputs: {prompt, image})</pre></div>
-      <div class="tool"><span class="n">05</span><h3><code>check</code></h3><p>Queued, running, done with files, or failed with the reason and a fix. Can save the files locally.</p><pre>check(job, wait: 300, save_to: "./out")</pre></div>
-      <div class="tool"><span class="n">06</span><h3><code>presets</code></h3><p>108 camera motions, 255 effects, 134 apps. Each carries a tuned prompt and its recipe.</p><pre>run(preset: "motion-dolly-in", inputs)</pre></div>
-    </div>
-  </div>
-</section>
-
-<section id="recipes" style="padding-top:0">
-  <div class="wrap">
-    <p class="eyebrow">Recipes</p>
-    <h2>Every card the harness ships.</h2>
-    <p class="lede">Tested on ComfyUI 0.42.0. "Ready" recipes run from their inputs alone; the rest wait on code the harness doesn't have yet.</p>
-    <div class="filters" id="filters" role="group" aria-label="Filter by job"></div>
-    <div class="search">
-      <input id="q" type="search" placeholder="Search: wan, flux, upscale, music…" aria-label="Search recipes">
-      <label><input id="readyOnly" type="checkbox" checked> Ready only</label>
-    </div>
-    <div class="table"><div class="scroll">
-      <table><thead><tr><th>Recipe</th><th>Job</th><th>VRAM</th><th>Download</th><th>Licence</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
-    </div></div>
-    <div class="empty" id="empty" hidden>
-      <div class="pal" aria-hidden="true"><video muted loop playsinline preload="none" poster="critters/lizard.webp" data-pal><source src="critters/lizard.mov" type='video/mp4; codecs="hvc1"'><source src="critters/lizard.webm" type="video/webm"></video></div>
-      <h3>No recipe matches that.</h3>
-      <p>Try fewer words, another job, or turn off Ready only.</p>
-      <button class="key" id="clearQ" type="button">Show every recipe</button>
-    </div>
-    <p class="count" id="count"></p>
-  </div>
-</section>
-
-<section class="band">
+<section id="watch" style="padding-top:0">
   <div class="wrap">
     <div class="head">
-      <div>
-      <p class="eyebrow" style="color:#a3a3a3">Why a harness</p>
-      <h2>Nobody needs one more creative app.</h2>
-      </div>
-      <div class="pal" aria-hidden="true"><video muted loop playsinline preload="none" poster="critters/hen.webp" data-pal><source src="critters/hen.mov" type='video/mp4; codecs="hvc1"'><source src="critters/hen.webm" type="video/webm"></video></div>
+      <h2>Watch it work.</h2>
+      <div class="pal" aria-hidden="true"><video muted loop playsinline preload="none" poster="critters/bird-tilt.webp" data-pal><source src="critters/bird-tilt.mov" type='video/mp4; codecs="hvc1"'><source src="critters/bird-tilt.webm" type="video/webm"></video></div>
     </div>
-    <p>The canvas made ComfyUI the place where new models land first. Agents can now do the clicking, from wherever you already work. What they lack is a graph that works the first time, and a way to know what a machine can run before it downloads 40 GB.</p>
-    <div class="grid">
-      <div class="box"><h3>Tested, not generated</h3><p>Agents that build graphs node by node fail on the details: wrong frame counts, sizes off the model's grid, missing loaders. Here the graph is fixed and known to render.</p></div>
-      <div class="box"><h3>Honest about the machine</h3><p>Cards list VRAM, every file with its size and link, node packs and licence. <code>describe</code> checks them against your ComfyUI before anything runs.</p></div>
-      <div class="box"><h3>Inside ComfyUI</h3><p>One node pack, no new server: MCP lives at <code>/harness/mcp</code> on the ComfyUI you already run. The canvas stays for when you want it.</p></div>
+    <div class="watch">
+      <figure><img src="stages/duet-find.gif" alt="The agent checks recipes against your GPU." loading="lazy" width="500" height="640"><figcaption>It picks what fits</figcaption></figure>
+      <figure><img src="stages/duet-prepare.gif" alt="The agent lists 35.6 GB of models and asks before downloading." loading="lazy" width="500" height="640"><figcaption>It asks before downloads</figcaption></figure>
+      <figure><img src="stages/duet-presets.gif" alt="Picking a shot by name from 497 presets." loading="lazy" width="500" height="640"><figcaption>Pick a shot by name</figcaption></figure>
+      <figure><img src="stages/duet-run.gif" alt="A render goes from queued to done." loading="lazy" width="500" height="640"><figcaption>Render and watch</figcaption></figure>
+      <figure><img src="stages/recover.gif" alt="A run runs out of memory, then a smaller run works." loading="lazy" width="500" height="640"><figcaption>It recovers</figcaption></figure>
+      <figure><img src="stages/duet-brief.gif" alt="A morning brief of what the GPU made overnight." loading="lazy" width="500" height="640"><figcaption>The morning brief</figcaption></figure>
+      <figure><img src="stages/connect-every.gif" alt="Claude, Grok Bot and Muse calling the same tool." loading="lazy" width="500" height="640"><figcaption>One server, every agent</figcaption></figure>
+      <figure><img src="stages/connect-serve.gif" alt="Only the harness path gets through the tunnel." loading="lazy" width="500" height="640"><figcaption>A safe public address</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section id="install">
+<div class="wrap">
+  <div class="stats">
+    <div><b>284</b><span>recipes</span></div>
+    <div><b>497</b><span>shots and effects</span></div>
+    <div><b>6</b><span>tools</span></div>
+    <div><b>0</b><span>nodes to wire</span></div>
+  </div>
+</div>
+
+<section id="start">
   <div class="wrap">
     <div class="head">
-      <div>
-      <p class="eyebrow">Install</p>
-      <h2>Two steps. Pick your agent.</h2>
-      </div>
+      <h2>Two steps.</h2>
       <div class="pal" aria-hidden="true"><video muted loop playsinline preload="none" poster="critters/squirrel.webp" data-pal><source src="critters/squirrel.mov" type='video/mp4; codecs="hvc1"'><source src="critters/squirrel.webm" type="video/webm"></video></div>
     </div>
-    <div class="install">
+    <div class="start">
       <div class="step">
-        <h3>1. Add the node pack to ComfyUI</h3>
-        <p>No extra Python packages. Restart ComfyUI after.</p>
+        <h3>1. Add it to ComfyUI</h3>
         <div class="term"><button class="copy" data-copy="cd ComfyUI/custom_nodes && git clone https://github.com/saitec/do-it-comfy">Copy</button><pre><b>cd</b> ComfyUI/custom_nodes
 <b>git clone</b> https://github.com/saitec/do-it-comfy</pre></div>
-        <p>Or skip this step and use the stdio server below: it talks to any ComfyUI from outside.</p>
       </div>
       <div class="step">
-        <h3>2a. Claude Code</h3>
-        <p>The plugin adds the MCP server and the skills.</p>
-        <div class="term"><button class="copy" data-copy="/plugin marketplace add saitec/do-it-comfy">Copy</button><pre><b>/plugin marketplace add</b> saitec/do-it-comfy
-<b>/plugin install</b> do-it-comfy@do-it-comfy</pre></div>
-      </div>
-      <div class="step">
-        <h3>2b. Any MCP client, over HTTP</h3>
-        <p>Point it at the node pack. Set <code>HARNESS_TOKEN</code> on the ComfyUI side to require a bearer token.</p>
-        <div class="term"><button class="copy" data-copy="http://127.0.0.1:8188/harness/mcp">Copy</button><pre><span class="dim">url</span>  <b>http://127.0.0.1:8188/harness/mcp</b></pre></div>
-      </div>
-      <div class="step">
-        <h3>2c. Any MCP client, over stdio</h3>
-        <p>Reads local files and saves results to disk. Needs <code>uv</code>.</p>
-        <div class="term"><button class="copy" data-copy="uvx --from git+https://github.com/saitec/do-it-comfy do-it-comfy --comfy http://127.0.0.1:8188">Copy</button><pre><b>uvx</b> --from git+https://github.com/saitec/do-it-comfy \
-  do-it-comfy --comfy http://127.0.0.1:8188</pre></div>
+        <h3>2. Tell your agent</h3>
+        <div class="term"><button class="copy" data-copy="claude mcp add --transport http comfyui http://127.0.0.1:8188/harness/mcp">Copy</button><pre><b>claude mcp add</b> --transport http comfyui \
+  http://127.0.0.1:8188/harness/mcp</pre></div>
       </div>
     </div>
+    <p class="also">Other agents, every recipe and the docs: <a href="https://github.com/saitec/do-it-comfy#install">on GitHub</a>.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Back to top"><img src="critters/cat-disc-64.png" alt="" width="34" height="34"><span class="word">do it comfy</span></a>
-    <p>MIT licensed. The recipes, presets, sizing rules and every preview picture come from <a href="https://github.com/workingprototype/Fuobe">Fuobe</a> (MIT), resized for this site. Each model has its own licence: read the card before commercial work. Not affiliated with Comfy Org.</p>
+    <p>MIT. Recipes and previews from <a href="https://github.com/workingprototype/Fuobe">Fuobe</a>. Clay critters by Sloosh. Not affiliated with Comfy Org.</p>
   </div>
 </footer>
 
 <script>
-// Copy buttons
-document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+document.querySelectorAll(".copy:not(#peekCopy)").forEach(b => b.addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; } catch { b.textContent = "Select and copy"; }
   setTimeout(() => (b.textContent = "Copy"), 1600);
 }));
-
 // Clay critters play only while on screen; reduced motion keeps the poster.
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const palIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
   const v = e.target;
   if (e.isIntersecting && !calm.matches) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
 }), { rootMargin: "120px" }) : null;
-function palWatch(v) { if (palIO && v && !v.dataset.watched) { v.dataset.watched = "1"; palIO.observe(v); } }
-document.querySelectorAll("video[data-pal]").forEach(palWatch);
+document.querySelectorAll("video[data-pal]").forEach(v => palIO && palIO.observe(v));
 calm.addEventListener?.("change", () => calm.matches && document.querySelectorAll("video[data-pal]").forEach(v => v.pause()));
-
-// Recipe browser
-const JOBS = ["all", "t2i", "edit", "t2v", "i2v", "flf2v", "v2v", "upscale-image", "upscale-video", "music", "tts", "sfx", "image-to-3d", "lipsync", "bg-remove"];
-let rows = [], job = "all";
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-$("filters").innerHTML = JOBS.map(j => `<button class="filter" aria-pressed="${j === "all"}" data-job="${j}">${j}</button>`).join("");
-$("filters").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  job = b.dataset.job;
-  document.querySelectorAll(".filter").forEach(x => x.setAttribute("aria-pressed", x === b));
-  render();
-});
-$("q").addEventListener("input", render);
-$("readyOnly").addEventListener("change", render);
-function render() {
-  const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
-  const ready = $("readyOnly").checked;
-  const list = rows.filter(r => (!ready || r.status === "ready") && (job === "all" || r.does === job) &&
-    words.every(w => (r.id + " " + r.title + " " + r.does).toLowerCase().includes(w)));
-  $("rows").innerHTML = list.map(r => `<tr>
-    <td><strong>${esc(r.title)}</strong><br><code>${esc(r.id)}</code></td>
-    <td class="num">${esc(r.does)}</td>
-    <td class="num">${r.vramGb != null ? esc(r.vramGb) + " GB" : "–"}</td>
-    <td class="num">${r.diskGb ? esc(r.diskGb) + " GB" : "–"}</td>
-    <td>${esc(r.licence || "not listed")}</td>
-    <td><span class="st ${r.status === "ready" ? "ready" : r.status === "needs-glue" ? "glue" : "untested"}">${esc(r.status)}</span></td></tr>`).join("");
-  $("count").textContent = `${list.length} of ${rows.length} recipes`;
-  const none = rows.length > 0 && list.length === 0;
-  $("empty").hidden = !none;
-  document.querySelector("#recipes .table").hidden = none;
-  if (none) palWatch($("empty").querySelector("video"));
-}
-$("clearQ").addEventListener("click", () => {
-  $("q").value = ""; $("readyOnly").checked = false; job = "all";
-  document.querySelectorAll(".filter[data-job]").forEach(x => x.setAttribute("aria-pressed", x.dataset.job === "all"));
-  render();
-});
-fetch("recipes.json").then(r => r.json()).then(data => {
-  rows = data;
-  document.querySelector('[data-stat="recipes"]').textContent = data.length;
-  document.querySelector('[data-stat="ready"]').textContent = data.filter(r => r.status === "ready").length;
-  render();
-}).catch(() => { $("count").textContent = "Couldn't load the recipe list. Open recipes/index.json in the repo."; });
 // ---- Gallery: what the harness makes -------------------------------------
 const G = "gallery/";
 const SAMPLE = { image: "photo.jpg", image2: "second.jpg", image3: "third.jpg", endImage: "last.jpg", audio: "voice.mp3", video: "clip.mp4" };
@@ -626,7 +353,8 @@ const TABS = [
   ["motions", "Camera motions"], ["effects", "Effects"], ["apps", "Apps"], ["pairs", "Before & after"],
   ["fx", "FX tools"], ["looks", "Film looks"], ["templates", "Templates"], ["stills", "Stills"],
 ];
-let gal = null, tab = "motions", shown = 48;
+const PAGE = matchMedia("(max-width:600px)").matches ? 12 : 48;
+let gal = null, tab = "motions", shown = PAGE;
 const callFor = p => {
   const parts = p.inputs.map(k => `${k}: "${SAMPLE[k] || k + ".jpg"}"`);
   if (p.userPrompt === "required") parts.push('prompt: "what should happen"');
@@ -673,12 +401,12 @@ function renderTabs() {
 }
 $("tabs").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  tab = b.dataset.tab; shown = 48;
+  tab = b.dataset.tab; shown = PAGE;
   document.querySelectorAll("#tabs .filter").forEach(x => x.setAttribute("aria-pressed", x === b));
   renderWall();
 });
-$("gq").addEventListener("input", () => { shown = 48; renderWall(); });
-$("moreBtn").addEventListener("click", () => { shown += 48; renderWall(); });
+$("gq").addEventListener("input", () => { shown = PAGE; renderWall(); });
+$("moreBtn").addEventListener("click", () => { shown += PAGE; renderWall(); });
 // Hover (or focus) plays the preset's own clip.
 const swap = (e, on) => { const img = e.target.closest(".tile")?.querySelector("img[data-loop]"); if (img) img.src = on ? img.dataset.loop : img.dataset.still; };
 $("wall").addEventListener("pointerover", e => swap(e, true));
