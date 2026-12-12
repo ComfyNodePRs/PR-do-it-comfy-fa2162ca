@@ -1,0 +1,189 @@
+{
+  "id": "qwen-image-21-live-edit",
+  "title": "Qwen-Image 2.1 Live Edit (2-step DMD2 LoRA, as you type)",
+  "does": "edit",
+  "status": "needs-glue",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "default": ""
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "image2": {
+      "type": "string",
+      "media": "image",
+      "description": "A second picture."
+    },
+    "image3": {
+      "type": "string",
+      "media": "image",
+      "description": "A third picture."
+    },
+    "image4": {
+      "type": "string",
+      "media": "image",
+      "description": "A fourth picture."
+    },
+    "mask": {
+      "type": "string",
+      "media": "image",
+      "description": "A black and white mask: white is the area to change."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 512,
+      "maximum": 2048,
+      "multipleOf": 32
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 512,
+      "maximum": 2048,
+      "multipleOf": 32
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "image",
+    "image2",
+    "image3",
+    "image4",
+    "mask",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "90",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 20,
+    "diskGb": 17.4,
+    "models": [
+      {
+        "file": "qwen_image_2.1_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_int8_convrot.safetensors",
+        "sizeGb": 7.26
+      },
+      {
+        "file": "qwen3vl_8b_int8_convrot.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+        "sizeGb": 9.35
+      },
+      {
+        "file": "qwen_image_2.1_vae_bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors",
+        "sizeGb": 0.68
+      },
+      {
+        "file": "Qwen-Image-2.1-DMD2-2steps.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/linoyts/Qwen-Image-2.1-DMD2-2steps/resolve/5bae28369ecea3232405c17a53c04d35d15796b8/pytorch_lora_weights.safetensors",
+        "sizeGb": 0.07
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "fuobe-live",
+        "repo": "https://github.com/workingprototype/Fuobe"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "Qwen Research License Agreement (Qwen-Image 2.1 and the DMD2 2-step LoRA by linoyts, a derivative): NON-COMMERCIAL, research and evaluation only; Fuobe live nodes MIT",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/qwen-image-21-live-edit.json)",
+  "notes": "Live editing as you type (Fuobe builds this graph in code; this file is its canonical form): the int8 Qwen-Image 2.1 model with the DMD2 2-step LoRA at 1, BasicGuider (CFG 1, positive only), euler, ManualSigmas \"1.0, 0.5, 0.0\" (the LoRA card's schedule, no shift), on Fuobe's live nodes (fuobe_live.py): a loader that skips the input-folder listing, the references resized and VAE-encoded in their own node (cached while only the text changes), a positive-only encode, a crop around a painted region, a paste-back of unchanged pixels with colour matching, and a save node that sends the picture over the socket. Live frames at 384-768, kept steps at 1024-2048 composited onto a full-size lossless master. References 2-4 and the mask are optional.",
+  "bind": {
+    "prompt": [
+      [
+        "30",
+        "prompt"
+      ]
+    ],
+    "image": [
+      [
+        "10",
+        "image"
+      ]
+    ],
+    "image2": [
+      [
+        "11",
+        "image"
+      ]
+    ],
+    "image3": [
+      [
+        "12",
+        "image"
+      ]
+    ],
+    "image4": [
+      [
+        "13",
+        "image"
+      ]
+    ],
+    "mask": [
+      [
+        "14",
+        "image"
+      ]
+    ],
+    "seed": [
+      [
+        "70",
+        "noise_seed"
+      ]
+    ],
+    "width": [
+      [
+        "30",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "30",
+        "height"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 512,
+    "height": 512
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048,
+    "dimensionMultiple": 32
+  }
+}

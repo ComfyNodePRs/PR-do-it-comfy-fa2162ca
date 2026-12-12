@@ -1,0 +1,211 @@
+{
+  "id": "hunyuan15-t2v-720p",
+  "title": "HunyuanVideo 1.5 Text to Video (720p)",
+  "does": "t2v",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "A paper airplane released from the top of a skyscraper, gliding through urban canyons, crossing traffic, flying over streets, spiraling upward between buildings. The camera follows the paper airplane's perspective, shooting cityscape in first-person POV, finally flying toward the sunset, disappearing in golden light. Creative camera movement, free perspective, dreamlike colors."
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": ""
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1280,
+      "maximum": 1280,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 720,
+      "maximum": 1280,
+      "multipleOf": 16
+    },
+    "frames": {
+      "type": "integer",
+      "description": "Number of frames. Prefer duration (seconds).",
+      "default": 121,
+      "maximum": 121
+    },
+    "fps": {
+      "type": "integer",
+      "description": "Frames per second.",
+      "default": 24
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 20
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 6
+    },
+    "shift": {
+      "type": "integer",
+      "description": "Sampling shift (flow models).",
+      "default": 7
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    },
+    "duration": {
+      "type": "number",
+      "description": "Length in seconds. Sets frames for you.",
+      "exclusiveMinimum": 0
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "102",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 29.0,
+    "models": [
+      {
+        "file": "hunyuanvideo15_vae_fp16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/vae/hunyuanvideo15_vae_fp16.safetensors",
+        "sizeGb": 2.52
+      },
+      {
+        "file": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "sizeGb": 9.38
+      },
+      {
+        "file": "byt5_small_glyphxl_fp16.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/text_encoders/byt5_small_glyphxl_fp16.safetensors",
+        "sizeGb": 0.44
+      },
+      {
+        "file": "hunyuanvideo1.5_720p_t2v_fp16.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/diffusion_models/hunyuanvideo1.5_720p_t2v_fp16.safetensors",
+        "sizeGb": 16.65
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template video_hunyuan_video_1.5_720p_t2v from comfyui-workflow-templates 0.11.86",
+  "notes": "8.3B model, 1280x720, 121 frames @24 fps (5 s), 20 steps cfg 6. The template's optional 1080p super-resolution stage is bypassed (not exported).",
+  "bind": {
+    "prompt": [
+      [
+        "44",
+        "text"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "93",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "124",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "124",
+        "height"
+      ]
+    ],
+    "frames": [
+      [
+        "124",
+        "length"
+      ]
+    ],
+    "fps": [
+      [
+        "101",
+        "fps"
+      ]
+    ],
+    "seed": [
+      [
+        "129",
+        "noise_seed"
+      ]
+    ],
+    "steps": [
+      [
+        "128",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "131",
+        "cfg"
+      ]
+    ],
+    "shift": [
+      [
+        "132",
+        "shift"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "102",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1280,
+    "height": 720,
+    "frames": 121,
+    "fps": 24,
+    "steps": 20,
+    "cfg": 6,
+    "shift": 7,
+    "frameStep": 4
+  },
+  "limits": {
+    "maxWidth": 1280,
+    "maxHeight": 1280,
+    "maxFrames": 121,
+    "dimensionMultiple": 16
+  }
+}

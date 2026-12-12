@@ -1,0 +1,87 @@
+{
+  "id": "tts-qwen3-design",
+  "title": "Qwen3-TTS 1.7B voice design (a new voice from a description)",
+  "does": "voice-design",
+  "status": "untested",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "Hello! This is the voice you described, saying its first line."
+      ]
+    },
+    "voiceDescription": {
+      "type": "string",
+      "description": "Sets instruct on Qwen3-TTS voice design (AILab_Qwen3TTSVoiceDesign_Advanced).",
+      "default": "A warm, gravelly male narrator in his sixties, unhurried, with a slight smile in his voice."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "2",
+      "kind": "audio"
+    }
+  ],
+  "needs": {
+    "vramGb": 8,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-QwenTTS",
+        "repo": "https://github.com/1038lab/ComfyUI-QwenTTS/tree/d8122a8ba835b65fd65c113d2b273b1ad1579293"
+      }
+    ],
+    "autoDownloads": [
+      "ComfyUI-QwenTTS downloads Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign (whole repository at its current revision; 5ecdb67327fd37bb2e042aab12ff7391903235d3 when this was written: model.safetensors 3.83 GB + speech_tokenizer 0.68 GB) into models/tts/Qwen3-TTS/Qwen3-TTS-12Hz-1.7B-VoiceDesign on first run (models/TTS/Qwen3-TTS when no tts folder is registered: ComfyUI-VoxCPM2 registers models/tts)"
+    ]
+  },
+  "licence": "Qwen3-TTS weights Apache-2.0 (Qwen); ComfyUI-QwenTTS code GPL-3.0",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": false
+  },
+  "source": "hand-built (scripts/comfy/hand-built/tts-qwen3-design.json)",
+  "notes": "AILab_Qwen3TTSVoiceDesign_Advanced(text = the line, instruct = the voice in words, model_size 1.7B, language Auto, do_sample true so each seed is a different take: top_p 1.0, top_k 50, temperature 0.9, repetition_penalty 1.05 as fal sends; max_new_tokens 4096 = about 5 minutes at 12 Hz; unload_models false keeps it loaded for the next take). The Basic node samples greedily (do_sample false): every take would be the same. 10 languages (Auto, Chinese, English, Japanese, Korean, French, German, Spanish, Portuguese, Russian, Italian). Install the pack with its requirements.txt (transformers >= 4.57, torch >= 2.9.1). A designed voice is reused by cloning the chosen take (tts-qwen3-clone with the take and its line as reference_text). Output MP3 V0.",
+  "bind": {
+    "prompt": [
+      [
+        "1",
+        "text"
+      ]
+    ],
+    "voiceDescription": [
+      [
+        "1",
+        "instruct"
+      ]
+    ],
+    "seed": [
+      [
+        "1",
+        "seed"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "2",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {
+    "maxDurationSec": 300
+  },
+  "validationError": "HTTP 400: missing_node_type: Node 'Qwen3-TTS voice design' not found. The custom node may not be installed. (Node ID '#1')"
+}

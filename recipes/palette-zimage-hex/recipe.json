@@ -1,0 +1,193 @@
+{
+  "id": "palette-zimage-hex",
+  "title": "Soul HEX: Z-Image Turbo with the hex palette in the prompt + ColorTransfer lock to a swatch",
+  "does": "palette",
+  "status": "ready",
+  "inputs": {
+    "paletteImage": {
+      "type": "string",
+      "media": "image",
+      "description": "Sets image on Palette swatch rendered by the app (image) (LoadImage)."
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "A fashion editorial photo on a rooftop at dusk"
+      ]
+    },
+    "paletteText": {
+      "type": "string",
+      "description": "Sets string_b on prompt + palette text (StringConcatenate).",
+      "default": "Color palette: #0F0C0B, #65370D, #916D4C, #C6BE94, #F2F1C4."
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 2048,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 2048,
+      "multipleOf": 16
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 8
+    },
+    "strength": {
+      "type": "number",
+      "description": "Effect strength.",
+      "default": 0.7
+    },
+    "method": {
+      "type": "string",
+      "description": "Sets method on ColorTransfer.",
+      "default": "mkl_lab"
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "paletteImage",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "27",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 12,
+    "diskGb": 20.7,
+    "models": [
+      {
+        "file": "z_image_turbo_bf16.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_bf16.safetensors",
+        "sizeGb": 12.31
+      },
+      {
+        "file": "qwen_3_4b.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors",
+        "sizeGb": 8.04
+      },
+      {
+        "file": "ae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors",
+        "sizeGb": 0.34
+      },
+      {
+        "file": "z_image_turbo_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_int8_convrot.safetensors",
+        "sizeGb": 6.2,
+        "optional": true
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (Z-Image Turbo); ColorTransfer has no model",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/palette-zimage-hex.json)",
+  "notes": "One job = generate + lock. The provider writes paletteText from params.palette (\"Color palette: #.., #..\") and renders paletteImage, a swatch PNG with one band per colour, server-side. strength 0 = prompt only; 0.5-0.8 = lock; 1.0 = full statistics transfer (shifts skin tones). method mkl_lab (default, keeps contrast), reinhard_lab (softer), histogram (strongest). palette-transfer-image / -video do the same lock as a post-step for any model (cloud outputs too).",
+  "bind": {
+    "paletteImage": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "prompt": [
+      [
+        "20",
+        "string_a"
+      ]
+    ],
+    "paletteText": [
+      [
+        "20",
+        "string_b"
+      ]
+    ],
+    "width": [
+      [
+        "23",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "23",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "24",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "24",
+        "steps"
+      ]
+    ],
+    "strength": [
+      [
+        "26",
+        "strength"
+      ]
+    ],
+    "method": [
+      [
+        "26",
+        "method"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "27",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 8,
+    "strength": 0.7,
+    "method": "mkl_lab",
+    "paletteText": "Color palette: #0F0C0B, #65370D, #916D4C, #C6BE94, #F2F1C4."
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048,
+    "dimensionMultiple": 16
+  }
+}

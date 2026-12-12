@@ -1,0 +1,242 @@
+{
+  "id": "wan21-vace-14b-ref2v",
+  "title": "Wan 2.1 VACE 14B Reference to Video",
+  "does": "ref2v",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "An icicle dragon lunges forward, mouth wide open to exhale a stream of icy mist. Ultramarine energy flickers beneath its frost-coated scales as it twists. The camera circles slowly, capturing the swirling ice particles and the backdrop of floating glaciers and frozen nebulae under a cyan-blue filter."
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": "过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走,"
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 768,
+      "maximum": 1280,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 768,
+      "maximum": 1280,
+      "multipleOf": 16
+    },
+    "frames": {
+      "type": "integer",
+      "description": "Number of frames. Prefer duration (seconds).",
+      "default": 81,
+      "maximum": 121
+    },
+    "fps": {
+      "type": "integer",
+      "description": "Frames per second.",
+      "default": 16
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 4
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 1
+    },
+    "shift": {
+      "type": "integer",
+      "description": "Sampling shift (flow models).",
+      "default": 5
+    },
+    "loraStrength": {
+      "type": "integer",
+      "description": "Strength of the LoRA the recipe loads.",
+      "default": 1
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    },
+    "duration": {
+      "type": "number",
+      "description": "Length in seconds. Sets frames for you.",
+      "exclusiveMinimum": 0
+    }
+  },
+  "required": [
+    "image",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "69",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 32,
+    "diskGb": 46.9,
+    "models": [
+      {
+        "file": "wan2.1_vace_14B_fp16.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/diffusion_models/wan2.1_vace_14B_fp16.safetensors",
+        "sizeGb": 34.68
+      },
+      {
+        "file": "wan_2.1_vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank64_bf16.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/Lightx2v/lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank64_bf16.safetensors",
+        "sizeGb": 0.63
+      },
+      {
+        "file": "umt5_xxl_fp16.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp16.safetensors",
+        "sizeGb": 11.37
+      },
+      {
+        "file": "wan2.1_vace_14B_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/PxTicks/Wan2.1-VACE-14B-int8-convrot/resolve/main/wan2.1_vace_14B_int8_convrot.safetensors",
+        "sizeGb": 17.59,
+        "optional": true
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (Wan 2.1 VACE 14B, lightx2v T2V LoRA, umT5, Wan VAE)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template video_wan_vace_14B_ref2v from comfyui-workflow-templates 0.11.86 (modified, see notes)",
+  "notes": "Subject/character reference (not a first frame): the reference appears in a newly composed scene. fp16 14B weights (34.7 GB) + the lightx2v T2V 4-step LoRA at 1.0: 4 steps, cfg 1, euler, shift 5 (loraStrength 0 + steps 20 + cfg 6 = the slow full-quality path). 24 GB cards need weight_dtype fp8_e4m3fn on node 113. The template ships the CausVid LoRA (CC-BY-NC-4.0, non-commercial) at 0.3 with uni_pc and shift 8; here the Apache-2.0 lightx2v LoRA (lightx2v/Wan2.1-T2V-14B-StepDistill-CfgDistill) replaces it, with the sampler settings of the other Wan VACE graphs.",
+  "bind": {
+    "prompt": [
+      [
+        "105",
+        "text"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "107",
+        "text"
+      ]
+    ],
+    "image": [
+      [
+        "73",
+        "image"
+      ]
+    ],
+    "width": [
+      [
+        "109",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "109",
+        "height"
+      ]
+    ],
+    "frames": [
+      [
+        "109",
+        "length"
+      ]
+    ],
+    "fps": [
+      [
+        "68",
+        "fps"
+      ]
+    ],
+    "seed": [
+      [
+        "108",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "108",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "108",
+        "cfg"
+      ]
+    ],
+    "shift": [
+      [
+        "110",
+        "shift"
+      ]
+    ],
+    "loraStrength": [
+      [
+        "115",
+        "strength_model"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "69",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 768,
+    "height": 768,
+    "frames": 81,
+    "fps": 16,
+    "steps": 4,
+    "cfg": 1,
+    "shift": 5,
+    "loraStrength": 1,
+    "frameStep": 4
+  },
+  "limits": {
+    "maxWidth": 1280,
+    "maxHeight": 1280,
+    "maxFrames": 121,
+    "dimensionMultiple": 16
+  }
+}

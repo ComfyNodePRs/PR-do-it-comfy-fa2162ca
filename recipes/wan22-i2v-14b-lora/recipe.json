@@ -1,0 +1,269 @@
+{
+  "id": "wan22-i2v-14b-lora",
+  "title": "Wan 2.2 14B Image to Video + LoRA (camera/VFX)",
+  "does": "vfx",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "The white dragon warrior stands still, eyes full of determination and strength. The camera slowly moves closer or circles around the warrior, highlighting the powerful presence and heroic spirit of the character."
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走"
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 640,
+      "maximum": 1280,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 640,
+      "maximum": 1280,
+      "multipleOf": 16
+    },
+    "frames": {
+      "type": "integer",
+      "description": "Number of frames. Prefer duration (seconds).",
+      "default": 81,
+      "maximum": 121
+    },
+    "fps": {
+      "type": "integer",
+      "description": "Frames per second.",
+      "default": 16
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 20
+    },
+    "cfg": {
+      "type": "number",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 3.5
+    },
+    "shift": {
+      "type": "integer",
+      "description": "Sampling shift (flow models).",
+      "default": 5
+    },
+    "loraHigh": {
+      "type": "string",
+      "description": "Sets lora_name on LoRA (high noise) (LoraLoaderModelOnly).",
+      "default": "wan22_i2v_effect_high_noise.safetensors"
+    },
+    "loraLow": {
+      "type": "string",
+      "description": "Sets lora_name on LoRA (low noise) (LoraLoaderModelOnly).",
+      "default": "wan22_i2v_effect_low_noise.safetensors"
+    },
+    "loraStrength": {
+      "type": "integer",
+      "description": "Strength of the LoRA the recipe loads.",
+      "default": 1
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    },
+    "duration": {
+      "type": "number",
+      "description": "Length in seconds. Sets frames for you.",
+      "exclusiveMinimum": 0
+    }
+  },
+  "required": [
+    "image",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "108",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 35.6,
+    "models": [
+      {
+        "file": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "sizeGb": 6.74
+      },
+      {
+        "file": "wan_2.1_vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+        "sizeGb": 14.29
+      },
+      {
+        "file": "wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors",
+        "sizeGb": 14.29
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template video_wan2_2_14B_i2v from comfyui-workflow-templates 0.11.86 (modified, see notes)",
+  "notes": "Derived from the official template: LoraLoaderModelOnly inserted after BOTH the high-noise (node 1001) and low-noise (node 1002) UNETLoader. Wan 2.2 effect/camera LoRAs ship as high/low pairs; loraHigh and loraLow must both name files present in models/loras (the default names are placeholders, not downloadable). For a LoRA that only has one file, pass the same file for both (or use wan22-i2v-14b if no LoRA is wanted); loraStrength applies to both. High/low split step fixed at 10 of 20 (not a binding). Default 640x640, 81 frames @16 fps. Template default 20 steps, cfg 3.5.",
+  "bind": {
+    "prompt": [
+      [
+        "129:93",
+        "text"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "129:89",
+        "text"
+      ]
+    ],
+    "image": [
+      [
+        "97",
+        "image"
+      ]
+    ],
+    "width": [
+      [
+        "129:98",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "129:98",
+        "height"
+      ]
+    ],
+    "frames": [
+      [
+        "129:98",
+        "length"
+      ]
+    ],
+    "fps": [
+      [
+        "129:162",
+        "value"
+      ]
+    ],
+    "seed": [
+      [
+        "129:86",
+        "noise_seed"
+      ],
+      [
+        "129:85",
+        "noise_seed"
+      ]
+    ],
+    "steps": [
+      [
+        "129:128",
+        "value"
+      ]
+    ],
+    "cfg": [
+      [
+        "129:126",
+        "value"
+      ]
+    ],
+    "shift": [
+      [
+        "129:104",
+        "shift"
+      ],
+      [
+        "129:103",
+        "shift"
+      ]
+    ],
+    "loraHigh": [
+      [
+        "1001",
+        "lora_name"
+      ]
+    ],
+    "loraLow": [
+      [
+        "1002",
+        "lora_name"
+      ]
+    ],
+    "loraStrength": [
+      [
+        "1001",
+        "strength_model"
+      ],
+      [
+        "1002",
+        "strength_model"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "108",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 640,
+    "height": 640,
+    "frames": 81,
+    "fps": 16,
+    "steps": 20,
+    "cfg": 3.5,
+    "shift": 5,
+    "loraStrength": 1,
+    "frameStep": 4
+  },
+  "limits": {
+    "maxWidth": 1280,
+    "maxHeight": 1280,
+    "maxFrames": 121,
+    "dimensionMultiple": 16
+  }
+}

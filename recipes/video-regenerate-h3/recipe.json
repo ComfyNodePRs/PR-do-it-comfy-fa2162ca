@@ -1,0 +1,218 @@
+{
+  "id": "video-regenerate-h3",
+  "title": "Regenerate a soft clip at 1080p, 2K or 4K: Open-H3 Regenerate 2K (MiniMax H3 FL2VA + NVIDIA's refiner LoRA, 3 Euler steps, the LBH latent upscaler, the fast H3 VAE decoder) (ComfyUI-Open-H3-Regenerate + LBH packs)",
+  "does": "upscale-video",
+  "status": "untested",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "default": ""
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Sets resolution on Latent upscale to the target grid (OpenH3RegenUpscale).",
+      "default": "2k (2560x1440)"
+    },
+    "draftSize": {
+      "type": "string",
+      "description": "Sets size on Prepare draft (OpenH3RegenPrepareDraft).",
+      "default": "768p (1344x768)"
+    },
+    "frames": {
+      "type": "integer",
+      "description": "Number of frames. Prefer duration (seconds).",
+      "default": 121,
+      "maximum": 360
+    },
+    "startSigma": {
+      "type": "number",
+      "description": "Sets start_sigma on Sigmas (OpenH3RegenSigmas).",
+      "default": 0.8
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 3
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "startTime": {
+      "type": "integer",
+      "description": "Where to start in the clip, in seconds.",
+      "default": 0
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Length in seconds.",
+      "default": 0
+    }
+  },
+  "required": [
+    "prompt",
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "28",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 48,
+    "diskGb": 62.1,
+    "models": [
+      {
+        "file": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/1c41cfca8ebba91d0af792a05c5761fb2c3a7975/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "sizeGb": 20.97
+      },
+      {
+        "file": "open_h3_regenerate_2k_lora.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K/resolve/5809c33730c18b6b1c827b40974855a4288641b3/lora/open_h3_regenerate_2k_lora.safetensors",
+        "sizeGb": 12.45
+      },
+      {
+        "file": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/1c41cfca8ebba91d0af792a05c5761fb2c3a7975/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "sizeGb": 15.69
+      },
+      {
+        "file": "minimax_h3_video_vae_fp16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/1c41cfca8ebba91d0af792a05c5761fb2c3a7975/vae/minimax_h3_video_vae_fp16.safetensors",
+        "sizeGb": 5.21
+      },
+      {
+        "file": "minimax_h3_audio_vae_fp32.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/1c41cfca8ebba91d0af792a05c5761fb2c3a7975/vae/minimax_h3_audio_vae_fp32.safetensors",
+        "sizeGb": 0.61
+      },
+      {
+        "file": "minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors",
+        "folder": "latent_upscale_models",
+        "url": "https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K/resolve/5809c33730c18b6b1c827b40974855a4288641b3/latent_upsampler/minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors",
+        "sizeGb": 0.69
+      },
+      {
+        "file": "fast_h3_vae_noncausal_24l.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K/resolve/5809c33730c18b6b1c827b40974855a4288641b3/vae_fast/fast_h3_vae_noncausal_24l.safetensors",
+        "sizeGb": 6.47
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-Open-H3-Regenerate",
+        "repo": "https://github.com/rdh9616/ComfyUI-Open-H3-Regenerate/tree/9b686c5ffd380e9d1351f9b8beef6d20d703ca3e"
+      },
+      {
+        "name": "Comfyui_Minimax_h3_latent_Upscaler",
+        "repo": "https://github.com/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler/tree/40316cf008b2fd8663263270669eb4da23f89d2c"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "MiniMax H3 Community License (the H3 FL2VA model, its video and audio VAEs, the packaged Qwen3-VL text encoder, NVIDIA's Open-H3-Regenerate-2K LoRA and the fast H3 VAE decoder, a distilled Model Derivative): territory EXCLUDES the US, the EU, the UK and South Korea; commercial use above US$20M yearly revenue needs MiniMax's written authorization; show \"MiniMax H3\" on the product's interface; Comfy's docs add that commercial use of locally made outputs needs a MiniMax licence · the LoRA's merged LightX2V Turbo v1.2 part Apache-2.0 (at 3ec17a3), its LMS Sharp part no stated licence · LBH latent upscaler weights Apache-2.0, its node code MIT · ComfyUI-Open-H3-Regenerate Apache-2.0 · Qwen3-VL-32B base Apache-2.0",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": false
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-regenerate-h3.json)",
+  "notes": "rdh9616's \"Open-H3 Regenerate 2K - Draft Video\" example (ComfyUI-Open-H3-Regenerate at 9b686c5) without the note, the three PreviewAny nodes and OpenH3VideoToPrompt: the prompt goes straight into CLIPTextEncode 16, so nothing calls a server from inside the graph. curve_name \"none\" (the tensors of the Sharp curve branches are zero in the blocks checked), so the curve table is never read (\"(model's own table)\": no 21 GB ref2va file needed). A Video Slice (29) in front cuts the 15 s window a longer clip is regenerated in (startTime, duration; 0 = the whole clip). Prepare Draft (11) resamples to 24 fps, cover-crops to draftSize (768p for H3 drafts, 576p for other models; a portrait clip gets the preset turned, and any other shape is cropped to 16:9, since the upscale always targets 16:9 or 9:16) and cuts frames (round(seconds x 24), at most 360 = 15 s per pass); Save Refined Latent (24) and Finish (26) read its frame count. The LBH upscaler puts the latent on the target grid (resolution: 1080p (1920x1080) | 2k (2560x1440) | 4k (3840x2160), 4K via 2K), the refine re-noises it to startSigma (0 = the release 0.909 grid; Close 0.7, Balanced 0.8) and runs steps (3, or 2 = Faster) Euler steps at CFG 1 with Sol-Attn sparse attention and the audio held as encoded silence; the refined latent is saved before decoding (output/open_h3_latents/, redo a failed decode with rdh's \"Decode Saved Latent\" graph) and decoded by the fast H3 VAE decoder (tiled H3 VAE fallback). Finish trims the padding, crops 1088 -> 1080 and 2176 -> 2160 and cuts the draft's own sound to length, which CreateVideo muxes back at 24 fps. Measured by the pack's author: about 3 min per 5 s at 2K on a 72 GB RTX PRO 5000 (9.5 min with dense attention); 22 s on a B200 (NVIDIA); a community run reached about 1080p on 32 GB with a lossy LoRA. The packs were tested by their author on ComfyUI 0.42.0.",
+  "bind": {
+    "video": [
+      [
+        "9",
+        "file"
+      ]
+    ],
+    "prompt": [
+      [
+        "16",
+        "text"
+      ]
+    ],
+    "resolution": [
+      [
+        "17",
+        "resolution"
+      ]
+    ],
+    "draftSize": [
+      [
+        "11",
+        "size"
+      ]
+    ],
+    "frames": [
+      [
+        "11",
+        "max_frames"
+      ]
+    ],
+    "startSigma": [
+      [
+        "19",
+        "start_sigma"
+      ]
+    ],
+    "steps": [
+      [
+        "19",
+        "steps"
+      ]
+    ],
+    "seed": [
+      [
+        "20",
+        "noise_seed"
+      ]
+    ],
+    "startTime": [
+      [
+        "29",
+        "start_time"
+      ]
+    ],
+    "duration": [
+      [
+        "29",
+        "duration"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "28",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "frames": 121,
+    "steps": 3,
+    "duration": 0,
+    "startTime": 0,
+    "resolution": "2k (2560x1440)",
+    "draftSize": "768p (1344x768)",
+    "startSigma": 0.8,
+    "fps": 24
+  },
+  "limits": {
+    "maxFrames": 360
+  },
+  "validationError": "HTTP 400: missing_node_type: Node 'Open-H3 Regenerate LoRA (curve branches off)' not found. The custom node may not be installed. (Node ID '#3')"
+}

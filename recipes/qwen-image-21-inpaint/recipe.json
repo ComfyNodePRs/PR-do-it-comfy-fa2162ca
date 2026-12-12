@@ -1,0 +1,143 @@
+{
+  "id": "qwen-image-21-inpaint",
+  "title": "Qwen-Image 2.1 Inpaint (crop around the mask, paste back)",
+  "does": "inpaint",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "default": ""
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "mask": {
+      "type": "string",
+      "media": "image",
+      "description": "A black and white mask: white is the area to change."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 25
+    },
+    "vae": {
+      "type": "string",
+      "description": "Sets vae_name on Load VAE (VAELoader).",
+      "default": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "required": [
+    "image",
+    "mask",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "90",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 20,
+    "diskGb": 17.3,
+    "models": [
+      {
+        "file": "qwen_image_2.1_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_int8_convrot.safetensors",
+        "sizeGb": 7.26
+      },
+      {
+        "file": "qwen3vl_8b_int8_convrot.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+        "sizeGb": 9.35
+      },
+      {
+        "file": "qwen_image_2.1_vae_bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors",
+        "sizeGb": 0.68
+      },
+      {
+        "file": "texture_fix_vae_for_qwen_image_2.1_bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/madebyollin/texture-fix-vae-for-qwen-image-2.1/resolve/9a10df811f183323e4e94d255c18add1924ce340/texture_fix_vae_for_qwen_image_2.1_bf16.safetensors",
+        "sizeGb": 0.68,
+        "optional": true
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ausboss-nodes",
+        "repo": "https://github.com/ausboss/ComfyUI-AusBoss"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "Qwen Research License Agreement (Qwen-Image 2.1): NON-COMMERCIAL, research and evaluation only; AusBoss nodes MIT; Texture-Fix VAE (madebyollin @ 9a10df81, optional: Options → Decoder Clean): Qwen Research License (card: license_name qwen-research)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/qwen-image-21-inpaint.json)",
+  "notes": "The AusBoss pack's example \"Qwen Image 2.1 Inpaint (AusBoss)\", its two subgraphs flattened: Crop For Inpaint (context 1.6, blend 8 px, multiple 32, 1.5 MP, bicubic) -> GrowMask 8 on the crop's mask -> StringFormat \"{a} Keep everything else exactly the same.\" -> TextEncodeQwenImage21 with the crop as image 1 (resolution 0) -> VAEEncode of the crop + SetLatentNoiseMask -> QwenImage21Cache -> KSampler 25 steps, cfg 1, euler, simple -> SplitImageWithAlpha -> Stitch Inpaint (classic, no colour match) back into the full picture. mask = separate uploaded PNG, same size as image, read from the RED channel: white = change (as flux1-fill-inpaint). Removed: Mask by Touch and its SAM 3.1 model (the mask is uploaded), the speed LoRA (off in the example), the crop/pad loader (LoadImage), compare, timer and notes. Prompt: say what goes in the painted area like asking a person (\"Replace the cup with a glass of orange juice\"). Options → Decoder \"Clean\" sets vae to the Texture-Fix VAE (madebyollin, a finetuned Qwen-Image 2.1 decoder, Qwen Research License; optional file, which the GPU pre-flight asks for when Clean is picked).",
+  "bind": {
+    "prompt": [
+      [
+        "22",
+        "values.a"
+      ]
+    ],
+    "image": [
+      [
+        "10",
+        "image"
+      ]
+    ],
+    "mask": [
+      [
+        "11",
+        "image"
+      ]
+    ],
+    "seed": [
+      [
+        "27",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "27",
+        "steps"
+      ]
+    ],
+    "vae": [
+      [
+        "3",
+        "vae_name"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "90",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 25
+  },
+  "limits": {}
+}

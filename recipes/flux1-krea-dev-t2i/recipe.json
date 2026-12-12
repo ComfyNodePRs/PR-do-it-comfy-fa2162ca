@@ -1,0 +1,159 @@
+{
+  "id": "flux1-krea-dev-t2i",
+  "title": "FLUX.1 Krea [dev] Text to Image",
+  "does": "t2i",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "Highly realistic portrait of a Nordic woman with blonde hair and blue eyes, gaze sharp and intellectual. The lighting should reflect the unique coolness of Northern Europe. Outfit is minimalist and modern, background is blurred in cool tones. Needs to perfectly capture the characteristics of a Scandinavian woman. solo, Centered composition\n"
+      ]
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 2048,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 2048,
+      "multipleOf": 16
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 20
+    },
+    "guidance": {
+      "type": "number",
+      "description": "Distilled guidance strength.",
+      "default": 3.5
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "9",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 16,
+    "diskGb": 22.3,
+    "models": [
+      {
+        "file": "clip_l.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "t5xxl_fp16.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp16.safetensors",
+        "sizeGb": 9.79
+      },
+      {
+        "file": "ae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors",
+        "sizeGb": 0.34
+      },
+      {
+        "file": "flux1-krea-dev_fp8_scaled.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/FLUX.1-Krea-dev_ComfyUI/resolve/main/split_files/diffusion_models/flux1-krea-dev_fp8_scaled.safetensors",
+        "sizeGb": 11.9
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template flux1_krea_dev from comfyui-workflow-templates 0.11.86 (modified, see notes)",
+  "notes": "Photorealistic \"opinionated\" FLUX.1 dev fine-tune by Krea (fp8 scaled weights). Shares text encoders + ae.safetensors with flux1-dev-t2i.",
+  "bind": {
+    "prompt": [
+      [
+        "200:195",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "200:196",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "200:196",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "200:197",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "200:197",
+        "steps"
+      ]
+    ],
+    "guidance": [
+      [
+        "1001",
+        "guidance"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "9",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 20,
+    "guidance": 3.5
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048,
+    "dimensionMultiple": 16
+  },
+  "sizes": {
+    "maxMegapixels": 2
+  }
+}

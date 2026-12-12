@@ -1,0 +1,139 @@
+{
+  "id": "body-double-photo-instanthmr",
+  "title": "Body Double photo (every person's double over their whole outline, a pose render and a skinned GLB)",
+  "does": "body-capture",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "look": {
+      "type": "string",
+      "description": "Sets look on Every person's double in the look (BodyDoubleLook).",
+      "default": "holo"
+    },
+    "maxPeople": {
+      "type": "integer",
+      "description": "Sets max_detections on Find the people (RTDETR_detect).",
+      "default": 8
+    }
+  },
+  "required": [
+    "image"
+  ],
+  "outputs": [
+    {
+      "node": "7",
+      "kind": "image"
+    },
+    {
+      "node": "12",
+      "kind": "model3d",
+      "role": "body"
+    },
+    {
+      "node": "9",
+      "kind": "image",
+      "role": "pose"
+    }
+  ],
+  "needs": {
+    "vramGb": 8,
+    "diskGb": 4.7,
+    "models": [
+      {
+        "file": "rt_detr_v4-x-hgnet_fp16.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/RT-DETR/resolve/8d913979f84c84f155b70ee77d96571a4728430b/diffusion_models/rt_detr_v4-x-hgnet_fp16.safetensors",
+        "sizeGb": 0.12
+      },
+      {
+        "file": "instanthmr_medium.safetensors",
+        "folder": "detection",
+        "url": "https://huggingface.co/jtydhr88/ComfyUI-InstantHMR/resolve/964effb58c3358ca8a0e35da386f49de1480ac9e/instanthmr_medium.safetensors",
+        "sizeGb": 0.18
+      },
+      {
+        "file": "sam_3d_body_dinov3_int8_convrot.safetensors",
+        "folder": "detection",
+        "url": "https://huggingface.co/Comfy-Org/sam-3d-body/resolve/7c974aea58e062252a6cb5b6f9b7f639d545b729/detection/sam_3d_body_dinov3_int8_convrot.safetensors",
+        "sizeGb": 1.99
+      },
+      {
+        "file": "sam3.1_multiplex_fp16.safetensors",
+        "folder": "checkpoints",
+        "url": "https://huggingface.co/Comfy-Org/sam3.1/resolve/main/checkpoints/sam3.1_multiplex_fp16.safetensors",
+        "sizeGb": 1.75
+      },
+      {
+        "file": "moge_2_vitl_normal_fp16.safetensors",
+        "folder": "geometry_estimation",
+        "url": "https://huggingface.co/Comfy-Org/MoGe/resolve/main/geometry_estimation/moge_2_vitl_normal_fp16.safetensors",
+        "sizeGb": 0.66
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-BodyDouble",
+        "repo": "https://github.com/workingprototype/Fuobe/tree/e5ed1abefc958ce937594aeffa6d5319cb39ff36/comfy-nodes/ComfyUI-BodyDouble"
+      },
+      {
+        "name": "ComfyUI-InstantHMR",
+        "repo": "https://github.com/workingprototype/Fuobe/tree/e4b74735062298af07bb931aed280a440d1b2958/comfy-nodes/ComfyUI-InstantHMR"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "InstantHMR weights SAM License: the medium file is NON-COMMERCIAL (some training images are research-only); instanthmr_medium_commercial is the commercial-use variant. ComfyUI-InstantHMR code Apache-2.0; ComfyUI-BodyDouble MIT; MHR body model Apache-2.0; RT-DETR v4 Apache-2.0; SAM 3.1 and SAM 3D Body (its rig, for the skinned GLB) under Meta's SAM License, commercial use allowed under its terms; MoGe-2 MIT; VideoHelperSuite GPL-3.0 code",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/body-double-photo-instanthmr.json)",
+  "notes": "RT-DETR v4 x (fp16, class person, threshold 0.5, up to maxPeople boxes) -> InstantHMR medium (HGNetV2-B4, 288 px square crops 1.2x the box, focal 1.05x the image diagonal) -> one MHR body per person -> BodyDoubleFit (each body moved so its 3D keypoints land on its 2D keypoints; the network's translation is kept when the fit runs away). The double covers each person's whole outline, clothes and hair included: SAM 3.1 segments every RT-DETR person box (one mask per frame), MoGe-2 (resolution 9) gives the picture's normals and depth, and BodyDoubleLook fills the mask in the look: holo (normals), clay (normals lit from above left), thermal (nearness and facing on a Turbo colour map), ghost (holo at half strength), xray (cyan glass with bright rims) or skeleton (the SCAIL skeleton over the picture). Role pose: the SCAIL render on black. Role body: BuildPoseFile body_mesh with the SAM 3D Body int8 rig: one skinned mesh per person (127 joints, 72 face morph targets), centred. On a CPU alone: about 2.5 min a 2048 px photo, most of it MoGe; seconds on a GPU.",
+  "bind": {
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "look": [
+      [
+        "40",
+        "look"
+      ]
+    ],
+    "maxPeople": [
+      [
+        "3",
+        "max_detections"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "7",
+        "filename_prefix"
+      ],
+      [
+        "12",
+        "filename_prefix"
+      ],
+      [
+        "9",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "look": "holo",
+    "maxPeople": 8
+  },
+  "limits": {
+    "maxWidth": 4096,
+    "maxHeight": 4096
+  }
+}

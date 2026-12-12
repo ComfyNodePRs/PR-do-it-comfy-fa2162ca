@@ -1,0 +1,230 @@
+{
+  "id": "ltx2-i2v",
+  "title": "LTX-2 Image to Video + Audio",
+  "does": "i2v",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "A close-up shot of a young waitress in a retro 1950s diner, her warm brown eyes meeting the camera with a gentle smile. She wears a black polka-dot dress with an elegant cream lace collar, her reddish-brown hair styled in an elaborate updo with delicate curls framing her freckled face. Soft, warm light from overhead fixtures illuminates her features as she stands behind a yellow counter. The camera begins slightly to her side, then slowly pushes in toward her face, revealing the subtle rosy blush on her cheeks. In the blurred background, the soft teal walls and a glowing red \"Diner\" sign create a nostalgic atmosphere. The ambient sounds of clinking dishes, distant conversations, and the gentle hum of a jukebox fill the air. She tilts her head slightly and says in a friendly, warm voice: \"Welcome to Rosie's. What can I get for you today?\" The mood is inviting, timeless, and full of classic American diner charm."
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": "blurry, low quality, still frame, frames, watermark, overlay, titles, has blurbox, has subtitles"
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1280,
+      "maximum": 1920,
+      "multipleOf": 64
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 720,
+      "maximum": 1920,
+      "multipleOf": 64
+    },
+    "frames": {
+      "type": "integer",
+      "description": "Number of frames. Prefer duration (seconds).",
+      "default": 121,
+      "maximum": 257
+    },
+    "fps": {
+      "type": "integer",
+      "description": "Frames per second.",
+      "default": 25
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 20
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 4
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    },
+    "duration": {
+      "type": "number",
+      "description": "Length in seconds. Sets frames for you.",
+      "exclusiveMinimum": 0
+    }
+  },
+  "required": [
+    "image",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "75",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 32,
+    "diskGb": 45.2,
+    "models": [
+      {
+        "file": "ltx-2-19b-dev-fp8.safetensors",
+        "folder": "checkpoints",
+        "url": "https://huggingface.co/Lightricks/LTX-2/resolve/main/ltx-2-19b-dev-fp8.safetensors",
+        "sizeGb": 27.08
+      },
+      {
+        "file": "gemma_3_12B_it_fp4_mixed.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/ltx-2/resolve/main/split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+        "sizeGb": 9.45
+      },
+      {
+        "file": "ltx-2-19b-distilled-lora-384.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/Lightricks/LTX-2/resolve/main/ltx-2-19b-distilled-lora-384.safetensors",
+        "sizeGb": 7.67
+      },
+      {
+        "file": "ltx-2-spatial-upscaler-x2-1.0.safetensors",
+        "folder": "latent_upscale_models",
+        "url": "https://huggingface.co/Lightricks/LTX-2/resolve/main/ltx-2-spatial-upscaler-x2-1.0.safetensors",
+        "sizeGb": 1
+      },
+      {
+        "file": "ltx-2-19b-dev-fp4.safetensors",
+        "folder": "checkpoints",
+        "url": "https://huggingface.co/Lightricks/LTX-2/resolve/main/ltx-2-19b-dev-fp4.safetensors",
+        "sizeGb": 19.99,
+        "optional": true
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template video_ltx2_i2v from comfyui-workflow-templates 0.11.86",
+  "notes": "Input image is center-cropped/resized to width x height (node 102). Same two-stage pipeline as ltx2-t2v; produces audio. fps (25 by default) must be set in three places (all listed).",
+  "bind": {
+    "prompt": [
+      [
+        "92:3",
+        "text"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "92:4",
+        "text"
+      ]
+    ],
+    "image": [
+      [
+        "98",
+        "image"
+      ]
+    ],
+    "width": [
+      [
+        "102",
+        "resize_type.width"
+      ]
+    ],
+    "height": [
+      [
+        "102",
+        "resize_type.height"
+      ]
+    ],
+    "frames": [
+      [
+        "92:62",
+        "value"
+      ]
+    ],
+    "fps": [
+      [
+        "92:22",
+        "frame_rate"
+      ],
+      [
+        "92:51",
+        "frame_rate"
+      ],
+      [
+        "92:97",
+        "fps"
+      ]
+    ],
+    "seed": [
+      [
+        "92:11",
+        "noise_seed"
+      ],
+      [
+        "92:67",
+        "noise_seed"
+      ]
+    ],
+    "steps": [
+      [
+        "92:9",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "92:47",
+        "cfg"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "75",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1280,
+    "height": 720,
+    "frames": 121,
+    "fps": 25,
+    "steps": 20,
+    "cfg": 4,
+    "frameStep": 8
+  },
+  "limits": {
+    "maxWidth": 1920,
+    "maxHeight": 1920,
+    "maxFrames": 257,
+    "dimensionMultiple": 64
+  }
+}

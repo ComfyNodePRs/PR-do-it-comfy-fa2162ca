@@ -1,0 +1,122 @@
+{
+  "id": "captions-whisper-burnin",
+  "title": "Captions in one job: Whisper large-v3-turbo word timestamps burned into the frames (non-commercial code)",
+  "does": "captions",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "sourceLanguage": {
+      "type": "string",
+      "description": "Sets language on Apply Whisper.",
+      "default": "auto"
+    },
+    "whisperModel": {
+      "type": "string",
+      "description": "Sets model on Apply Whisper.",
+      "default": "large-v3-turbo"
+    },
+    "fontSize": {
+      "type": "integer",
+      "description": "Sets font_size on Add Subtitles To Frames.",
+      "default": 90
+    },
+    "fontColor": {
+      "type": "string",
+      "description": "Sets font_color on Add Subtitles To Frames.",
+      "default": "white"
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "5",
+      "kind": "video"
+    },
+    {
+      "node": "7",
+      "kind": "text",
+      "role": "transcript"
+    }
+  ],
+  "needs": {
+    "vramGb": 6,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+      },
+      {
+        "name": "ComfyUI-Whisper",
+        "repo": "https://github.com/yuvraj108c/ComfyUI-Whisper"
+      }
+    ],
+    "autoDownloads": [
+      "Apply Whisper downloads large-v3-turbo.pt (1.62 GB) into models/stt/whisper on first run"
+    ]
+  },
+  "licence": "Whisper weights MIT (OpenAI); ComfyUI-Whisper code CC-BY-NC-SA-4.0 (NON-COMMERCIAL: the author asks to be contacted for commercial use)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/captions-whisper-burnin.json)",
+  "notes": "All-ComfyUI alternative that transcribes and burns in one job (word-by-word captions from words_alignment). One style per run (font, size, colour, border, centred). The default open route is captions-qwen3-asr + captions-burnin (chosen because of this NC code licence, which is now information: Settings → Models & licences); install-comfyui.sh installs ComfyUI-Whisper unless NC_PACKS=0. Save SRT (not an output node) is dropped; the transcript text is kept. VHS_LoadVideoFFmpeg decodes the whole clip and Add Subtitles To Frames copies it (about 2.5 copies of the frames in RAM): the provider refuses clips that would need more than half of the ComfyUI server's RAM and points to the chunked route. sourceLanguage takes Whisper's own names (the provider maps ISO codes: tl/fil -> Tagalog, he -> Hebrew).",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "video"
+      ]
+    ],
+    "sourceLanguage": [
+      [
+        "3",
+        "language"
+      ]
+    ],
+    "whisperModel": [
+      [
+        "3",
+        "model"
+      ]
+    ],
+    "fontSize": [
+      [
+        "4",
+        "font_size"
+      ]
+    ],
+    "fontColor": [
+      [
+        "4",
+        "font_color"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "5",
+        "filename_prefix"
+      ],
+      [
+        "7",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "fontSize": 90,
+    "sourceLanguage": "auto",
+    "whisperModel": "large-v3-turbo",
+    "fontColor": "white"
+  },
+  "limits": {}
+}

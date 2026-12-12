@@ -1,0 +1,124 @@
+{
+  "id": "music-yue2-song",
+  "title": "YuE2 3B: lyrics to song (style + lyrics, ABC planning)",
+  "does": "music",
+  "status": "ready",
+  "inputs": {
+    "tags": {
+      "type": "string",
+      "description": "Style tags for the music.",
+      "default": "English, warm female vocal, contemporary pop, 96 BPM, piano, rounded electric bass, restrained drums"
+    },
+    "lyrics": {
+      "type": "string",
+      "description": "Song lyrics.",
+      "default": "[Verse]\nMorning light across the window\n\n[Chorus]\nRun with me into the sunlight"
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Length in seconds.",
+      "default": 120,
+      "maximum": 300
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 32
+    }
+  },
+  "required": [],
+  "outputs": [
+    {
+      "node": "8",
+      "kind": "audio"
+    }
+  ],
+  "needs": {
+    "vramGb": 12,
+    "diskGb": 4.0,
+    "models": [
+      {
+        "file": "yue2_3b_int8_convrot.safetensors",
+        "folder": "checkpoints",
+        "url": "https://huggingface.co/Comfy-Org/YuE2/resolve/main/checkpoints/yue2_3b_int8_convrot.safetensors",
+        "sizeGb": 3.96
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "CC-BY-NC-4.0 (m-a-p/YuE2-3B @ 8f24312f weights; the Comfy-Org/YuE2 repack @ 2f76ca75 is tagged the same)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/music-yue2-song.json)",
+  "notes": "From the core template audio_yue2_text2music from comfyui-workflow-templates 0.11.86 (comfyui_workflow_templates_json 0.1.112), hand-transcribed: MP3 V0. tags = the style (language, genre, vocal, tempo, instruments), lyrics with section tags ([Verse] [Chorus] [Bridge] [Outro]); only the words to be sung. YuE2 Generate ABC plans melody and chords (\"full\") before the song; YuE2 Generate Music makes the tokens and the seconds the empty latent takes. duration = max_duration, an upper bound reduced for long prompts. KSampler 32 steps, cfg 1, dpm_2 / sgm_uniform, as the template. Checkpoint int8 3.96 GB (bf16 7.8 GB). VRAM is not published: 12 GB is Fuobe's estimate for the int8 checkpoint.",
+  "bind": {
+    "tags": [
+      [
+        "2",
+        "style"
+      ],
+      [
+        "3",
+        "style"
+      ]
+    ],
+    "lyrics": [
+      [
+        "2",
+        "lyrics"
+      ],
+      [
+        "3",
+        "lyrics"
+      ]
+    ],
+    "duration": [
+      [
+        "3",
+        "max_duration"
+      ]
+    ],
+    "seed": [
+      [
+        "2",
+        "seed"
+      ],
+      [
+        "3",
+        "seed"
+      ],
+      [
+        "6",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "6",
+        "steps"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "8",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 32,
+    "duration": 120
+  },
+  "limits": {
+    "maxDurationSec": 300
+  }
+}

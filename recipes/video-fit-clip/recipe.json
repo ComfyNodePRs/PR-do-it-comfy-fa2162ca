@@ -1,0 +1,147 @@
+{
+  "id": "video-fit-clip",
+  "title": "One clip cut, retimed and framed for a packet-copy join: start/length at a set fps, centre crop, its sound or silence (VHS meta-batch, no model)",
+  "does": "trim",
+  "status": "needs-glue",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "startTime": {
+      "type": "integer",
+      "description": "Where to start in the clip, in seconds.",
+      "default": 0
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Length in seconds.",
+      "default": 0
+    },
+    "fps": {
+      "type": "integer",
+      "description": "Frames per second.",
+      "default": 30
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1280,
+      "maximum": 2048,
+      "multipleOf": 2
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 720,
+      "maximum": 2048,
+      "multipleOf": 2
+    },
+    "framesPerBatch": {
+      "type": "integer",
+      "description": "Sets frames_per_batch on Meta batch: re-queue every framesPerBatch frames (memory stays flat) (VHS_BatchManager).",
+      "default": 64
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "4",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "n/a (no model; ComfyUI core + VideoHelperSuite GPL-3.0 code)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-fit-clip.json)",
+  "notes": "The Canvas Video concatenator, one job per clip, then video-concat-encoded joins them: every clip comes out at the film's size (width x height, scaled to cover and centre-cropped), at fps (30) and as H.264 + AAC from VHS, so ConcatenateVideo can copy the packets. VHS_LoadVideoFFmpeg (ffmpeg decodes the colours as the file tags them) resamples to fps and starts at startTime, keeping round(duration x fps) (duration 0 = to the end); its sound is cut to the same window (VHS lazy audio: start = startTime, length = kept frames / fps), so picture and sound stay in sync. framesPerBatch frames per pass (64): memory stays flat however long the clip. Muted clips and clips with no sound: the provider replaces the combine's audio with an EmptyAudio as long as the window (silenceVhsAudio), so every clip of a film has a sound track; when the window's length is unknown (no header, no end) the sound is dropped instead.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "video"
+      ]
+    ],
+    "startTime": [
+      [
+        "8",
+        "value"
+      ]
+    ],
+    "duration": [
+      [
+        "9",
+        "value"
+      ]
+    ],
+    "fps": [
+      [
+        "5",
+        "value"
+      ]
+    ],
+    "width": [
+      [
+        "3",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "3",
+        "height"
+      ]
+    ],
+    "framesPerBatch": [
+      [
+        "2",
+        "frames_per_batch"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "4",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "duration": 0,
+    "startTime": 0,
+    "framesPerBatch": 64
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048,
+    "dimensionMultiple": 2
+  }
+}

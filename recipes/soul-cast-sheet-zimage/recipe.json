@@ -1,0 +1,195 @@
+{
+  "id": "soul-cast-sheet-zimage",
+  "title": "Soul Cast: Z-Image Turbo character turnaround sheet (front, three-quarter, profile, back)",
+  "does": "character-sheet",
+  "status": "ready",
+  "inputs": {
+    "sheetPrompt": {
+      "type": "string",
+      "description": "Sets string_a on StringConcatenate.",
+      "default": "Character turnaround reference sheet on a seamless light grey background, the same person shown four times side by side, full body: front view, three-quarter view, side profile, back view. Consistent face, hair, body and outfit, even studio light:"
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "a 30-year-old Nigerian woman, athletic build, short natural hair, gold hoop earrings, olive bomber jacket, black cargo trousers, white sneakers"
+      ]
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 2048,
+      "maximum": 2048,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 2048,
+      "multipleOf": 16
+    },
+    "columns": {
+      "type": "integer",
+      "description": "Sets columns on ImageGridtoBatch.",
+      "default": 4
+    },
+    "rows": {
+      "type": "integer",
+      "description": "Sets rows on ImageGridtoBatch.",
+      "default": 1
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 8
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "26",
+      "kind": "image",
+      "role": "sheet"
+    },
+    {
+      "node": "28",
+      "kind": "image",
+      "role": "tiles"
+    }
+  ],
+  "needs": {
+    "vramGb": 14,
+    "diskGb": 20.7,
+    "models": [
+      {
+        "file": "z_image_turbo_bf16.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_bf16.safetensors",
+        "sizeGb": 12.31
+      },
+      {
+        "file": "qwen_3_4b.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors",
+        "sizeGb": 8.04
+      },
+      {
+        "file": "ae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors",
+        "sizeGb": 0.34
+      },
+      {
+        "file": "z_image_turbo_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_int8_convrot.safetensors",
+        "sizeGb": 6.2,
+        "optional": true
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-KJNodes",
+        "repo": "https://github.com/kijai/ComfyUI-KJNodes"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (Z-Image Turbo)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/soul-cast-sheet-zimage.json)",
+  "notes": "The app compiles the Soul Cast fields (genre, era, archetype, age, build, hair, outfit...) into prompt; a batch of casts = several seeds. The sheet is cut into the 4 views; \"Save as character\" turns one into an element (optionally an AI-Toolkit LoRA from the views).",
+  "bind": {
+    "sheetPrompt": [
+      [
+        "20",
+        "string_a"
+      ]
+    ],
+    "prompt": [
+      [
+        "20",
+        "string_b"
+      ]
+    ],
+    "width": [
+      [
+        "23",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "23",
+        "height"
+      ]
+    ],
+    "columns": [
+      [
+        "27",
+        "columns"
+      ]
+    ],
+    "rows": [
+      [
+        "27",
+        "rows"
+      ]
+    ],
+    "seed": [
+      [
+        "24",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "24",
+        "steps"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "26",
+        "filename_prefix"
+      ],
+      [
+        "28",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 2048,
+    "height": 1024,
+    "steps": 8,
+    "columns": 4,
+    "rows": 1
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048,
+    "dimensionMultiple": 16
+  }
+}

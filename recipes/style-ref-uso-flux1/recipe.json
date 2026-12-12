@@ -1,0 +1,183 @@
+{
+  "id": "style-ref-uso-flux1",
+  "title": "Style reference: USO on FLUX.1 [dev], two stacked style images (non-commercial base)",
+  "does": "style-reference",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "image2": {
+      "type": "string",
+      "media": "image",
+      "description": "A second picture."
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "A portrait of a woman in a sunlit kitchen"
+      ]
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 2048,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 2048,
+      "multipleOf": 16
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 20
+    },
+    "guidance": {
+      "type": "number",
+      "description": "Distilled guidance strength.",
+      "default": 3.5
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "image",
+    "image2",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "26",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 20,
+    "diskGb": 18.6,
+    "models": [
+      {
+        "file": "flux1-dev-fp8.safetensors",
+        "folder": "checkpoints",
+        "url": "https://huggingface.co/Comfy-Org/flux1-dev/resolve/main/flux1-dev-fp8.safetensors",
+        "sizeGb": 17.25
+      },
+      {
+        "file": "uso-flux1-dit-lora-v1.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/Comfy-Org/USO_1.0_Repackaged/resolve/main/split_files/loras/uso-flux1-dit-lora-v1.safetensors",
+        "sizeGb": 0.48
+      },
+      {
+        "file": "uso-flux1-projector-v1.safetensors",
+        "folder": "model_patches",
+        "url": "https://huggingface.co/Comfy-Org/USO_1.0_Repackaged/resolve/main/split_files/model_patches/uso-flux1-projector-v1.safetensors",
+        "sizeGb": 0.02
+      },
+      {
+        "file": "sigclip_vision_patch14_384.safetensors",
+        "folder": "clip_vision",
+        "url": "https://huggingface.co/Comfy-Org/sigclip_vision_384/resolve/main/sigclip_vision_patch14_384.safetensors",
+        "sizeGb": 0.86
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "USO LoRA/projector Apache-2.0, but the FLUX.1 [dev] base is NON-COMMERCIAL (outputs may be used commercially per the BFL licence; running it as a paid service is not)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/style-ref-uso-flux1.json)",
+  "notes": "ByteDance USO style-only reference: each USOStyleReference stacks one more style image (CLIPVisionEncode + USOStyleReference pairs). 20 steps, guidance 3.5, cfg 1.",
+  "bind": {
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "image2": [
+      [
+        "2",
+        "image"
+      ]
+    ],
+    "prompt": [
+      [
+        "20",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "23",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "23",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "24",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "24",
+        "steps"
+      ]
+    ],
+    "guidance": [
+      [
+        "21",
+        "guidance"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "26",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 20,
+    "guidance": 3.5
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048,
+    "dimensionMultiple": 16
+  },
+  "sizes": {
+    "maxMegapixels": 2
+  }
+}

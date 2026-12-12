@@ -1,0 +1,136 @@
+{
+  "id": "music-minimax-3",
+  "title": "MiniMax Music 3: full songs with vocals up to 5 minutes (caption + lyrics)",
+  "does": "music",
+  "status": "ready",
+  "inputs": {
+    "tags": {
+      "type": "string",
+      "description": "Style tags for the music.",
+      "default": "Warm acoustic pop, 96 BPM, soft female vocal, fingerpicked guitar and light drums"
+    },
+    "lyrics": {
+      "type": "string",
+      "description": "Song lyrics.",
+      "default": "[Instrumental]"
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Length in seconds.",
+      "default": 120,
+      "maximum": 300
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 30
+    },
+    "tiledDecode": {
+      "type": "boolean",
+      "description": "Sets switch on Tiled decode? (ComfySwitchNode).",
+      "default": false
+    }
+  },
+  "required": [],
+  "outputs": [
+    {
+      "node": "11",
+      "kind": "audio"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 11.9,
+    "models": [
+      {
+        "file": "minimax_music3_dit_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/MiniMax-Music-3/resolve/main/diffusion_models/minimax_music3_dit_int8_convrot.safetensors",
+        "sizeGb": 2.5
+      },
+      {
+        "file": "minimax_music3_text_encoder_pruned_int8_convrot.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/MiniMax-Music-3/resolve/main/text_encoders/minimax_music3_text_encoder_pruned_int8_convrot.safetensors",
+        "sizeGb": 9.2
+      },
+      {
+        "file": "minimax_music3_dav.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/MiniMax-Music-3/resolve/main/vae/minimax_music3_dav.safetensors",
+        "sizeGb": 0.22
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "MiniMax-Music3 Community License (MiniMaxAI/MiniMax-Music3 @ 1b525ccb: MIT-style grant with the notice kept and an Acceptable Use Policy; a commercial product must show \"MiniMax-Music3\" in its interface; MiniMax's written authorisation above US$20M yearly revenue); the Comfy-Org repack @ 9e364ccd is tagged Apache-2.0",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/music-minimax-3.json)",
+  "notes": "From the core template audio_minimax_music_3 from comfyui-workflow-templates 0.11.86 (comfyui_workflow_templates_json 0.1.112), hand-transcribed: int8 DiT, MP3 V0. tags = the caption (style, mood, vocals, arrangement; the template suggests Global Metadata, Vocal Details and Arrangement), lyrics with section tags on lines of their own ([Intro] [Verse] [Pre-Chorus] [Chorus] [Post-Chorus] [Bridge] [Instrumental] [Solo] [Outro]); \"[Instrumental]\" when there are no words. duration = max_duration, an upper bound (the model can end the song earlier; 9,000 acoustic frames at 25 fps = 5 min). KSampler 30 steps, cfg 1.7, euler / simple and the encoder's cfg_scale 1.7 / top_k 50, as the template. 32 kHz stereo. The template's Tiled decode switch (VAEDecodeAudioTiled 1536 / 64): less VRAM for long songs, a small risk of seams; tiledDecode true for songs over 120 s. VRAM 24 GB, the card's figure: under 24 GB at full precision and about 22 GB with CPU offload; its 8 GB figure streams the language model layer by layer (diffusers group offload), which the core node does not do (ComfyUI's own partial loading may still fit smaller cards). Files: DiT int8 2.5 GB (fp16 4.91, fp32 9.83), pruned int8 encoder 9.2 GB (pruned bf16 16.71, full bf16 18.47), DAV VAE 0.22 GB.",
+  "bind": {
+    "tags": [
+      [
+        "4",
+        "caption"
+      ]
+    ],
+    "lyrics": [
+      [
+        "4",
+        "lyrics"
+      ]
+    ],
+    "duration": [
+      [
+        "4",
+        "max_duration"
+      ]
+    ],
+    "seed": [
+      [
+        "4",
+        "seed"
+      ],
+      [
+        "7",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "7",
+        "steps"
+      ]
+    ],
+    "tiledDecode": [
+      [
+        "10",
+        "switch"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "11",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 30,
+    "duration": 120,
+    "tiledDecode": false
+  },
+  "limits": {
+    "maxDurationSec": 300
+  }
+}

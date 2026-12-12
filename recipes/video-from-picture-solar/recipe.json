@@ -1,0 +1,129 @@
+{
+  "id": "video-from-picture-solar",
+  "title": "From picture, the video: SolarRenderer (MiniMax H3 + its 4-step and control LoRAs) animates the approved first frame with the part's motion as Metric3D normals; the clip's sound kept",
+  "does": "video-from-picture",
+  "status": "needs-glue",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    }
+  },
+  "required": [
+    "image",
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "63",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 41.2,
+    "models": [
+      {
+        "file": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/1c41cfca8ebba91d0af792a05c5761fb2c3a7975/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "sizeGb": 20.97
+      },
+      {
+        "file": "solarrenderer_4step_lora_rank64.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/mdevoz/SolarRendererRank64/resolve/984a10b7c167bbb94614f9644d5fedbb93a8c6e6/solarrenderer_4step_lora_rank64.safetensors",
+        "sizeGb": 0.69
+      },
+      {
+        "file": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/1c41cfca8ebba91d0af792a05c5761fb2c3a7975/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "sizeGb": 15.69
+      },
+      {
+        "file": "minimax_h3_video_vae_int8_convrot.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Kijai/MiniMax-H3-experimental/resolve/f5c3b1d5a63e008a691fca1b6096fd57a5307536/minimax_h3_video_vae_int8_convrot.safetensors",
+        "sizeGb": 3.17
+      },
+      {
+        "file": "solarrenderer_control_lora_rank64.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/mdevoz/SolarRendererRank64/resolve/984a10b7c167bbb94614f9644d5fedbb93a8c6e6/solarrenderer_control_lora_rank64.safetensors",
+        "sizeGb": 0.69
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-Fantastic-MiniMaxH3-PromptBuilder",
+        "repo": "https://github.com/Adudeguyman/ComfyUI-Fantastic-MiniMaxH3-PromptBuilder/tree/22e719fe89336c628383363182a4da3cb58d4f9b"
+      },
+      {
+        "name": "ComfyUI-KJNodes",
+        "repo": "https://github.com/kijai/ComfyUI-KJNodes"
+      },
+      {
+        "name": "ComfyUI-MiniMaxH3-Context-Loop",
+        "repo": "https://github.com/ethanfel/ComfyUI-MiniMaxH3-Context-Loop/tree/43afeffcc570beb5f7382593e79e4b211c7e02f6"
+      },
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+      },
+      {
+        "name": "SolarRenderer",
+        "repo": "https://github.com/Enderfga/SolarRenderer/tree/0ca4f5e45b062cc9e9aee506de46aabdc22e4c3d"
+      },
+      {
+        "name": "comfyui-h3-oneclick-swap",
+        "repo": "https://github.com/D3voz/comfyui-h3-oneclick-swap/tree/e44a56e92920000e675d14be484aea0d7498d63e"
+      },
+      {
+        "name": "comfyui_controlnet_aux",
+        "repo": "https://github.com/Fannovel16/comfyui_controlnet_aux/tree/a587a4c1594524c1d2de5cd1a86cd868ff448e1c"
+      }
+    ],
+    "autoDownloads": [
+      "Metric3D vit-small (metric_depth_vit_small_800k.pth) -> custom_nodes/comfyui_controlnet_aux/ckpts/JUGGHM/Metric3D (fetched on first run unless placed there)"
+    ]
+  },
+  "licence": "MiniMax H3 Community License (H3 Ref2VA, its VAEs, the packaged Qwen3-VL text encoder, the DMAD LoRA derived from it): territory EXCLUDES the US, the EU, the UK and South Korea; commercial use above US$20M yearly revenue needs MiniMax's written authorization; show \"MiniMax H3\" on the product's interface; no outputs used to improve other AI models · Qwen3-VL 8B describer Apache-2.0 · SAM 3.1 under Meta's SAM License · graphs from D3voz/openjutsu (MIT) · Context Loop nodes GPL-3.0, Fantastic PromptBuilder MIT, H3 OneClick Swap MIT · SolarRenderer LoRAs (rank 64): MiniMax H3 Community License; SolarRenderer code Apache-2.0 · Metric3D BSD-2-Clause",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-from-picture-solar.json)",
+  "notes": "video = the fitted part, image = the approved first frame. params.extra.openjutsu: seconds (17k+5 frames at 24 fps), quality 480p | 720p (canvas clamped to 2048 px), motion 0 | 512 | 768, seed, scene (the editable description, opening the detailed description). Parts over 170 frames need SolarRenderer's long-clip patch, which the install script applies.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "video"
+      ]
+    ],
+    "image": [
+      [
+        "20",
+        "image"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "63",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {
+    "maxDurationSec": 15
+  }
+}

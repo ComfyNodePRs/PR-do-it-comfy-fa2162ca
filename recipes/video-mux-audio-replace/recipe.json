@@ -1,0 +1,65 @@
+{
+  "id": "video-mux-audio-replace",
+  "title": "Replace a video's soundtrack with one audio track",
+  "does": "mux",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "audio": {
+      "type": "string",
+      "media": "audio",
+      "description": "The input sound."
+    }
+  },
+  "required": [
+    "audio",
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "8",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "n/a (no model)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-mux-audio-replace.json)",
+  "notes": "LoadVideo + LoadAudio -> Concatenate Video (complete_audio) -> SaveVideo: the picture is stream-copied, only the new soundtrack is encoded. The single-track variant of video-mux-audio (voice-over, narration, music). A soundtrack longer than the video is cut at the video's end. Runs on CPU (verified end to end through Fuobe).",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "audio": [
+      [
+        "3",
+        "audio"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "8",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {}
+}

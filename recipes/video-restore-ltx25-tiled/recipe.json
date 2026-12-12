@@ -1,0 +1,381 @@
+{
+  "id": "video-restore-ltx25-tiled",
+  "title": "Restore & colourise archive footage: LTX-2.5 22B distilled + the Restore IC-LoRA, tiled latent fusion, one 97-frame window with the 17-frame prefix hand-off (stage 2: the Detail Refine IC-LoRA) (ComfyUI-LTXVideo pack)",
+  "does": "restore-video",
+  "status": "untested",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "video2": {
+      "type": "string",
+      "media": "video",
+      "description": "A second clip."
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "a steam locomotive arriving at a small rural railway station in 1896, passengers in period coats and hats waiting on the platform, wooden station buildings, natural colour"
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": "modern cars, modern buildings, shipping containers, logos, signage, lettering, graffiti, blocky compression, banding, mosquito noise, ringing, blurry, smeared, ghosting, low resolution"
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 1
+    },
+    "fps": {
+      "type": "integer",
+      "description": "Frames per second.",
+      "default": 24
+    },
+    "windowStart": {
+      "type": "string",
+      "media": "video",
+      "description": "Sets skip_first_frames on the window: frame_load_cap frames from skip_first_frames, at the clip's own rate (no resample, no 8n+1 cut: the plan's windows are 8n+1) (VHS_LoadVideo)."
+    },
+    "windowFrames": {
+      "type": "string",
+      "media": "video",
+      "description": "Sets frame_load_cap on the window: frame_load_cap frames from skip_first_frames, at the clip's own rate (no resample, no 8n+1 cut: the plan's windows are 8n+1) (VHS_LoadVideo)."
+    },
+    "canvasWidth": {
+      "type": "integer",
+      "description": "Sets width on lanczos to the working canvas (1440 wide for 4:3, 1920x1088 for 16:9; the shape kept, multiples of 32): the guide never sees the small scan (ImageScale).",
+      "default": 1440
+    },
+    "canvasHeight": {
+      "type": "integer",
+      "description": "Sets height on lanczos to the working canvas (1440 wide for 4:3, 1920x1088 for 16:9; the shape kept, multiples of 32): the guide never sees the small scan (ImageScale).",
+      "default": 1088
+    },
+    "fieldWidth": {
+      "type": "integer",
+      "description": "Sets width on deinterlace (optional): one field, every other row (nearest, no blending); the canvas resize rebuilds the height. The provider removes it when off (ImageScale).",
+      "default": 640
+    },
+    "fieldHeight": {
+      "type": "integer",
+      "description": "Sets height on deinterlace (optional): one field, every other row (nearest, no blending); the canvas resize rebuilds the height. The provider removes it when off (ImageScale).",
+      "default": 240
+    },
+    "prefixFrom": {
+      "type": "string",
+      "media": "video",
+      "description": "Sets skip_first_frames on the window before's last 17 restored frames (prefix hand-off); the provider removes this branch on the first window (VHS_LoadVideo)."
+    },
+    "prefixFrames": {
+      "type": "integer",
+      "description": "Sets batch_index on the window's own frames: from prefixFrames on (the prefix the window before already made is dropped) (ImageFromBatch).",
+      "default": 0
+    },
+    "lora": {
+      "type": "string",
+      "description": "Sets lora_name on the Restore IC-LoRA at 1.0 (a switch: 0.7 stays monochrome, 1.4 over-tints); the Detail Refine IC-LoRA for stage 2. Its latent_downscale_factor (1) feeds the guides (LTXICLoRALoaderModelOnly).",
+      "default": "ltx-2.5-22b-ic-lora-restore-1.0.safetensors"
+    },
+    "loraStrength": {
+      "type": "integer",
+      "description": "Strength of the LoRA the recipe loads.",
+      "default": 1
+    },
+    "tileWidth": {
+      "type": "integer",
+      "description": "Sets tile_width on per-step tiled latent fusion: 960x544 tiles at 50% overlap (1024x576 for stage 2), guidance 1.0; tile_frames 97 only with a streaming guide (LTXVTiledFusionSampler).",
+      "default": 960
+    },
+    "tileHeight": {
+      "type": "integer",
+      "description": "Sets tile_height on per-step tiled latent fusion: 960x544 tiles at 50% overlap (1024x576 for stage 2), guidance 1.0; tile_frames 97 only with a streaming guide (LTXVTiledFusionSampler).",
+      "default": 544
+    },
+    "streaming": {
+      "type": "boolean",
+      "description": "Sets use_streaming on the archive clip as the frame-aligned IC-LoRA reference (downscale 1, untiled encode); use_streaming only for a whole clip past 97 frames (LTXAddVideoICLoRAGuide).",
+      "default": false
+    },
+    "tileFrames": {
+      "type": "integer",
+      "description": "Sets tile_frames on per-step tiled latent fusion: 960x544 tiles at 50% overlap (1024x576 for stage 2), guidance 1.0; tile_frames 97 only with a streaming guide (LTXVTiledFusionSampler).",
+      "default": 0
+    }
+  },
+  "required": [
+    "image",
+    "prefixFrom",
+    "prompt",
+    "video",
+    "video2",
+    "windowFrames",
+    "windowStart"
+  ],
+  "outputs": [
+    {
+      "node": "save",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 40.0,
+    "models": [
+      {
+        "file": "ltx-2.5-22b-ic-lora-restore-1.0.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Restore/resolve/79245e197a6cd3251e77d178dc380b0e9f2d6563/ltx-2.5-22b-ic-lora-restore-1.0.safetensors",
+        "sizeGb": 1.71
+      },
+      {
+        "file": "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+        "sizeGb": 15.37
+      },
+      {
+        "file": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+        "sizeGb": 21.5
+      },
+      {
+        "file": "ltx-2.5-video-vae-bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/vae/ltx-2.5-video-vae-bf16.safetensors",
+        "sizeGb": 1.47
+      },
+      {
+        "file": "ltx-2.5-22b-ic-lora-refine-details-1.0.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Refine-Details/resolve/4912c478b35dd96b6cdcc5f7c7ff9d72c2c57929/ltx-2.5-22b-ic-lora-refine-details-1.0.safetensors",
+        "sizeGb": 1.31,
+        "optional": true
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-LTXVideo",
+        "repo": "https://github.com/Lightricks/ComfyUI-LTXVideo/tree/220e1d45aa0469f518e982102fca4dca92a61862"
+      },
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "LTX-2.x Community License (LTX-2.5 22B distilled, its video VAE, and Lightricks' Restore and Detail Refine IC-LoRAs, both gated on Hugging Face: free under US$10M annual revenue); Gemma 4 text encoder packaged by Lightricks; ComfyUI-LTXVideo nodes under the LTX-2 Community License (its LICENSE file)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": false
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-restore-ltx25-tiled.json)",
+  "notes": "Built from the Restore IC-LoRA card's recipe (Hugging Face Lightricks/LTX-2.5-22b-IC-LoRA-Restore at 79245e1, read as data) and the node definitions of ComfyUI-LTXVideo at 220e1d4 (its LTX-2.5_V2V_TiledFusion_Upscale example wires the same nodes): the window (windowStart, windowFrames: 8n+1, at most 97) read at the clip's own rate, lanczos to the canvas (canvasWidth x canvasHeight: 1440x1088 for 4:3, 1920x1088 for 16:9), the frame-aligned IC-LoRA guide at downscale 1, LTXVTiledFusionSampler with 960x544 tiles at 50% overlap and the 8 distilled sigmas (euler, cfg 1), tiled decode, silent H.264 (the pipeline puts the sound back after the join). video2 = the window before's saved frames; its last 17 (prefixFrom) go in as LTXVAddGuide at frame 0, and prefixFrames (17) drops them from this window's output; absent on the first window (the provider removes that branch). image = an optional reference picture at frame_idx -1 (a second IC-LoRA guide; removed without one). deinterlace keeps one field (fieldWidth x fieldHeight, nearest rows: no blending; ComfyUI has no fieldmatch/yadif/decimate node), removed when off. Stage 2 (Restore to 4K): the same graph on the restored clip with the Detail Refine IC-LoRA, a 2x canvas and 1024x576 tiles. A single generation of a whole clip past 97 frames streams: streaming on the guide and tileFrames 97 on the sampler (the card's other long-clip path; no reference picture there). Needs the ComfyUI-LTXVideo pack.",
+  "bind": {
+    "video": [
+      [
+        "source",
+        "video"
+      ]
+    ],
+    "video2": [
+      [
+        "prefix_source",
+        "video"
+      ]
+    ],
+    "image": [
+      [
+        "reference",
+        "image"
+      ]
+    ],
+    "prompt": [
+      [
+        "positive",
+        "text"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "negative",
+        "text"
+      ]
+    ],
+    "seed": [
+      [
+        "sample",
+        "seed"
+      ]
+    ],
+    "cfg": [
+      [
+        "sample",
+        "cfg"
+      ]
+    ],
+    "fps": [
+      [
+        "conditioning",
+        "frame_rate"
+      ],
+      [
+        "video",
+        "fps"
+      ]
+    ],
+    "windowStart": [
+      [
+        "source",
+        "skip_first_frames"
+      ]
+    ],
+    "windowFrames": [
+      [
+        "source",
+        "frame_load_cap"
+      ],
+      [
+        "empty",
+        "length"
+      ]
+    ],
+    "canvasWidth": [
+      [
+        "canvas",
+        "width"
+      ],
+      [
+        "empty",
+        "width"
+      ],
+      [
+        "reference_fit",
+        "width"
+      ]
+    ],
+    "canvasHeight": [
+      [
+        "canvas",
+        "height"
+      ],
+      [
+        "empty",
+        "height"
+      ],
+      [
+        "reference_fit",
+        "height"
+      ]
+    ],
+    "fieldWidth": [
+      [
+        "field",
+        "width"
+      ]
+    ],
+    "fieldHeight": [
+      [
+        "field",
+        "height"
+      ]
+    ],
+    "prefixFrom": [
+      [
+        "prefix_source",
+        "skip_first_frames"
+      ]
+    ],
+    "prefixFrames": [
+      [
+        "keep",
+        "batch_index"
+      ]
+    ],
+    "lora": [
+      [
+        "lora",
+        "lora_name"
+      ]
+    ],
+    "loraStrength": [
+      [
+        "lora",
+        "strength_model"
+      ]
+    ],
+    "tileWidth": [
+      [
+        "sample",
+        "tile_width"
+      ]
+    ],
+    "tileHeight": [
+      [
+        "sample",
+        "tile_height"
+      ]
+    ],
+    "streaming": [
+      [
+        "guide",
+        "use_streaming"
+      ]
+    ],
+    "tileFrames": [
+      [
+        "sample",
+        "tile_frames"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "save",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "fps": 24,
+    "cfg": 1,
+    "loraStrength": 1,
+    "windowStart": 0,
+    "windowFrames": 97,
+    "prefixFrames": 0,
+    "canvasWidth": 1440,
+    "canvasHeight": 1088,
+    "tileWidth": 960,
+    "tileHeight": 544,
+    "tileFrames": 0,
+    "frameStep": 8,
+    "lora": "ltx-2.5-22b-ic-lora-restore-1.0.safetensors",
+    "prefixFrom": 80,
+    "fieldWidth": 640,
+    "fieldHeight": 240,
+    "streaming": false
+  },
+  "limits": {
+    "maxWidth": 3840,
+    "maxHeight": 3840,
+    "maxFrames": 481,
+    "dimensionMultiple": 32
+  },
+  "validationError": "HTTP 400: missing_node_type: Node 'the archive clip as the frame-aligned IC-LoRA reference (downscale 1, untiled encode); use_streaming only for a whole clip past 97 frames' not found. The custom node may not be installed. (Node ID '#guide')"
+}

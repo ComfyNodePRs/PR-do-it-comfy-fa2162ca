@@ -1,0 +1,73 @@
+{
+  "id": "video-bg-remove-birefnet",
+  "title": "Video Background Removal (BiRefNet, transparent WebM)",
+  "does": "bg-remove-video",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "7",
+      "kind": "video",
+      "role": "cutout"
+    },
+    {
+      "node": "10",
+      "kind": "video",
+      "role": "matte"
+    }
+  ],
+  "needs": {
+    "vramGb": 4,
+    "diskGb": 0.4,
+    "models": [
+      {
+        "file": "birefnet.safetensors",
+        "folder": "background_removal",
+        "url": "https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors",
+        "sizeGb": 0.44
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "MIT (BiRefNet)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-bg-remove-birefnet.json)",
+  "notes": "Core RemoveBackground on every frame -> InvertMask -> JoinImageWithAlpha (it stores 1-mask as alpha, like bg-remove-birefnet) -> SaveWEBM (vp9, crf 24, fps = source fps): an RGBA .webm with real transparency (yuva420p). Second output (node 10) = black/white matte .mp4 for compositing. SaveWEBM reports its file under history outputs \"images\" (animated: true), not \"videos\": classify by the .webm extension / the declared kind. Per-frame model, so hair edges can flicker. Source audio is dropped. For \"keep only X\" use video-bg-remove-sam3. Roles: node 7 \"cutout\", node 10 \"matte\"; params.matteOutput (\"cutout\" | \"matte\", on a Remove background job: op bg-remove-video) makes the provider drop the other save node (Video tools → Remove background: Cutout video / Alpha mask).",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "7",
+        "filename_prefix"
+      ],
+      [
+        "10",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "video-person-remove-h3-mask",
+  "title": "Remove a person, mask first: SAM 3.1 finds who you name, thresholds and grows the mask and fills it green over the clip, as H3 Person Removal sees it (core nodes)",
+  "does": "person-mask",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "maskPrompt": {
+      "type": "string",
+      "description": "What to select, in words.",
+      "default": "person"
+    },
+    "maskGrow": {
+      "type": "integer",
+      "description": "Grow the mask by this many pixels.",
+      "default": 5
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "save",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 6,
+    "diskGb": 1.8,
+    "models": [
+      {
+        "file": "sam3.1_multiplex_fp16.safetensors",
+        "folder": "checkpoints",
+        "url": "https://huggingface.co/Comfy-Org/sam3.1/resolve/7bb8374780a725b4353ed31f3a9395c9742b5621/checkpoints/sam3.1_multiplex_fp16.safetensors",
+        "sizeGb": 1.75
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "SAM 3.1 under Meta's SAM License (commercial use allowed under its terms); the chain is H3 Relay's Person Removal example (GPL-3.0 repository)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-person-remove-h3-mask.json)",
+  "notes": "The SAM 3.1 part of video-person-remove-h3-relay, node for node (detect 0.4 with 2 refinements, track 0.5 with 1 object and detection every 12 frames, threshold 0.5, grow maskGrow px, green 0x00FF00), saved as a video instead of sampled. video = the first seconds of the part, fitted to 24 fps on the 32-pixel grid like the removal (oss-fit-clip). Needs nothing but SAM 3.1.",
+  "bind": {
+    "video": [
+      [
+        "source",
+        "file"
+      ]
+    ],
+    "maskPrompt": [
+      [
+        "subject",
+        "text"
+      ]
+    ],
+    "maskGrow": [
+      [
+        "grow_mask",
+        "expand"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "save",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "maskGrow": 5,
+    "maskPrompt": "person"
+  },
+  "limits": {
+    "maxDurationSec": 10,
+    "maxFrames": 240
+  }
+}

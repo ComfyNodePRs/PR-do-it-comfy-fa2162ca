@@ -1,0 +1,78 @@
+{
+  "id": "video-sdr-to-hdr",
+  "title": "SDR to HDR: expand to Rec.2020 HLG and save 10-bit H.264 (core ImageSDRToHDR, no model)",
+  "does": "sdr-to-hdr",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "peakNits": {
+      "type": "integer",
+      "description": "Sets algorithm.target_luminance on Expand to Rec.2020 HLG (strength: target peak nits) (ImageSDRToHDR).",
+      "default": 650
+    },
+    "colorSpace": {
+      "type": "string",
+      "description": "Sets color_space on 10-bit HLG (CreateVideo).",
+      "default": "HDR"
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "5",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "n/a (no model; ComfyUI core)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-sdr-to-hdr.json)",
+  "notes": "An algorithmic inverse tone map (Lottes-style curve blended with a log-gain curve), not a learned model: the open stand-in for Topaz's SDR to HDR. peakNits = the target peak white (650 by default, 0 = the calibrated rendering). CreateVideo writes BT.2020 HLG at 10 bits (color_space HDR) and SaveVideo an H.264 High 10 MP4; the sound is kept. params.format hlg_10bit is this graph as built; pq_10bit binds colorSpace \"HDR PQ\" (BT.2020 PQ, HDR10's transfer, still H.264 High 10: core ComfyUI has no H.265 encoder); exr -> video-sdr-to-hdr-exr. The learned alternative is the LTX-2.5 SDR-To-HDR IC-LoRA (LTX community licence, not built). Decodes the whole clip: RAM grows with the length. Tested on CPU (1 s 64x64 16 fps clip, 0.2-1.5 s): H.264 High 10, yuv420p10le, bt2020nc / bt2020 / arib-std-b67 (HLG), 16 frames, AAC kept. Through Fuobe with colorSpace HDR PQ (3 s 320x180 25 fps clip with sound): H.264 High 10, yuv420p10le, smpte2084 / bt2020, 75 frames, AAC.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "peakNits": [
+      [
+        "3",
+        "algorithm.target_luminance"
+      ]
+    ],
+    "colorSpace": [
+      [
+        "4",
+        "color_space"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "5",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "peakNits": 650,
+    "colorSpace": "HDR"
+  },
+  "limits": {}
+}

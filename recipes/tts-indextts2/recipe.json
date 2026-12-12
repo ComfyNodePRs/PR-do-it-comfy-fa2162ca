@@ -1,0 +1,76 @@
+{
+  "id": "tts-indextts2",
+  "title": "IndexTTS-2 TTS (voice clone, expressive)",
+  "does": "tts",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "Hello! This voice was cloned from a short reference clip."
+      ]
+    },
+    "audio": {
+      "type": "string",
+      "media": "audio",
+      "description": "The input sound."
+    }
+  },
+  "required": [
+    "audio",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "3",
+      "kind": "audio"
+    }
+  ],
+  "needs": {
+    "vramGb": 8,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-IndexTTS2",
+        "repo": "https://github.com/snicolast/ComfyUI-IndexTTS2"
+      }
+    ],
+    "autoDownloads": [
+      "IndexTeam/IndexTTS-2 must be in custom_nodes/ComfyUI-IndexTTS2/checkpoints (gpt.pth 3.48 GB, s2mel.pth 1.2 GB, qwen0.6bemo4-merge 1.19 GB, config.yaml, bpe.model, ...); w2v-bert-2.0, MaskGCT semantic codec, CAMPPlus and BigVGAN are fetched from Hugging Face on first run"
+    ]
+  },
+  "licence": "bilibili IndexTTS-2 Model Use License: commercial use allowed below 100M MAU / RMB 1B annual revenue; may not be used to improve other AI models. Pack code: no LICENSE file",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/tts-indextts2.json)",
+  "notes": "IndexTTS2Simple(audio = speaker reference, text, emotion_control_weight 1.0, use_fp16 true). No seed input. Best for emotion/timing control (dubbing). Validated with the pack registered (it imports only numpy at load time); its runtime stack (pynini, WeTextProcessing, modelscope, descript-audiotools, ...) is NOT installed by default - run install-comfyui.sh with INDEXTTS_RUNTIME=1, ideally in a separate worker. Emotion from a second clip or a vector (IndexTTS2EmotionVector / IndexTTS2EmotionFromText) is not wired.",
+  "bind": {
+    "prompt": [
+      [
+        "2",
+        "text"
+      ]
+    ],
+    "audio": [
+      [
+        "1",
+        "audio"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "3",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {
+    "maxDurationSec": 300
+  }
+}

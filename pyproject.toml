@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "comfyui-harness"
+version = "0.1.0"
+description = "Harness for ComfyUI: 284 GPU-tested ComfyUI recipes behind six MCP tools, so AI agents can make images, video, sound and 3D on your GPU."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["comfyui", "mcp", "agents", "claude", "image-generation", "video-generation"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Graphics",
+]
+
+[project.urls]
+Repository = "https://github.com/saitec/comfyui-harness"
+Documentation = "https://saitec.github.io/comfyui-harness/"
+"Bug Tracker" = "https://github.com/saitec/comfyui-harness/issues"
+
+[project.scripts]
+comfyui-harness = "comfyui_harness.cli:main"
+
+# Comfy Registry (comfy node publish)
+[tool.comfy]
+PublisherId = "saitec"
+DisplayName = "Harness for ComfyUI"
+Icon = "https://raw.githubusercontent.com/saitec/comfyui-harness/main/assets/critter.svg"
+includes = ["recipes", "presets", "web"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["comfyui_harness"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"recipes" = "comfyui_harness/recipes"
+"presets" = "comfyui_harness/presets"
+
+[tool.hatch.build.targets.sdist]
+include = ["comfyui_harness", "recipes", "presets", "README.md", "LICENSE", "NOTICE.md"]
+
+[tool.ruff]
+line-length = 140

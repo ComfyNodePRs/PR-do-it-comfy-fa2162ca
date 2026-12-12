@@ -1,0 +1,213 @@
+{
+  "id": "qwen-image-2512-t2i-lightning",
+  "title": "Qwen-Image 2512 Text to Image (Lightning 4-step)",
+  "does": "t2i",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "Urban alleyway at dusk. Tall, statuesque high-fashion model striding elegantly, mid distant full body shot from an angular perspective, cinematic/editorial with bold contrasts and tactile materials. They wear a rose-gold metallic trench coat with deconstructed elements over a black long-sleeved turtleneck with subtle texture; paired with forest-green pleated pants with raw hems and a soft texture. Long braided dark hair, medium complexion. They carry a vibrant yellow designer handbag with geometric details and a structured silhouette. White architectural sneakers with bold geometric cutouts. Bold, high-contrast, tactile, urban-grit meets high-fashion impact, extreme clarity, extreme layering, post-processing with transparent light-transmitting ultra-smooth high-definition film effect, removing all noise and grain, removing all blur, removing all vintage feel, removing all roughness, drawn with 32K pixel precision, unparalleled fine line drawing of every single detail, the entire image like a brand new photograph, photorealistic\n"
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": "低分辨率，低画质，肢体畸形，手指畸形，画面过饱和，蜡像感，人脸无细节，过度光滑，画面具有AI感。构图混乱。文字模糊，扭曲"
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1328,
+      "maximum": 2048,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1328,
+      "maximum": 2048,
+      "multipleOf": 16
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 4
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 1
+    },
+    "shift": {
+      "type": "number",
+      "description": "Sampling shift (flow models).",
+      "default": 3.1
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "60",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 31.8,
+    "models": [
+      {
+        "file": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "sizeGb": 9.38
+      },
+      {
+        "file": "qwen_image_vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "Qwen-Image-2512-Lightning-4steps-V1.0-fp32.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/lightx2v/Qwen-Image-2512-Lightning/resolve/main/Qwen-Image-2512-Lightning-4steps-V1.0-fp32.safetensors",
+        "sizeGb": 1.7
+      },
+      {
+        "file": "qwen_image_2512_fp8_e4m3fn.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/diffusion_models/qwen_image_2512_fp8_e4m3fn.safetensors",
+        "sizeGb": 20.43
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template image_qwen_Image_2512 from comfyui-workflow-templates 0.11.86",
+  "notes": "Official template with \"Enable 4 Steps LoRA\" on (Qwen-Image-2512-Lightning-4steps, cfg 1). ~10x faster than qwen-image-2512-t2i.",
+  "bind": {
+    "prompt": [
+      [
+        "238:227",
+        "text"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "238:228",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "238:232",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "238:232",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "238:230",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "238:225",
+        "value"
+      ]
+    ],
+    "cfg": [
+      [
+        "238:218",
+        "value"
+      ]
+    ],
+    "shift": [
+      [
+        "238:222",
+        "shift"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "60",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1328,
+    "height": 1328,
+    "steps": 4,
+    "cfg": 1,
+    "shift": 3.1
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048,
+    "dimensionMultiple": 16
+  },
+  "sizes": {
+    "tiers": {
+      "1K": [
+        [
+          1328,
+          1328
+        ],
+        [
+          1664,
+          928
+        ],
+        [
+          928,
+          1664
+        ],
+        [
+          1472,
+          1104
+        ],
+        [
+          1104,
+          1472
+        ],
+        [
+          1584,
+          1056
+        ],
+        [
+          1056,
+          1584
+        ]
+      ]
+    }
+  }
+}

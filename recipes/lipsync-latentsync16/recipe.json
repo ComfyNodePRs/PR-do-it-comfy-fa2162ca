@@ -1,0 +1,125 @@
+{
+  "id": "lipsync-latentsync16",
+  "title": "Lip re-sync, mouth only: LatentSync 1.6 (isolated worker)",
+  "does": "lipsync",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "audio": {
+      "type": "string",
+      "media": "audio",
+      "description": "The input sound."
+    },
+    "lengthMode": {
+      "type": "string",
+      "description": "Sets mode on VideoLengthAdjuster.",
+      "default": "loop_to_audio"
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "lipsExpression": {
+      "type": "number",
+      "description": "Sets lips_expression on LatentSyncNode.",
+      "default": 1.5
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 20
+    }
+  },
+  "required": [
+    "audio",
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "5",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 20,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-LatentSyncWrapper",
+        "repo": "https://github.com/ShmuelRonen/ComfyUI-LatentSyncWrapper"
+      },
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+      }
+    ],
+    "autoDownloads": [
+      "LatentSyncNode snapshot_downloads ByteDance/LatentSync-1.6 (latentsync_unet.pt 5.07 GB, whisper/tiny.pt 0.08 GB), stabilityai/sd-vae-ft-mse (0.33 GB) and the s3fd face detector (0.09 GB) on first run"
+    ]
+  },
+  "licence": "LatentSync 1.6 weights CreativeML OpenRAIL++-M (commercial use with use-based restrictions); wrapper code has no LICENSE file",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/lipsync-latentsync16.json)",
+  "notes": "Re-renders only the mouth (512x512 face crop): identity, background and camera are untouched. VideoLengthAdjuster: normal (pad audio, trim video), pingpong / loop_to_audio (extend the picture when the dub is longer). 25 fps; needs a visible, mostly frontal face. ISOLATED WORKER: at import the wrapper overrides TMPDIR and folder_paths temp handling for the whole process, rmtree()s a temp folder next to ComfyUI and pip-installs packages at node init, so run it on a separate ComfyUI (scripts/comfy/README.md).",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "video"
+      ]
+    ],
+    "audio": [
+      [
+        "2",
+        "audio"
+      ]
+    ],
+    "lengthMode": [
+      [
+        "3",
+        "mode"
+      ]
+    ],
+    "seed": [
+      [
+        "4",
+        "seed"
+      ]
+    ],
+    "lipsExpression": [
+      [
+        "4",
+        "lips_expression"
+      ]
+    ],
+    "steps": [
+      [
+        "4",
+        "inference_steps"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "5",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 20,
+    "lipsExpression": 1.5,
+    "lengthMode": "loop_to_audio"
+  },
+  "limits": {},
+  "worker": "isolated"
+}

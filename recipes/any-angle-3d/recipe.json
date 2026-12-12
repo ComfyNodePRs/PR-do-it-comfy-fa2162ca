@@ -1,0 +1,130 @@
+{
+  "id": "any-angle-3d",
+  "title": "Any Angle: a photo to a 3D view of its subject (TripoSplat), with a turntable, the sweep its front view is measured on and a GLB",
+  "does": "splat",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    }
+  },
+  "required": [
+    "image"
+  ],
+  "outputs": [
+    {
+      "node": "16",
+      "kind": "model3d",
+      "role": "splat"
+    },
+    {
+      "node": "83",
+      "kind": "video",
+      "role": "turntable"
+    },
+    {
+      "node": "85",
+      "kind": "image",
+      "role": "sweep"
+    },
+    {
+      "node": "88",
+      "kind": "image",
+      "role": "sweep-mask"
+    },
+    {
+      "node": "21",
+      "kind": "image",
+      "role": "matte"
+    },
+    {
+      "node": "91",
+      "kind": "model3d",
+      "role": "mesh"
+    }
+  ],
+  "needs": {
+    "vramGb": 8,
+    "diskGb": 3.8,
+    "models": [
+      {
+        "file": "birefnet.safetensors",
+        "folder": "background_removal",
+        "url": "https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors",
+        "sizeGb": 0.44
+      },
+      {
+        "file": "dino_v3_vit_h.safetensors",
+        "folder": "clip_vision",
+        "url": "https://huggingface.co/VAST-AI/TripoSplat/resolve/main/clip_vision/dino_v3_vit_h.safetensors",
+        "sizeGb": 1.68
+      },
+      {
+        "file": "flux2-vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors",
+        "sizeGb": 0.34
+      },
+      {
+        "file": "triposplat_vae_decoder_fp16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/VAST-AI/TripoSplat/resolve/main/vae/triposplat_vae_decoder_fp16.safetensors",
+        "sizeGb": 0.58
+      },
+      {
+        "file": "triposplat_fp16.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/VAST-AI/TripoSplat/resolve/main/diffusion_models/triposplat_fp16.safetensors",
+        "sizeGb": 0.74
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "MIT (VAST-AI/TripoSplat weights); the dino_v3_vit_h image encoder is under the DINOv3 License (royalty-free, commercial use allowed, trade-control limits; the app must show a \"Built with DINOv3\" notice); FLUX.2 VAE Apache-2.0; BiRefNet MIT",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/any-angle-3d.json)",
+  "notes": "Step 1 of Any Angle, run once per photo (the server keeps the result by the photo's sha256; feature any-angle-step, out of Library). image-to-splat-triposplat's chain with the cut-out always on (without it a turned camera shows the photo as a flat card with black wedges), seeds fixed at 46 for the sampler and the decoder (the same photo gives the same 3D view), 20 steps, cfg 3, dpmpp_2m, 262,144 Gaussians. Outputs: the splat as .spz (role splat, about 3 MB: every angle reloads it), a 48-frame turntable from yaw 0 at pitch 10, distance 2, fov 33, 512 px, 12 fps (role turntable, shown while picking), the same frames at 192 px as lossless animated WebP, colour (role sweep) and RenderSplat's coverage mask (role sweep-mask), the BiRefNet cut-out (role matte) and a GLB from core SplatToMesh at 256 (role mesh, the desktop drag view). The server compares the sweep with the cut-out photo (silhouette overlap and colour correlation, the GPU test's measure) to find the photo's front yaw and distance: TripoSplat drops its own camera estimate and puts each subject in a pose of its own (the test found yaw 125, 75 and 90 on three photos). GPU test (RTX 5090): cut-out 0.8-1.3 s, TripoSplat 1.0 + 18-19.4 + 0.4 s, .spz save under 0.05 s, 48 frames at 512 px 20-37 s, mesh 0.4-0.5 s; about 8.7 GiB peak.",
+  "bind": {
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "16",
+        "filename_prefix"
+      ],
+      [
+        "83",
+        "filename_prefix"
+      ],
+      [
+        "85",
+        "filename_prefix"
+      ],
+      [
+        "88",
+        "filename_prefix"
+      ],
+      [
+        "21",
+        "filename_prefix"
+      ],
+      [
+        "91",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {}
+}

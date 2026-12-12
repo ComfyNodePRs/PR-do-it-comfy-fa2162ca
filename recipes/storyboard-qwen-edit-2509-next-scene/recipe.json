@@ -1,0 +1,179 @@
+{
+  "id": "storyboard-qwen-edit-2509-next-scene",
+  "title": "Storyboard Next Scene (Qwen-Image-Edit 2509 + next-scene LoRA)",
+  "does": "edit",
+  "status": "needs-glue",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "The camera pulls back to a wide shot, revealing the heroine standing at the edge of the rooftop at dusk."
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": ""
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "image2": {
+      "type": "string",
+      "media": "image",
+      "description": "A second picture."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 4
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 1
+    },
+    "loraStrength": {
+      "type": "number",
+      "description": "Strength of the LoRA the recipe loads.",
+      "default": 0.75
+    }
+  },
+  "required": [
+    "image",
+    "image2",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "469",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 31.2,
+    "models": [
+      {
+        "file": "next-scene_lora-v2-3000.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/lovis93/next-scene-qwen-image-lora-2509/resolve/main/next-scene_lora-v2-3000.safetensors",
+        "sizeGb": 0.3
+      },
+      {
+        "file": "qwen_image_edit_2509_fp8_e4m3fn.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-Edit_ComfyUI/resolve/main/split_files/diffusion_models/qwen_image_edit_2509_fp8_e4m3fn.safetensors",
+        "sizeGb": 20.43
+      },
+      {
+        "file": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "sizeGb": 9.38
+      },
+      {
+        "file": "qwen_image_vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/lightx2v/Qwen-Image-Lightning/resolve/main/Qwen-Image-Edit-2509/Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors",
+        "sizeGb": 0.85
+      },
+      {
+        "file": "qwen_image_edit_2509_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-Edit_ComfyUI/resolve/main/split_files/diffusion_models/qwen_image_edit_2509_int8_convrot.safetensors",
+        "sizeGb": 20.5,
+        "optional": true
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (Qwen-Image-Edit-2509, Lightning LoRA); next-scene LoRA MIT (lovis93)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/storyboard-qwen-edit-2509-next-scene.json)",
+  "notes": "Run once per panel: image = previous panel (panel 1 from z-image-turbo-t2i, optionally with the user's character LoRA), image2 = character/product reference re-injected every panel to limit identity drift, prompt = camera move + story beat (\"The camera pulls back to a wide shot ...\"). Node 1002 prefixes \"Next Scene:\". loraStrength default 0.75 (model card: 0.7-0.8). 4 steps, cfg 1. Drift can still build up over many chained panels; qwen-image-edit-2511-multi (independent panels from the same references) is the no-drift alternative.",
+  "bind": {
+    "prompt": [
+      [
+        "1002",
+        "string_b"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "433:110",
+        "prompt"
+      ]
+    ],
+    "image": [
+      [
+        "78",
+        "image"
+      ]
+    ],
+    "image2": [
+      [
+        "1003",
+        "image"
+      ]
+    ],
+    "seed": [
+      [
+        "433:3",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "433:436",
+        "value"
+      ]
+    ],
+    "cfg": [
+      [
+        "433:437",
+        "value"
+      ]
+    ],
+    "loraStrength": [
+      [
+        "1001",
+        "strength_model"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "469",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 4,
+    "cfg": 1,
+    "loraStrength": 0.75
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048
+  }
+}

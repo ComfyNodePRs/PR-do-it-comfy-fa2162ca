@@ -1,0 +1,167 @@
+{
+  "id": "qwen-image-edit-2509-angles",
+  "title": "Qwen-Image-Edit 2509 Multiple Angles (Fuobe Angles: dx8152 LoRA + Qwen-Image-Lightning)",
+  "does": "edit",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "将镜头向左旋转45度 Rotate the camera 45 degrees to the left."
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": ""
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 6
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 1
+    },
+    "loraStrength": {
+      "type": "number",
+      "description": "Strength of the LoRA the recipe loads.",
+      "default": 1.25
+    }
+  },
+  "required": [
+    "image",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "469",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 31.2,
+    "models": [
+      {
+        "file": "qwen-edit-2509-multiple-angles-dx8152.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/dx8152/Qwen-Edit-2509-Multiple-angles/resolve/c342b0e746c3a3275af1a4a0c6ae78e0e4802531/%E9%95%9C%E5%A4%B4%E8%BD%AC%E6%8D%A2.safetensors",
+        "sizeGb": 0.24
+      },
+      {
+        "file": "qwen_image_edit_2509_fp8_e4m3fn.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-Edit_ComfyUI/resolve/main/split_files/diffusion_models/qwen_image_edit_2509_fp8_e4m3fn.safetensors",
+        "sizeGb": 20.43
+      },
+      {
+        "file": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "sizeGb": 9.38
+      },
+      {
+        "file": "qwen_image_vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/lightx2v/Qwen-Image-Lightning/resolve/main/Qwen-Image-Edit-2509/Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors",
+        "sizeGb": 0.85
+      },
+      {
+        "file": "qwen_image_edit_2509_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-Edit_ComfyUI/resolve/main/split_files/diffusion_models/qwen_image_edit_2509_int8_convrot.safetensors",
+        "sizeGb": 20.5,
+        "optional": true
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (Qwen-Image-Edit 2509, dx8152 Multiple-angles LoRA, Qwen-Image-Lightning)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/qwen-image-edit-2509-angles.json)",
+  "notes": "A new camera angle on one photo: library qwen-image-edit-2509 (Qwen-Image-Edit 2509 fp8 + the Lightning 4-step LoRA, FluxKontextImageScale to ~1 MP, ModelSamplingAuraFlow 3, CFGNorm, euler / simple, cfg 1) with dx8152's Multiple-angles LoRA after the Lightning LoRA at 1.25 (as fal's hosted route and the public HF Space fuse it) and 6 steps (fal's default for this LoRA; the Lightning LoRA is distilled for 4). prompt = the LoRA's camera instructions in Chinese with English (\"将镜头向左旋转45度 Rotate the camera 45 degrees to the left.\" / move forward / close-up / bird's-eye / worm's-eye / wide-angle), which Fuobe Angles writes from its controls. The LoRA file is renamed from 镜头转换.safetensors to qwen-edit-2509-multiple-angles-dx8152.safetensors; Fuobe downloads it into ComfyUI's loras folder before a run. Output size follows the input (~1 MP).",
+  "bind": {
+    "prompt": [
+      [
+        "433:111",
+        "prompt"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "433:110",
+        "prompt"
+      ]
+    ],
+    "image": [
+      [
+        "78",
+        "image"
+      ]
+    ],
+    "seed": [
+      [
+        "433:3",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "433:436",
+        "value"
+      ]
+    ],
+    "cfg": [
+      [
+        "433:437",
+        "value"
+      ]
+    ],
+    "loraStrength": [
+      [
+        "1001",
+        "strength_model"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "469",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 6,
+    "cfg": 1,
+    "loraStrength": 1.25
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048
+  }
+}

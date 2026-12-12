@@ -1,0 +1,144 @@
+{
+  "id": "ideogram4-t2i",
+  "title": "Ideogram 4 text to image (int8, dual-model guidance, the Quality / Default / Turbo preset table)",
+  "does": "t2i",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "{\"high_level_description\":\"A full-length editorial fashion photograph of a woman in a floor-length ivory silk slip gown at the stone balustrade of a Mediterranean villa terrace above a calm turquoise sea, late morning.\",\"style_description\":{\"aesthetics\":\"luxurious, serene, editorial, high-end fashion campaign\",\"lighting\":\"soft late-morning sun from the left, open shade fill, neutral white balance\",\"photo\":\"85mm lens, f/2.8, eye level, smooth skin with fine pores\",\"medium\":\"photograph\",\"color_palette\":[\"#F3EEE4\",\"#D9CBB4\",\"#9DB09A\",\"#3FA7B5\",\"#1F5F7A\",\"#2B2522\"]},\"compositional_deconstruction\":{\"background\":\"A sunlit terrace of pale travertine with a carved stone balustrade, white bougainvillea on a limestone wall, and a calm turquoise sea under a clear sky.\",\"elements\":[{\"type\":\"obj\",\"bbox\":[150,520,1000,820],\"desc\":\"A fashion model in her late twenties with dark brown hair in a loose low chignon, sculpted cheekbones, wearing a floor-length ivory silk slip gown, standing in a relaxed contrapposto with one hand on the balustrade, face turned towards the camera. Her whole head is inside the frame.\"}]}}"
+      ]
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 2048,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 2048,
+      "multipleOf": 16
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "preset": {
+      "type": "string",
+      "description": "Sets choice on Custom Combo (CustomCombo).",
+      "default": "Quality"
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "158",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 30.1,
+    "models": [
+      {
+        "file": "flux2-vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors",
+        "sizeGb": 0.34
+      },
+      {
+        "file": "qwen3vl_8b_fp8_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Ideogram-4/resolve/main/text_encoders/qwen3vl_8b_fp8_scaled.safetensors",
+        "sizeGb": 10.59
+      },
+      {
+        "file": "ideogram4_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Ideogram-4/resolve/main/diffusion_models/ideogram4_int8_convrot.safetensors",
+        "sizeGb": 9.58
+      },
+      {
+        "file": "ideogram4_unconditional_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Ideogram-4/resolve/main/diffusion_models/ideogram4_unconditional_int8_convrot.safetensors",
+        "sizeGb": 9.58
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Ideogram Non-Commercial Model Agreement: NON-COMMERCIAL (research and personal use; commercial use needs a paid Ideogram licence)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/ideogram4-t2i.json)",
+  "notes": "The Ideogram 4 int8 text-to-image workflow, exported through the ComfyUI frontend (subgraph 98 flattened, its LLM caption-template subgraph and preview pruned); it made the site's Ideogram 4 preview stills. Kept as saved: the conditional UNET with CFGOverride (cfg 3 for the last 30% of steps) into DualModelGuider cfg 7, whose negative pass is the unconditional UNET on the zeroed prompt; qwen3vl_8b_fp8_scaled loaded as type ideogram4; flux2-vae; EmptyFlux2LatentImage; euler; SamplerCustomAdvanced; width and height rounded up to 16 (at least 256) by its math nodes. The preset table feeds Ideogram4Scheduler (Quality 48 steps / mu 0 / std 1.5, Default 20 / 0 / 1.75, Turbo 12 / 0.5 / 1.75); the graph runs Quality, the recipe of the preview stills with people (those without ran Default, as the original workflow does). No negative prompt: the guidance is asymmetric with a text-free unconditional pass. The prompt is an Ideogram 4 JSON caption (the app writes one from plain words); plain sentences often come back as the grey \"blocked by safety filter\" card. The Realism Engine LoRA graph is not used.",
+  "bind": {
+    "prompt": [
+      [
+        "98:24",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "98:27",
+        "value"
+      ]
+    ],
+    "height": [
+      [
+        "98:28",
+        "value"
+      ]
+    ],
+    "seed": [
+      [
+        "98:18",
+        "noise_seed"
+      ]
+    ],
+    "preset": [
+      [
+        "98:156",
+        "choice"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "158",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "preset": "Quality"
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048,
+    "dimensionMultiple": 16
+  }
+}

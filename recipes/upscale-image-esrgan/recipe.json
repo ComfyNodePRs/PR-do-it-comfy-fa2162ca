@@ -1,0 +1,87 @@
+{
+  "id": "upscale-image-esrgan",
+  "title": "Image Upscale (Real-ESRGAN 4x)",
+  "does": "upscale-image",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "upscaleModel": {
+      "type": "string",
+      "description": "Sets model_name on Load Upscale Model (UpscaleModelLoader).",
+      "default": "RealESRGAN_x4plus.safetensors"
+    },
+    "scale": {
+      "type": "integer",
+      "description": "Scale factor.",
+      "default": 1
+    }
+  },
+  "required": [
+    "image"
+  ],
+  "outputs": [
+    {
+      "node": "5",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 4,
+    "diskGb": 0.1,
+    "models": [
+      {
+        "file": "RealESRGAN_x4plus.safetensors",
+        "folder": "upscale_models",
+        "url": "https://huggingface.co/Comfy-Org/Real-ESRGAN_repackaged/resolve/main/RealESRGAN_x4plus.safetensors",
+        "sizeGb": 0.07
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/upscale-image-esrgan.json)",
+  "notes": "Hand-built: UpscaleModelLoader -> ImageUpscaleWithModel -> ImageScaleBy. The model fixes the factor (x4 for RealESRGAN_x4plus); `scale` resizes AFTER the model (0.5 => net 2x). Any spandrel-supported model in models/upscale_models works as upscaleModel.",
+  "bind": {
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "upscaleModel": [
+      [
+        "2",
+        "model_name"
+      ]
+    ],
+    "scale": [
+      [
+        "4",
+        "scale_by"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "5",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "scale": 1
+  },
+  "limits": {
+    "maxWidth": 8192,
+    "maxHeight": 8192
+  }
+}

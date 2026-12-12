@@ -1,0 +1,87 @@
+{
+  "id": "video-bg-remove-sam3",
+  "title": "Video Cutout by Text (SAM 3.1 tracking, transparent WebM)",
+  "does": "bg-remove-video",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "person"
+      ]
+    }
+  },
+  "required": [
+    "prompt",
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "9",
+      "kind": "video",
+      "role": "cutout"
+    },
+    {
+      "node": "12",
+      "kind": "video",
+      "role": "matte"
+    }
+  ],
+  "needs": {
+    "vramGb": 6,
+    "diskGb": 1.8,
+    "models": [
+      {
+        "file": "sam3.1_multiplex_fp16.safetensors",
+        "folder": "checkpoints",
+        "url": "https://huggingface.co/Comfy-Org/sam3.1/resolve/main/checkpoints/sam3.1_multiplex_fp16.safetensors",
+        "sizeGb": 1.75
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Meta SAM License (royalty-free, commercial use allowed; attribution + acceptable-use terms)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-bg-remove-sam3.json)",
+  "notes": "prompt = what to KEEP (\"person\", \"red car\"). SAM3_VideoTrack (detection_threshold 0.5, max_objects 4, detect_interval 1) -> SAM3_TrackToMask (object_indices \"\" = all tracked objects) -> InvertMask -> JoinImageWithAlpha -> SaveWEBM (vp9, fps = source). Masks are hard-edged; multiply with the BiRefNet matte for hair. Output under history \"images\" (animated .webm). Template utility_video_segment_sam3 runs SAM3_Detect per frame instead. Second output (node 12, role \"matte\", added by the remove-object package) = the black-and-white matte .mp4 of what was kept (MaskToImage -> CreateVideo at the source fps); params.matteOutput (\"cutout\" | \"matte\", on a Remove background job: op bg-remove-video) makes the provider drop the other save node, so only the chosen one is encoded.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "prompt": [
+      [
+        "4",
+        "text"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "9",
+        "filename_prefix"
+      ],
+      [
+        "12",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048
+  }
+}

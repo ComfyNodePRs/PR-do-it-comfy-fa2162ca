@@ -1,0 +1,146 @@
+{
+  "id": "video-upscale-kandinsky6-vsr",
+  "title": "Kandinsky VSR video upscale: 2x, 2.25x (480p to 1080p) or 4x, tiled, keeps the sound (clips up to 121 frames)",
+  "does": "upscale-video",
+  "status": "untested",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "scale": {
+      "type": "string",
+      "description": "Scale factor.",
+      "default": "2.25x"
+    },
+    "upscalerScale": {
+      "type": "string",
+      "description": "Sets target_scale on Latent upscaler (2x for 2x and 2.25x, 4x for 4x) (Kandinsky6LatentUpscalerLoader).",
+      "default": "2x"
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "8",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 17.5,
+    "models": [
+      {
+        "file": "Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers/transformer/diffusion_pytorch_model.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers/resolve/3d6672923a4dfcd387961864654e123dd53b8ee4/transformer/diffusion_pytorch_model.safetensors",
+        "sizeGb": 3.19
+      },
+      {
+        "file": "Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers/vae/diffusion_pytorch_model.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers/resolve/3d6672923a4dfcd387961864654e123dd53b8ee4/vae/diffusion_pytorch_model.safetensors",
+        "sizeGb": 6.96
+      },
+      {
+        "file": "Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers/latent_upscaler/diffusion_pytorch_model.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers/resolve/3d6672923a4dfcd387961864654e123dd53b8ee4/latent_upscaler/diffusion_pytorch_model.safetensors",
+        "sizeGb": 7.31
+      },
+      {
+        "file": "Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers/transformer/config.json",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers/resolve/3d6672923a4dfcd387961864654e123dd53b8ee4/transformer/config.json",
+        "sizeGb": 0
+      },
+      {
+        "file": "Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers/vae/config.json",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers/resolve/3d6672923a4dfcd387961864654e123dd53b8ee4/vae/config.json",
+        "sizeGb": 0
+      },
+      {
+        "file": "Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers/latent_upscaler/config.json",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers/resolve/3d6672923a4dfcd387961864654e123dd53b8ee4/latent_upscaler/config.json",
+        "sizeGb": 0
+      },
+      {
+        "file": "Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers/model_index.json",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers/resolve/3d6672923a4dfcd387961864654e123dd53b8ee4/model_index.json",
+        "sizeGb": 0
+      },
+      {
+        "file": "Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers/scheduler/scheduler_config.json",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers/resolve/3d6672923a4dfcd387961864654e123dd53b8ee4/scheduler/scheduler_config.json",
+        "sizeGb": 0
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "kandinsky6-sr",
+        "repo": "https://github.com/kandinskylab/kandinsky-6-sr/tree/b15e2aac526519c51f59dfec2b848355bb8902de/comfyui"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "MIT (Kandinsky 6.0 VSR weights, kandinskylab/Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers); kandinsky6-sr pack code Apache-2.0",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": false
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-upscale-kandinsky6-vsr.json)",
+  "notes": "The kandinsky6-sr pack's Video Super Resolution template, with Fuobe's bindings: LoadVideo -> GetVideoComponents -> Kandinsky6VSRUpscale (the 2-step distilled VSR DiT from Load Diffusion Model, the K-VAE and the latent upscaler bank; tiled diffusion in latent space, overlap 0.2, NABLA attention off) -> CreateVideo with the clip's own sound (trimmed to the frames kept) -> SaveVideo. scale = params.resolution as the pack's combo (\"2x\", \"2.25x\", \"4x\"); upscalerScale = the bank entry it needs (\"2x\" for 2x and 2.25x, \"4x\" for 4x). The pack resamples the clip to 24 fps and keeps at most 121 frames (about 5 s): Fuobe refuses a longer clip rather than cut it. 2x and 4x need sides that are multiples of 16. Each loader lists a file only with its config.json beside it (the eight files of the SR README's manual-download table, in diffusion_models/Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers/). VRAM is not published: 24 GB is an estimate (a 3.19 GB DiT, a 6.96 GB K-VAE and a 7.31 GB latent upscaler bank, loaded one stage at a time). The same model runs on fal (kandinsky-vsr).",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "seed": [
+      [
+        "6",
+        "seed"
+      ]
+    ],
+    "scale": [
+      [
+        "6",
+        "scale"
+      ]
+    ],
+    "upscalerScale": [
+      [
+        "5",
+        "target_scale"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "8",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "scale": "2.25x",
+    "upscalerScale": "2x"
+  },
+  "limits": {
+    "maxDurationSec": 5
+  },
+  "validationError": "HTTP 400: missing_node_type: Node 'Kandinsky VSR VAE' not found. The custom node may not be installed. (Node ID '#4')"
+}

@@ -1,0 +1,94 @@
+{
+  "id": "captions-burnin",
+  "title": "Burn captions into a video (core Draw Text Overlay, chunk by chunk)",
+  "does": "captions",
+  "status": "needs-glue",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "fontSize": {
+      "type": "integer",
+      "description": "Sets font_size on Caption style (copied to every chunk) (TextOverlay).",
+      "default": 6
+    },
+    "fontColor": {
+      "type": "string",
+      "description": "Sets color on Caption style (copied to every chunk) (TextOverlay).",
+      "default": "#ffffff"
+    },
+    "captionPosition": {
+      "type": "string",
+      "description": "Sets position on Caption style (copied to every chunk) (TextOverlay).",
+      "default": "bottom"
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "92",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "no model (ComfyUI core TextOverlay, GPL-3.0 like ComfyUI; Pillow's bundled Aileron font, OFL)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/captions-burnin.json)",
+  "notes": "Fuobe's open caption burn-in, all inside ComfyUI with core nodes. Fuobe rewrites the graph for each request: the cues (prompt lines \"start-end: text\" or SRT, e.g. from captions-qwen3-asr) cut the clip into Trim Video windows. Gaps go straight to Concatenate Video (never decoded). A cue window is cut into chunks of at most ~384 MB of frames (about 0.5 s of 1080x1920 at 30 fps, 5 s at 360p); each chunk is decoded (GetVideoComponents), gets a TextOverlay in the style of node 12 (fontSize = % of the frame height, fontColor, captionPosition top | bottom, outlined) and is encoded at once (CreateVideo codec h264), so ComfyUI only needs one chunk of raw frames at a time and can evict finished chunks under memory pressure. Concatenate Video joins chunks and gaps in order and lays the clip's own soundtrack (LoadAudio, node 3) under the result; for a silent clip node 3 is dropped. The provider reads the upload's MP4 header for duration, fps, size and audio: window edges sit between frames, cues past the end are dropped and the rest of the clip after the last cue stays uncaptioned. Windows hold at least 3 frames (Concatenate Video rejects a 2-frame clip followed by another): a shorter pause between cues gets no gap, a shorter caption is held for 3 frames. Measured on a CPU-only ComfyUI under RAM pressure (--cache-ram 11): a 20 s 640x360 30 fps clip with 18 s of captions peaks at +0.50 GB RSS and a 40 s one at +0.45 GB (decoding the whole clip in one batch takes +5.16 GB for the 20 s clip); without pressure ComfyUI's RAM cache keeps finished chunks (+2.64 GB for 20 s) until memory runs low. Runs on CPU (verified end to end through Fuobe).",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ],
+      [
+        "3",
+        "audio"
+      ]
+    ],
+    "fontSize": [
+      [
+        "12",
+        "font_size"
+      ]
+    ],
+    "fontColor": [
+      [
+        "12",
+        "color"
+      ]
+    ],
+    "captionPosition": [
+      [
+        "12",
+        "position"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "92",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "fontSize": 6,
+    "fontColor": "#ffffff",
+    "captionPosition": "bottom"
+  },
+  "limits": {}
+}

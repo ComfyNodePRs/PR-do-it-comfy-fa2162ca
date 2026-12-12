@@ -1,0 +1,144 @@
+{
+  "id": "sfx-mmaudio-t2a",
+  "title": "Sound effects: MMAudio large 44k v2, text only (non-commercial weights)",
+  "does": "sfx",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "rain on a tin roof, distant thunder"
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": "speech, music"
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Length in seconds.",
+      "default": 8
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 25
+    },
+    "cfg": {
+      "type": "number",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 4.5
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "4",
+      "kind": "audio"
+    }
+  ],
+  "needs": {
+    "vramGb": 8,
+    "diskGb": 5.1,
+    "models": [
+      {
+        "file": "mmaudio_large_44k_v2_fp16.safetensors",
+        "folder": "mmaudio",
+        "url": "https://huggingface.co/Kijai/MMAudio_safetensors/resolve/main/mmaudio_large_44k_v2_fp16.safetensors",
+        "sizeGb": 2.06
+      },
+      {
+        "file": "mmaudio_vae_44k_fp16.safetensors",
+        "folder": "mmaudio",
+        "url": "https://huggingface.co/Kijai/MMAudio_safetensors/resolve/main/mmaudio_vae_44k_fp16.safetensors",
+        "sizeGb": 0.61
+      },
+      {
+        "file": "mmaudio_synchformer_fp16.safetensors",
+        "folder": "mmaudio",
+        "url": "https://huggingface.co/Kijai/MMAudio_safetensors/resolve/main/mmaudio_synchformer_fp16.safetensors",
+        "sizeGb": 0.47
+      },
+      {
+        "file": "apple_DFN5B-CLIP-ViT-H-14-384_fp16.safetensors",
+        "folder": "mmaudio",
+        "url": "https://huggingface.co/Kijai/MMAudio_safetensors/resolve/main/apple_DFN5B-CLIP-ViT-H-14-384_fp16.safetensors",
+        "sizeGb": 1.97
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-MMAudio",
+        "repo": "https://github.com/kijai/ComfyUI-MMAudio"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "CC-BY-NC-4.0 (MMAudio weights: NON-COMMERCIAL)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/sfx-mmaudio-t2a.json)",
+  "notes": "Same files as v2a-mmaudio (no new download). MMAudioSampler.images is optional: without it MMAudio runs text-to-audio. Trained on 8 s clips (longer durations degrade).",
+  "bind": {
+    "prompt": [
+      [
+        "3",
+        "prompt"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "3",
+        "negative_prompt"
+      ]
+    ],
+    "duration": [
+      [
+        "3",
+        "duration"
+      ]
+    ],
+    "seed": [
+      [
+        "3",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "3",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "3",
+        "cfg"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "4",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 25,
+    "cfg": 4.5,
+    "duration": 8
+  },
+  "limits": {}
+}

@@ -1,0 +1,194 @@
+{
+  "id": "style-ref-flux2-klein-4b",
+  "title": "Style reference: FLUX.2 [klein] 4B, four references (4 steps)",
+  "does": "style-reference",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "image2": {
+      "type": "string",
+      "media": "image",
+      "description": "A second picture."
+    },
+    "image3": {
+      "type": "string",
+      "media": "image",
+      "description": "A third picture."
+    },
+    "image4": {
+      "type": "string",
+      "media": "image",
+      "description": "A fourth picture."
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "A portrait of a woman in a sunlit kitchen, in the exact visual style of the reference images: same palette, lighting, grain and mood."
+      ]
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 2048,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 2048,
+      "multipleOf": 16
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 4
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "image",
+    "image2",
+    "image3",
+    "image4",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "9",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 10,
+    "diskGb": 12.4,
+    "models": [
+      {
+        "file": "flux-2-klein-4b-fp8.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/resolve/main/flux-2-klein-4b-fp8.safetensors",
+        "sizeGb": 4.07
+      },
+      {
+        "file": "qwen_3_4b.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors",
+        "sizeGb": 8.04
+      },
+      {
+        "file": "flux2-vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors",
+        "sizeGb": 0.34
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (FLUX.2 [klein] 4B)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/style-ref-flux2-klein-4b.json)",
+  "notes": "Template image_flux2_klein_image_edit_4b_distilled with two extra ReferenceLatent references and an explicit output size. 1-4 references: the provider bypasses the ReferenceLatent pair of each reference not given (bypassReference). Fast (4 steps, 8-10 GB). Weaker than Qwen-Image-Edit-2511 on complex prompts.",
+  "bind": {
+    "image": [
+      [
+        "76",
+        "image"
+      ]
+    ],
+    "image2": [
+      [
+        "81",
+        "image"
+      ]
+    ],
+    "image3": [
+      [
+        "77",
+        "image"
+      ]
+    ],
+    "image4": [
+      [
+        "78",
+        "image"
+      ]
+    ],
+    "prompt": [
+      [
+        "75:74",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "75:66",
+        "width"
+      ],
+      [
+        "75:62",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "75:66",
+        "height"
+      ],
+      [
+        "75:62",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "75:73",
+        "noise_seed"
+      ]
+    ],
+    "steps": [
+      [
+        "75:62",
+        "steps"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "9",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 4
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048,
+    "dimensionMultiple": 16
+  }
+}

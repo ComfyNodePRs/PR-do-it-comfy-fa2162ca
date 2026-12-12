@@ -1,0 +1,74 @@
+{
+  "id": "upscale-video-esrgan",
+  "title": "Video Upscale (Real-ESRGAN 4x)",
+  "does": "upscale-video",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "upscaleModel": {
+      "type": "string",
+      "description": "Sets model_name on Load Upscale Model (UpscaleModelLoader).",
+      "default": "RealESRGAN_x4plus.safetensors"
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "12",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 4,
+    "diskGb": 0.1,
+    "models": [
+      {
+        "file": "RealESRGAN_x4plus.safetensors",
+        "folder": "upscale_models",
+        "url": "https://huggingface.co/Comfy-Org/Real-ESRGAN_repackaged/resolve/main/RealESRGAN_x4plus.safetensors",
+        "sizeGb": 0.07
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template utility-gan_upscaler from comfyui-workflow-templates 0.11.86",
+  "notes": "Fast GAN upscale frame by frame (no new detail). Output factor = model factor (x4). Keeps fps + audio.",
+  "bind": {
+    "video": [
+      [
+        "9",
+        "file"
+      ]
+    ],
+    "upscaleModel": [
+      [
+        "1",
+        "model_name"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "12",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {
+    "maxWidth": 3840,
+    "maxHeight": 3840
+  }
+}

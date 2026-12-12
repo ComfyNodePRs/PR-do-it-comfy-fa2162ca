@@ -1,0 +1,136 @@
+{
+  "id": "qwen-image-edit-2511",
+  "title": "Qwen-Image-Edit 2511",
+  "does": "edit",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "Change the furniture leather difference in image 1 to the fur material in image 2."
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": ""
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 40
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 4
+    }
+  },
+  "required": [
+    "image",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "9",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 30.1,
+    "models": [
+      {
+        "file": "qwen_image_vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "qwen_image_edit_2511_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-Edit_ComfyUI/resolve/main/split_files/diffusion_models/qwen_image_edit_2511_int8_convrot.safetensors",
+        "sizeGb": 20.5
+      },
+      {
+        "file": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "sizeGb": 9.38
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template image_qwen_image_edit_2511 from comfyui-workflow-templates 0.11.86 (modified, see notes)",
+  "notes": "Derived from the official 2511 \"material replacement\" template with the 2nd reference removed. 40 steps, cfg 4 (Lightning LoRA path disabled). Better identity/consistency than 2509.",
+  "bind": {
+    "prompt": [
+      [
+        "170:151",
+        "prompt"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "170:149",
+        "prompt"
+      ]
+    ],
+    "image": [
+      [
+        "41",
+        "image"
+      ]
+    ],
+    "seed": [
+      [
+        "170:169",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "170:166",
+        "value"
+      ]
+    ],
+    "cfg": [
+      [
+        "170:154",
+        "value"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "9",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 40,
+    "cfg": 4
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048
+  }
+}

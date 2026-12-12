@@ -1,0 +1,196 @@
+{
+  "id": "grid-zimage-contact-sheet",
+  "title": "Image grid: one Z-Image Turbo contact sheet (2x2 / 3x3 / 4x4) + its tiles",
+  "does": "image-grid",
+  "status": "ready",
+  "inputs": {
+    "gridPrompt": {
+      "type": "string",
+      "description": "Sets string_a on StringConcatenate.",
+      "default": "A {columns}x{rows} grid contact sheet of {count} film stills from the same scene, edge to edge with thin black gutters, consistent characters, wardrobe, lighting and colour grade in every panel, varied shot sizes and angles:"
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "a detective in a rain-soaked neon alley at night"
+      ]
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 2048,
+      "maximum": 2048,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1152,
+      "maximum": 2048,
+      "multipleOf": 16
+    },
+    "columns": {
+      "type": "integer",
+      "description": "Sets columns on ImageGridtoBatch.",
+      "default": 3
+    },
+    "rows": {
+      "type": "integer",
+      "description": "Sets rows on ImageGridtoBatch.",
+      "default": 3
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 8
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "26",
+      "kind": "image",
+      "role": "sheet"
+    },
+    {
+      "node": "28",
+      "kind": "image",
+      "role": "tiles"
+    }
+  ],
+  "needs": {
+    "vramGb": 14,
+    "diskGb": 20.7,
+    "models": [
+      {
+        "file": "z_image_turbo_bf16.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_bf16.safetensors",
+        "sizeGb": 12.31
+      },
+      {
+        "file": "qwen_3_4b.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors",
+        "sizeGb": 8.04
+      },
+      {
+        "file": "ae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors",
+        "sizeGb": 0.34
+      },
+      {
+        "file": "z_image_turbo_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_int8_convrot.safetensors",
+        "sizeGb": 6.2,
+        "optional": true
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-KJNodes",
+        "repo": "https://github.com/kijai/ComfyUI-KJNodes"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (Z-Image Turbo)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/grid-zimage-contact-sheet.json)",
+  "notes": "gridPrompt defaults to a contact-sheet sentence for the chosen columns x rows ({columns}, {rows}, {count} are filled by the provider). The parity studio's \"full grid from a single prompt\": one generation, then KJNodes ImageGridtoBatch cuts the sheet into columns x rows tiles (row-major). gridPrompt is chosen by the app per size/type (freeform, zooms, shots); next/prev shots continue from a tile with storyboard-qwen-edit-2509-next-scene. Outputs: the sheet first, then the tiles.",
+  "bind": {
+    "gridPrompt": [
+      [
+        "20",
+        "string_a"
+      ]
+    ],
+    "prompt": [
+      [
+        "20",
+        "string_b"
+      ]
+    ],
+    "width": [
+      [
+        "23",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "23",
+        "height"
+      ]
+    ],
+    "columns": [
+      [
+        "27",
+        "columns"
+      ]
+    ],
+    "rows": [
+      [
+        "27",
+        "rows"
+      ]
+    ],
+    "seed": [
+      [
+        "24",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "24",
+        "steps"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "26",
+        "filename_prefix"
+      ],
+      [
+        "28",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 2048,
+    "height": 1152,
+    "steps": 8,
+    "columns": 3,
+    "rows": 3,
+    "gridPrompt": "A {columns}x{rows} grid contact sheet of {count} film stills from the same scene, edge to edge with thin black gutters, consistent characters, wardrobe, lighting and colour grade in every panel, varied shot sizes and angles:"
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048,
+    "dimensionMultiple": 16
+  }
+}

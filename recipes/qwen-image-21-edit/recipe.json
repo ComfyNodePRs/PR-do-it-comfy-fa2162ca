@@ -1,0 +1,165 @@
+{
+  "id": "qwen-image-21-edit",
+  "title": "Qwen-Image 2.1 Image Edit (up to 4 references)",
+  "does": "edit",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "default": ""
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "image2": {
+      "type": "string",
+      "media": "image",
+      "description": "A second picture."
+    },
+    "image3": {
+      "type": "string",
+      "media": "image",
+      "description": "A third picture."
+    },
+    "image4": {
+      "type": "string",
+      "media": "image",
+      "description": "A fourth picture."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 25
+    },
+    "vae": {
+      "type": "string",
+      "description": "Sets vae_name on Load VAE (VAELoader).",
+      "default": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "required": [
+    "image",
+    "image2",
+    "image3",
+    "image4",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "90",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 20,
+    "diskGb": 17.3,
+    "models": [
+      {
+        "file": "qwen_image_2.1_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_int8_convrot.safetensors",
+        "sizeGb": 7.26
+      },
+      {
+        "file": "qwen3vl_8b_int8_convrot.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+        "sizeGb": 9.35
+      },
+      {
+        "file": "qwen_image_2.1_vae_bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors",
+        "sizeGb": 0.68
+      },
+      {
+        "file": "texture_fix_vae_for_qwen_image_2.1_bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/madebyollin/texture-fix-vae-for-qwen-image-2.1/resolve/9a10df811f183323e4e94d255c18add1924ce340/texture_fix_vae_for_qwen_image_2.1_bf16.safetensors",
+        "sizeGb": 0.68,
+        "optional": true
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Qwen Research License Agreement (Qwen-Image 2.1): NON-COMMERCIAL, research and evaluation only; Texture-Fix VAE (madebyollin @ 9a10df81, optional: Options → Decoder Clean): Qwen Research License (card: license_name qwen-research)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/qwen-image-21-edit.json)",
+  "notes": "The 25-step Qwen-Image 2.1 edit behind the site's preview pictures, with the references wired as in the Qwen-Image 2.1 image-edit workflow: each image scaled to 2048 on its long side (lanczos), all of them on one TextEncodeQwenImage21 (images.image_1..4, resolution 0 = each at its own size on the 32 grid, vae linked, no negative), its latent (image 1's size: no custom-size latent, which shifts the edit), QwenImage21Cache auto, KSampler 25 steps, cfg 1, euler, simple. Output follows image 1 (2048 on the long side). Images 2-4 are optional: Fuobe leaves out the branch of a reference not given. Prompt: one plain instruction, then one keep clause pointing at the picture (\"Keep ... exactly as in image 1\"); refer to references as image 1/2/3/4. Removed: the ComfySwitchNode custom size, compare and note nodes. It and qwen-image-21-turbo-edit made 133 of the site's preview edits. Options → Decoder \"Clean\" sets vae to the Texture-Fix VAE (madebyollin, a finetuned Qwen-Image 2.1 decoder, Qwen Research License; optional file, which the GPU pre-flight asks for when Clean is picked).",
+  "bind": {
+    "prompt": [
+      [
+        "30",
+        "prompt"
+      ]
+    ],
+    "image": [
+      [
+        "10",
+        "image"
+      ]
+    ],
+    "image2": [
+      [
+        "11",
+        "image"
+      ]
+    ],
+    "image3": [
+      [
+        "12",
+        "image"
+      ]
+    ],
+    "image4": [
+      [
+        "13",
+        "image"
+      ]
+    ],
+    "seed": [
+      [
+        "32",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "32",
+        "steps"
+      ]
+    ],
+    "vae": [
+      [
+        "3",
+        "vae_name"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "90",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 25
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048
+  }
+}

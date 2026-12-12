@@ -1,0 +1,156 @@
+{
+  "id": "image-watermark-remove-qwen21",
+  "title": "Remove watermarks, captions, logos, stickers and mosaics, the rest unchanged (Qwen-Image 2.1, ComfyUI-Qwen-Watermark)",
+  "does": "watermark-remove",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "detectMode": {
+      "type": "string",
+      "description": "Sets mode on QWMDetect.",
+      "default": "auto_qwen"
+    },
+    "boxes": {
+      "type": "string",
+      "description": "Sets boxes_json on QWMDetect.",
+      "default": "{\"coordinate_space\":\"pixels\",\"boxes\":[]}"
+    },
+    "detectExpand": {
+      "type": "integer",
+      "description": "Sets expand on QWMDetect.",
+      "default": 20
+    },
+    "maxSize": {
+      "type": "integer",
+      "description": "Sets max_side on QWMPrepare.",
+      "default": 1024
+    }
+  },
+  "required": [
+    "image"
+  ],
+  "outputs": [
+    {
+      "node": "33",
+      "kind": "image"
+    },
+    {
+      "node": "38",
+      "kind": "text",
+      "role": "quality"
+    }
+  ],
+  "needs": {
+    "vramGb": 20,
+    "diskGb": 17.7,
+    "models": [
+      {
+        "file": "qwen3vl_8b_int8_convrot.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+        "sizeGb": 9.35
+      },
+      {
+        "file": "sam_vit_b_01ec64.pth",
+        "folder": "sams",
+        "url": "https://huggingface.co/ybelkada/segment-anything/resolve/7790786db131bcdc639f24a915d9f2c331d843ee/checkpoints/sam_vit_b_01ec64.pth",
+        "sizeGb": 0.38
+      },
+      {
+        "file": "qwen_image_2.1_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_int8_convrot.safetensors",
+        "sizeGb": 7.26
+      },
+      {
+        "file": "qwen_image_2.1_vae_bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors",
+        "sizeGb": 0.68
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-Qwen-Watermark",
+        "repo": "https://github.com/overflowofedge/ComfyUI-Qwen-Watermark/tree/eef829d34d6e9d0d2ae0c1386fab7371a864cf34"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "Qwen Research License Agreement (Qwen-Image 2.1): NON-COMMERCIAL, research and evaluation only; Qwen3-VL 8B Apache-2.0; SAM ViT-B (segment-anything) Apache-2.0; ComfyUI-Qwen-Watermark nodes MIT",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/image-watermark-remove-qwen21.json)",
+  "notes": "The pack's main workflow (qwen21_watermark.api.json, plain settings) with the int8 UNET (qwen_image_2.1_int8_convrot, as Live edit) and without its debug save and preview nodes. QWMDetect (manual_boxes with the kept boxes and a 32 px repair margin past the scan's box; auto_qwen with expand 20 for API callers) -> QWMRefineMask (a rectangle for text, logos, blocks and mosaics, a SAM ViT-B outline for stickers) -> QWMPrepare (context 96, max side maxSize, no pre-fill: the OpenCV pre-fill smeared the pattern of a mosaic into a large box) -> Qwen-Image 2.1 edit, 20 steps, cfg 1 -> QWMComposite (feather 6, align, colour match) -> QWMResidualDetect (Qwen3-VL looks for leftovers inside the first mask) -> one more pass when it finds some -> QWMFinal keeps the better pass and raises when any pixel outside the mask changed. Outputs: the picture (SaveImage, PNG) and the quality report (PreviewAny, role quality: folded into the picture's meta, never a result of its own). Seeds are random per run. The structure settings (denoise 0.65 / 0.55, context 384, no pre-fill) are the pack's alternative for faces.",
+  "bind": {
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "seed": [
+      [
+        "12",
+        "seed"
+      ],
+      [
+        "30",
+        "seed"
+      ]
+    ],
+    "detectMode": [
+      [
+        "3",
+        "mode"
+      ]
+    ],
+    "boxes": [
+      [
+        "3",
+        "boxes_json"
+      ]
+    ],
+    "detectExpand": [
+      [
+        "3",
+        "expand"
+      ]
+    ],
+    "maxSize": [
+      [
+        "5",
+        "max_side"
+      ],
+      [
+        "28",
+        "max_side"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "33",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "maxSize": 1024
+  },
+  "limits": {
+    "maxWidth": 4096,
+    "maxHeight": 4096
+  }
+}

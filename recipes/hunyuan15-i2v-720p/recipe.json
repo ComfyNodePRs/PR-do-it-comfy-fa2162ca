@@ -1,0 +1,229 @@
+{
+  "id": "hunyuan15-i2v-720p",
+  "title": "HunyuanVideo 1.5 Image to Video (720p)",
+  "does": "i2v",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "A feathered young dinosaur (with ruffled brown-and-white plumage, sharp claws, and a spiky crested head) moves alertly through a sun-dappled, dense coniferous forest. Sunbeams filter through the tall tree canopy, casting warm golden rays over the mossy undergrowth and ferns. The dinosaur lifts one clawed foot mid-step, head tilted sharply to scan for prey (or predators), its tail fanning slightly for balance. The air glows with soft mist, and the forest hums with quiet rustles—small plants sway as it passes, and dappled light dances across its textured feathers. The camera captures the dynamic, tense stillness of its movement, emphasizing the lush, ancient wilderness and the creature’s vivid, lifelike details."
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": ""
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1280,
+      "maximum": 1280,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 720,
+      "maximum": 1280,
+      "multipleOf": 16
+    },
+    "frames": {
+      "type": "integer",
+      "description": "Number of frames. Prefer duration (seconds).",
+      "default": 121,
+      "maximum": 121
+    },
+    "fps": {
+      "type": "integer",
+      "description": "Frames per second.",
+      "default": 24
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 20
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 6
+    },
+    "shift": {
+      "type": "integer",
+      "description": "Sampling shift (flow models).",
+      "default": 7
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    },
+    "duration": {
+      "type": "number",
+      "description": "Length in seconds. Sets frames for you.",
+      "exclusiveMinimum": 0
+    }
+  },
+  "required": [
+    "image",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "102",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 29.8,
+    "models": [
+      {
+        "file": "hunyuanvideo15_vae_fp16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/vae/hunyuanvideo15_vae_fp16.safetensors",
+        "sizeGb": 2.52
+      },
+      {
+        "file": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "sizeGb": 9.38
+      },
+      {
+        "file": "byt5_small_glyphxl_fp16.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/text_encoders/byt5_small_glyphxl_fp16.safetensors",
+        "sizeGb": 0.44
+      },
+      {
+        "file": "hunyuanvideo1.5_720p_i2v_fp16.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/diffusion_models/hunyuanvideo1.5_720p_i2v_fp16.safetensors",
+        "sizeGb": 16.65
+      },
+      {
+        "file": "sigclip_vision_patch14_384.safetensors",
+        "folder": "clip_vision",
+        "url": "https://huggingface.co/Comfy-Org/sigclip_vision_384/resolve/main/sigclip_vision_patch14_384.safetensors",
+        "sizeGb": 0.86
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template video_hunyuan_video_1.5_720p_i2v from comfyui-workflow-templates 0.11.86",
+  "notes": "Uses SigCLIP vision conditioning + first frame. 1280x720, 121 frames @24 fps.",
+  "bind": {
+    "prompt": [
+      [
+        "44",
+        "text"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "93",
+        "text"
+      ]
+    ],
+    "image": [
+      [
+        "80",
+        "image"
+      ]
+    ],
+    "width": [
+      [
+        "78",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "78",
+        "height"
+      ]
+    ],
+    "frames": [
+      [
+        "78",
+        "length"
+      ]
+    ],
+    "fps": [
+      [
+        "101",
+        "fps"
+      ]
+    ],
+    "seed": [
+      [
+        "127",
+        "noise_seed"
+      ]
+    ],
+    "steps": [
+      [
+        "126",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "129",
+        "cfg"
+      ]
+    ],
+    "shift": [
+      [
+        "130",
+        "shift"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "102",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1280,
+    "height": 720,
+    "frames": 121,
+    "fps": 24,
+    "steps": 20,
+    "cfg": 6,
+    "shift": 7,
+    "frameStep": 4
+  },
+  "limits": {
+    "maxWidth": 1280,
+    "maxHeight": 1280,
+    "maxFrames": 121,
+    "dimensionMultiple": 16
+  }
+}

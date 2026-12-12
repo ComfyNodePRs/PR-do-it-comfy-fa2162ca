@@ -1,0 +1,2898 @@
+[
+ {
+  "id": "app-face-swap",
+  "name": "Face Swap",
+  "category": "Identity",
+  "description": "Put a face onto another photo, keeping pose, light and style",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Replace the face of the person in the first image with the face of the person in the second image. Keep the first image's pose, hairstyle, clothing, lighting, color grading, camera angle and background exactly. Match skin tone, head angle, perspective and lighting so the result looks like an untouched photograph.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Target photo",
+    "accept": "image",
+    "required": true,
+    "hint": "The scene to keep"
+   },
+   {
+    "key": "image2",
+    "label": "Face",
+    "accept": "image",
+    "required": true,
+    "hint": "A clear photo of the face to use"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-head-swap",
+  "name": "Head Swap",
+  "category": "Identity",
+  "description": "Put your whole head on any photo, hair and all",
+  "recipe": "head-swap-qwen-image-21",
+  "ready": false,
+  "prompt": "Replace the whole head of the person in the first image, hair included, with the head of the person in the second image: their face, hair, hairline and ears. Keep the first image's body, pose, head angle, eye direction, expression, clothing, lighting, color grading and background exactly. Light the new head like the rest of the shot and match the skin tone of the neck and hands, so the result looks like an untouched photograph.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to keep"
+   },
+   {
+    "key": "image2",
+    "label": "Head",
+    "accept": "image",
+    "required": true,
+    "hint": "A clear photo of your head and hair. Use your own photo, or one you have permission to use."
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-body-double",
+  "name": "Body Double",
+  "category": "Identity",
+  "description": "Your 3D body twin from a photo, a clip or your camera",
+  "recipe": "body-double-photo-instanthmr",
+  "ready": true,
+  "prompt": "Body capture",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true,
+    "hint": "Anyone in full view; every person gets a body"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-fix-faces",
+  "name": "Fix Faces",
+  "category": "Identity",
+  "description": "Soft or smeared faces in a video, redrawn sharp and true",
+  "recipe": "video-fix-faces-h3",
+  "ready": false,
+  "prompt": "Fix the faces",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "video",
+    "label": "Video",
+    "accept": "video",
+    "required": true,
+    "hint": "Up to 10 seconds, one main person"
+   },
+   {
+    "key": "image",
+    "label": "Face photo",
+    "accept": "image",
+    "hint": "Optional: the clip's clearest face is used otherwise"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-character-swap",
+  "name": "Character Swap",
+  "category": "Identity",
+  "description": "Swap the whole person into a new scene",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Replace the person in the first image with the person from the second image, keeping their identity, face, body shape, hair and outfit from the second image. Keep the first image's pose, composition, camera angle, lighting, shadows and background, and blend the new character in seamlessly.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Scene",
+    "accept": "image",
+    "required": true
+   },
+   {
+    "key": "image2",
+    "label": "Character",
+    "accept": "image",
+    "required": true,
+    "hint": "Who should be in the scene"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-headshot-generator",
+  "name": "Headshot Generator",
+  "category": "Identity",
+  "description": "Studio-quality professional headshots from a selfie",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Turn this photo into {option:style}. Keep the person's exact face, identity, skin tone and hairline; shoulders-up framing, sharp eyes, natural skin texture, 85mm portrait lens look.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-skin-enhancer",
+  "name": "Skin Enhancer",
+  "category": "Identity",
+  "description": "Natural, realistic skin retouch and deblur",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Give the portrait {option:level}. Make the skin look like a high-end editorial photograph shot on a sharp lens, with real, natural skin texture and the same makeup. Keep the face shape, identity, expression, hair, lighting and background exactly the same.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-age-shift",
+  "name": "Age Shift",
+  "category": "Identity",
+  "description": "See yourself younger or older",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Show the same person {option:age}. Keep their identity recognizable, same pose, clothing and background.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-hairstyle-try-on",
+  "name": "Hairstyle Try-On",
+  "category": "Identity",
+  "description": "Try a new haircut or color",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Change only the person's hairstyle to {prompt}. Keep the face, identity, lighting, clothing and background exactly the same.",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-makeup-studio",
+  "name": "Makeup Studio",
+  "category": "Identity",
+  "description": "Apply a makeup look",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Apply {option:look} to the person. Keep their identity, expression, hair and everything else unchanged.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-expression-edit",
+  "name": "Expression Edit",
+  "category": "Identity",
+  "description": "Change someone's expression",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Change the person's facial expression to {option:expr}. Keep identity, pose, lighting and background identical.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-commercial-faces",
+  "name": "Commercial Faces",
+  "category": "Identity",
+  "description": "Turn your selfie into an ad-ready spokesperson shot",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Turn the person in this photo into the face of {option:ad}. Keep their exact face, identity, skin tone and hair; photograph them as a polished commercial model with professional retouching, magazine-quality lighting and empty space for ad copy.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-angles",
+  "name": "Angles",
+  "category": "Camera",
+  "description": "Re-shoot the same scene from any camera angle",
+  "recipe": "qwen-image-edit-2511-multi",
+  "ready": false,
+  "prompt": "Show the exact same scene and subject as a {option:angle}, {option:height}, {option:distance}, as if the camera physically moved. Keep identity, outfit, props, lighting and environment consistent. {prompt}",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-fuobe-angles",
+  "name": "Fuobe Angles",
+  "category": "Camera",
+  "description": "Turn the camera on the same shot: rotate, tilt, move closer, go wide",
+  "recipe": "qwen-image-edit-2509-angles",
+  "ready": true,
+  "prompt": "{prompt}",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-any-angle",
+  "name": "Any Angle",
+  "category": "Camera",
+  "description": "Turn the camera around your photo. Same face, same outfit, same place",
+  "recipe": "any-angle-shot",
+  "ready": true,
+  "prompt": "Change the camera angle",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true,
+    "hint": "One person or one product, in any setting"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-shots",
+  "name": "Shots",
+  "category": "Camera",
+  "description": "Essential cinematic storyboard shots from one image",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Re-shoot this scene as {option:shot}. Same characters, faces, wardrobe, location, lighting and color grade — consistent frames from one film, cinematic composition.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-zooms",
+  "name": "Zooms",
+  "category": "Camera",
+  "description": "Nine zoom levels, from macro to wide",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Show the same moment as {option:level}, centered on the main subject. Keep subject, outfit, lighting, time of day and environment consistent.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-what-s-next",
+  "name": "What's Next",
+  "category": "Camera",
+  "description": "Explore where the story goes from one frame",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Imagine what happens next in this story: {option:dir}. {prompt}. Show it as a new cinematic film frame with the same characters, faces, wardrobe, world and visual style.",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-relight",
+  "name": "Relight",
+  "category": "Camera",
+  "description": "Change the lighting of any photo",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Relight the image with {option:light} {option:dir}. Keep the subject, composition and all details identical; only the light, shadows, reflections and color temperature change.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-ai-influencer",
+  "name": "AI Influencer",
+  "category": "Identity",
+  "description": "Invent an original character and get a full character sheet",
+  "recipe": "soul-cast-sheet-zimage",
+  "ready": true,
+  "prompt": "{prompt}",
+  "userPrompt": "required",
+  "inputs": [],
+  "settings": {}
+ },
+ {
+  "id": "app-match-lighting",
+  "name": "Match Lighting",
+  "category": "Camera",
+  "description": "Relight a photo to match the light in a reference shot",
+  "recipe": "relight-qwen-edit-2509-reference",
+  "ready": false,
+  "prompt": "Relight image 1 so its lighting matches image 2: the same light direction, softness, color temperature, contrast and mood. Keep the subject, composition and every detail of image 1 identical; only the light, shadows and reflections change.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   },
+   {
+    "key": "image2",
+    "label": "Lighting reference",
+    "accept": "image",
+    "required": true,
+    "hint": "A photo whose light you want"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-match-colors",
+  "name": "Match Colors",
+  "category": "Camera",
+  "description": "Give a photo the color palette of a reference image",
+  "recipe": "palette-transfer-image",
+  "ready": false,
+  "prompt": "Recolor image 1 to match the color palette and grade of image 2: the same hues, saturation, contrast and tone in the shadows and highlights. Keep the content, composition and details of image 1 unchanged.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   },
+   {
+    "key": "image2",
+    "label": "Color reference",
+    "accept": "image",
+    "required": true,
+    "hint": "A still, poster or frame with the colors you want"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-expand-image",
+  "name": "Expand Image",
+  "category": "Camera",
+  "description": "Extend any image beyond its edges",
+  "recipe": "qwen-image-21-outpaint",
+  "ready": true,
+  "prompt": "Expand this image outward into {option:ratio}, continuing the scene naturally beyond every edge with matching perspective, lighting, textures and grain. Keep the original content untouched, and fill the new area with more of the same surroundings.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-zoom-out",
+  "name": "Zoom Out",
+  "category": "Camera",
+  "description": "Expand the frame and reveal more of the scene",
+  "recipe": "qwen-image-21-outpaint",
+  "ready": true,
+  "prompt": "Zoom out to reveal much more of the surrounding scene around the subject, extending the environment naturally in all directions. Keep the subject identical.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-behind-the-scenes",
+  "name": "Behind the Scenes",
+  "category": "Camera",
+  "description": "Reveal the film set behind any shot",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The camera slowly pulls back from the original shot to reveal it is being filmed on a busy professional film set: a cinema camera on a dolly, crew members, light stands and softboxes, a boom mic overhead and monitors showing the shot. The subject stays in character, then glances at the crew and smiles. Handheld behind-the-scenes documentary footage.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-packshot",
+  "name": "Packshot",
+  "category": "Product",
+  "description": "Clean e-commerce product shots",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Create a professional product packshot of the product from the image on {option:bg}. Keep the product's exact shape, label, text and colors. Commercial photography, crisp focus.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-product-shot",
+  "name": "Product Shot",
+  "category": "Product",
+  "description": "Your product photo, relit into a new scene",
+  "recipe": "product-shot-qwen-edit-2509",
+  "ready": true,
+  "prompt": "The product {option:scene}. {prompt}",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Product",
+    "accept": "image",
+    "required": true,
+    "hint": "A clear photo of the product"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-product-placement",
+  "name": "Product Placement",
+  "category": "Product",
+  "description": "Place your product into any scene",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Place the product from the second image naturally into the first image, at a believable scale, with matching perspective, lighting, reflections and shadows. Keep the product's label and details exact.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Scene",
+    "accept": "image",
+    "required": true
+   },
+   {
+    "key": "image2",
+    "label": "Product",
+    "accept": "image",
+    "required": true,
+    "hint": "Cut-out or photo of the product"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-ad-creative",
+  "name": "Ad Creative",
+  "category": "Product",
+  "description": "Turn a product photo into a scroll-stopping ad",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Create a bold, high-end social media advertisement featuring the product from the image, dynamic composition, premium lighting, props that match the product. {prompt}. Keep the product exact.",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Product",
+    "accept": "image",
+    "required": true,
+    "hint": "A clear photo of the product"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-click-to-ad",
+  "name": "Click to Ad",
+  "category": "Product",
+  "description": "Product link → 9:16 video ad with voiceover and captions",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Create an ad image: {option:format}. {prompt}. The product from the image must keep its exact shape, colors, label and logo. Leave clean space for a headline.",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Product",
+    "accept": "image",
+    "required": true,
+    "hint": "A clear photo of the product"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-link-to-video-ad",
+  "name": "Link to Video Ad",
+  "category": "Product",
+  "description": "Paste a product link, get a short video ad",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "A short commercial for the product in the image: the camera glides in from a wide hero angle, the product rotates slightly as light sweeps across its surface, then the shot settles on a crisp close-up of the logo. {prompt}. Premium studio lighting, the product's design and label stay exactly the same.",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Product",
+    "accept": "image",
+    "required": true,
+    "hint": "A clear photo of the product"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-unboxing-video",
+  "name": "Unboxing Video",
+  "category": "Product",
+  "description": "Hands unbox your product on camera",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "Close-up shot of hands unboxing and revealing the product from the image on a clean desk, satisfying and smooth, natural light",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Product",
+    "accept": "image",
+    "required": true,
+    "hint": "A clear photo of the product"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-product-360",
+  "name": "Product 360",
+  "category": "Product",
+  "description": "Spin your product on a turntable",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The product from the image rotates slowly 360 degrees on a turntable in a clean studio, consistent lighting, product details stay exact",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Product",
+    "accept": "image",
+    "required": true,
+    "hint": "A clear photo of the product"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-image-to-3d",
+  "name": "Image to 3D",
+  "category": "Product",
+  "description": "A 3D model of your product (.glb) to spin, download and animate",
+  "recipe": "image-to-3d-pixal3d",
+  "ready": true,
+  "prompt": "",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Product",
+    "accept": "image",
+    "required": true,
+    "hint": "A clear photo of the product"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-photo-to-3d",
+  "name": "Photo to 3D",
+  "category": "Product",
+  "description": "Your photo as a 3D model to turn and download",
+  "recipe": "image-to-3d-idol",
+  "ready": true,
+  "prompt": "",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true,
+    "hint": "One product or one outfit, whole and on its own"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-billboard-ad",
+  "name": "Billboard Ad",
+  "category": "Product",
+  "description": "Your product on a giant city billboard",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "Cinematic aerial shot of a busy city at dusk: the camera flies between skyscrapers toward a giant illuminated billboard showing the product from the image, then pushes in until the billboard fills the frame. Traffic streaks below, the product artwork stays exact and sharp.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Product",
+    "accept": "image",
+    "required": true,
+    "hint": "A clear photo of the product"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-truck-ad",
+  "name": "Truck Ad",
+  "category": "Product",
+  "description": "Your product wrapped on a truck driving through the city",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "A clean box truck wrapped with large artwork of the product from the image drives through sunny city streets; the camera tracks alongside it, then the truck passes close to the lens revealing the full branded side. Realistic reflections, the product graphic stays exact.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Product",
+    "accept": "image",
+    "required": true,
+    "hint": "A clear photo of the product"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-bullet-time-scene",
+  "name": "Bullet Time Scene",
+  "category": "Product",
+  "description": "360° freeze-frame rotation through the full scene",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "Bullet time: the moment freezes completely — hair, dust and particles hang in mid-air — while the camera sweeps a smooth 360 degree arc around the subject through the full environment, then time resumes. Matrix-style cinematic shot.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-bullet-time-white",
+  "name": "Bullet Time White",
+  "category": "Product",
+  "description": "Freeze-frame 360° rotation on a clean white set",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The subject is placed on an infinite seamless white studio cyclorama; time freezes and the camera sweeps a smooth 360 degree bullet-time arc around them, showing every side with crisp, even light. Minimal, clean, premium.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-bullet-time-splash",
+  "name": "Bullet Time Splash",
+  "category": "Product",
+  "description": "360° freeze-frame with a frozen water splash",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "A huge splash of crystal-clear water bursts around the subject and freezes in mid-air into glittering droplets and sheets of liquid; the camera orbits 360 degrees through the frozen splash in bullet time, backlit highlights sparkling.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-poster",
+  "name": "Poster",
+  "category": "Product",
+  "description": "Turn a product into a bold campaign poster",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The product from the image sits on a bold graphic color backdrop; oversized typography shapes and geometric color blocks slide into place around it like an animated campaign poster, then everything locks into a striking final layout with the product centered and exact.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Product",
+    "accept": "image",
+    "required": true,
+    "hint": "A clear photo of the product"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-chameleon",
+  "name": "Chameleon",
+  "category": "Product",
+  "description": "Color-shifting transformation",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The product from the image stays perfectly still while its colors shift like a chameleon — waves of vivid hues ripple across its surface and the background changes color in sync, cycling through several bold palettes before settling. Shape and logo stay exact.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Product",
+    "accept": "image",
+    "required": true,
+    "hint": "A clear photo of the product"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-macro-scene",
+  "name": "Macro Scene",
+  "category": "Product",
+  "description": "Product close-ups inside a matching lifestyle scene",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "Extreme macro shot gliding slowly over the textures of the product from the image, then racking focus to reveal it placed in an elegant lifestyle setting that matches its mood — soft natural light, shallow depth of field, gentle particles in the air.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Product",
+    "accept": "image",
+    "required": true,
+    "hint": "A clear photo of the product"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-macroshot-product",
+  "name": "Macroshot Product",
+  "category": "Product",
+  "description": "Extreme close-up product video with cinematic detail",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "Ultra-detailed macro camera move across the product from the image: the lens slides past materials, edges and the logo in razor-sharp focus with a moving highlight from a studio strip light, black background, slow and luxurious.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Product",
+    "accept": "image",
+    "required": true,
+    "hint": "A clear photo of the product"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-magic-button",
+  "name": "Magic Button",
+  "category": "Product",
+  "description": "A button press triggers a magical reveal",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "A finger presses a big glowing button in the foreground; a burst of sparkles and light sweeps across the frame and magically transforms the scene, revealing the subject from the image in a polished, upgraded version of the same setting. Fun, punchy, viral pacing.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-giant-product",
+  "name": "Giant Product",
+  "category": "Product",
+  "description": "Your product towers over a city skyline",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "Wide cinematic shot of a city skyline: a colossal version of the product from the image stands among the skyscrapers, taller than the buildings; the camera flies toward it as clouds drift past and tiny cars move below. Photoreal scale, product details exact.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Product",
+    "accept": "image",
+    "required": true,
+    "hint": "A clear photo of the product"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-kick-ad",
+  "name": "Keep Calm",
+  "category": "Product",
+  "description": "Unbothered, coffee in hand, as the room burns",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "On a clean studio table the product from the image stands next to a plain unbranded rival product; a sneaker swings in and kicks the rival out of frame in slow motion, leaving the product alone in the spotlight as the camera pushes in. Funny, dynamic, product stays exact.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Product",
+    "accept": "image",
+    "required": true,
+    "hint": "A clear photo of the product"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-graffiti-ad",
+  "name": "Graffiti Ad",
+  "category": "Product",
+  "description": "Your product sprayed as street art on a city wall",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "A brick city wall: spray-paint cans hiss as a bold, colorful graffiti mural of the product from the image appears stroke by stroke, drips and overspray included, then the camera pulls back to reveal the finished street-art piece.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Product",
+    "accept": "image",
+    "required": true,
+    "hint": "A clear photo of the product"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-fridge-ad",
+  "name": "Fridge Ad",
+  "category": "Product",
+  "description": "Your product in a fresh, glowing fridge",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "A fridge door swings open with a cool glow of light and soft mist, revealing the product from the image on the middle shelf surrounded by fresh ingredients; condensation beads on its surface as the camera pushes in. Refreshing commercial look, label exact.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Product",
+    "accept": "image",
+    "required": true,
+    "hint": "A clear photo of the product"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-volcano-ad",
+  "name": "Volcano Ad",
+  "category": "Product",
+  "description": "Your product erupts from a volcano",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "Epic aerial shot of a volcano: it rumbles and erupts in a fountain of glowing lava, and the product from the image launches out of the crater and hangs majestically in the air amid sparks and smoke. Dramatic, cinematic, product exact.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Product",
+    "accept": "image",
+    "required": true,
+    "hint": "A clear photo of the product"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-asmr-classic",
+  "name": "ASMR Classic",
+  "category": "Product",
+  "description": "Turn any photo into a soothing ASMR clip",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "Calm ASMR close-up: gentle hands slowly tap, stroke and handle the subject from the image with satisfying precision, soft diffused light, shallow depth of field, relaxing slow pace, macro detail.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-asmr-add-on",
+  "name": "ASMR Add-On",
+  "category": "Product",
+  "description": "Your character presents a product in an ASMR scene",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "Intimate ASMR studio scene: the person gently presents the product, slowly turning it in their hands, tapping its surface with their nails and bringing it close to a microphone, soft warm light, calm and subtle movements.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Character with product",
+    "accept": "image",
+    "required": true,
+    "hint": "Combine them first with Product Placement for best results"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-asmr-host",
+  "name": "ASMR Host",
+  "category": "Product",
+  "description": "Your photo becomes a whispering ASMR presenter",
+  "recipe": "infinitetalk-native",
+  "ready": true,
+  "prompt": "A soft-spoken ASMR host whispers close to a studio microphone with calm, gentle expressions and slow hand movements. {prompt}",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Portrait",
+    "accept": "image",
+    "required": true,
+    "hint": "A clear, front-facing photo"
+   },
+   {
+    "key": "audio",
+    "label": "Voice audio",
+    "accept": "audio",
+    "required": true,
+    "hint": "Speech or whisper track (record, upload or make one in Audio)"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-asmr-promo",
+  "name": "ASMR Promo",
+  "category": "Product",
+  "description": "A whispered product promo read by your character",
+  "recipe": "infinitetalk-native",
+  "ready": true,
+  "prompt": "The person softly whispers the product message to the camera in an ASMR studio, gently showing the product with slow, soothing gestures. {prompt}",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Character with product",
+    "accept": "image",
+    "required": true,
+    "hint": "Combine them first with Product Placement for best results"
+   },
+   {
+    "key": "audio",
+    "label": "Voiceover",
+    "accept": "audio",
+    "required": true,
+    "hint": "Your script read as a soft whisper"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-virtual-try-on",
+  "name": "Virtual Try-On",
+  "category": "Fashion",
+  "description": "Dress a person in any garment",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Dress the person from the first image in the garment from the second image. Keep the person's face, body, pose and background; reproduce the garment's fabric, color, pattern, logo and fit realistically, with natural folds and shadows.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Person",
+    "accept": "image",
+    "required": true
+   },
+   {
+    "key": "image2",
+    "label": "Garment",
+    "accept": "image",
+    "required": true,
+    "hint": "Photo of the clothing item"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-outfit-swap",
+  "name": "Outfit Swap",
+  "category": "Fashion",
+  "description": "Wear any outfit. Only the clothes change",
+  "recipe": "outfit-swap-qwen-image-21",
+  "ready": false,
+  "prompt": "Dress the person in the first image in {prompt|the complete outfit from the second image, with its exact colours, fabrics, prints and fit}. Keep their face, hair, hands, body, pose, lighting and background exactly the same. {option:shoes}",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Your photo",
+    "accept": "image",
+    "required": true
+   },
+   {
+    "key": "image2",
+    "label": "Outfit",
+    "accept": "image",
+    "required": false,
+    "hint": "A photo of the outfit: worn, laid flat or on a hanger. Or describe it"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-ai-stylist",
+  "name": "AI Stylist",
+  "category": "Fashion",
+  "description": "Your own fitting room: mix clothes, poses and backdrops",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Dress the person from the first image in all the clothing items shown in the other images, combined into one coherent outfit with accurate colors, fabrics and fit. Scene: {option:scene}. Keep the person's face, identity, hair and body proportions exactly.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "You",
+    "accept": "image",
+    "required": true
+   },
+   {
+    "key": "image2",
+    "label": "Clothing item",
+    "accept": "image",
+    "required": true,
+    "hint": "Top, dress, jacket…"
+   },
+   {
+    "key": "image3",
+    "label": "Second item (optional)",
+    "accept": "image",
+    "required": false,
+    "hint": "Pants, shoes, bag…"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-style-snap",
+  "name": "Style Snap",
+  "category": "Fashion",
+  "description": "Instant outfit makeover in a signature style",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Change only the person's outfit to {option:style}, fitted naturally to their body. Keep the face, identity, hairstyle, pose, lighting and background exactly the same.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-steal-the-look",
+  "name": "Steal the Look",
+  "category": "Fashion",
+  "description": "Copy the style, outfit and vibe of a reference",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Restyle the person in the first image to match the outfit, styling, color grading, pose and photographic mood of the second image, while keeping the first person's face and identity.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "You",
+    "accept": "image",
+    "required": true
+   },
+   {
+    "key": "image2",
+    "label": "Reference look",
+    "accept": "image",
+    "required": true,
+    "hint": "A photo whose style you want"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-outfit-vending",
+  "name": "Outfit Vending",
+  "category": "Fashion",
+  "description": "Deconstruct an outfit into a glowing vending machine",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Create a photo of a brightly illuminated retro vending machine on a night street. Behind its glass, every item of the outfit worn in the image — each garment, shoes, bag and accessories — is displayed separately on its own spiral slot with a small price tag, faithfully reproducing colors, fabrics and logos. The person from the image stands next to the machine in the same outfit. Neon reflections, cinematic night photography.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-outfit-shot",
+  "name": "Outfit Shot",
+  "category": "Fashion",
+  "description": "Up to 3 clothing items → a model photoshoot",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Create a professional fashion campaign photo of a stylish model wearing all the clothing items from the images together as one outfit, reproducing each item's exact color, fabric, print and logo. {prompt}. Full-body editorial pose, natural light, high-end lookbook photography.",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Clothing item",
+    "accept": "image",
+    "required": true
+   },
+   {
+    "key": "image2",
+    "label": "Second item (optional)",
+    "accept": "image",
+    "required": false
+   },
+   {
+    "key": "image3",
+    "label": "Third item (optional)",
+    "accept": "image",
+    "required": false
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-tap-to-recolor",
+  "name": "Tap to Recolor",
+  "category": "Fashion",
+  "description": "Tap a piece, pick a colour; the fabric stays",
+  "recipe": "qwen-image-21-recolor",
+  "ready": true,
+  "prompt": "Change the colour of {option:item} to {option:colour}{prompt}. Keep its fabric, weave, folds, seams, stitching, sheen, print and shadows exactly as they are, so only the colour is new.",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-steam-it",
+  "name": "Steam It",
+  "category": "Fashion",
+  "description": "A creased outfit, pressed and crisp",
+  "recipe": "steam-it-qwen-image-21",
+  "ready": true,
+  "prompt": "Steam and press the clothing so the fabric is {option:finish}. Keep the same garments with their exact colour, print, weave, seams, buttons and fit, and keep the person, pose, face, hair, background and light exactly as in the picture.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Outfit",
+    "accept": "image",
+    "required": true,
+    "hint": "A photo of the outfit, worn, laid flat or on a hanger"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-sketch-to-real",
+  "name": "Sketch to Real",
+  "category": "Style",
+  "description": "Turn a sketch or doodle into a photo",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Turn this sketch into a photorealistic image, following the drawing's composition and shapes exactly. {prompt}. Natural lighting, real materials, high detail.",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-style-transfer",
+  "name": "Style Transfer",
+  "category": "Style",
+  "description": "Restyle a photo in an art style",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Redraw this image as {option:style}. Keep the composition, subject identity and pose.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-color-grading",
+  "name": "Color Grading",
+  "category": "Style",
+  "description": "Cinematic color grades in one click",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Color grade this photo with {option:grade} {option:grain}. Only change color, contrast, tone and grain; keep every object, face, detail and the composition identical.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-colorize",
+  "name": "Colorize",
+  "category": "Style",
+  "description": "Bring black & white photos to color",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Colorize this black and white photo with natural, historically plausible colors. Keep every detail and the composition identical.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-restore-photo",
+  "name": "Restore Photo",
+  "category": "Style",
+  "description": "An old print back sharp and clean, with the same faces",
+  "recipe": "restore-qwen-image-21",
+  "ready": true,
+  "prompt": "{option:photo}",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-figurine",
+  "name": "Figurine",
+  "category": "Style",
+  "description": "Turn anyone into a collectible figurine",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Create a 1/7 scale commercialized collectible figurine of the character in the image, realistic style, standing on a round transparent acrylic base on a computer desk, with the figure's packaging box with original artwork next to it and the modeling process on the monitor behind.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-sticker-pack",
+  "name": "Sticker Pack",
+  "category": "Style",
+  "description": "Make cute die-cut stickers of anyone",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Turn the subject into a set of cute die-cut stickers with thick white borders showing different expressions, flat background.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-glitter-sticker",
+  "name": "Glitter Sticker",
+  "category": "Style",
+  "description": "A holographic glitter sticker of you on a city wall",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Turn the person in the image into a die-cut rainbow holographic foil sticker with glitter texture and a thick white border, slightly peeling at one corner, stuck on a weathered urban surface like a lamppost or graffiti wall. Iridescent reflections, the person's face stays recognizable, realistic street photo.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-plushies",
+  "name": "Plushies",
+  "category": "Style",
+  "description": "Turn anyone into a cuddly plush doll",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Turn the person or pet in the image into {option:kind}, keeping their hairstyle, outfit colors and recognizable features in cute chibi proportions. Photograph it sitting on a cozy bed with soft daylight.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-talking-photo",
+  "name": "Talking Photo",
+  "category": "Video",
+  "description": "Make a photo speak with your audio",
+  "recipe": "infinitetalk-native",
+  "ready": true,
+  "prompt": "{prompt}",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   },
+   {
+    "key": "audio",
+    "label": "Voice audio",
+    "accept": "audio",
+    "required": true,
+    "hint": "Speech or whisper track (record, upload or make one in Audio)"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-recast",
+  "name": "Recast",
+  "category": "Video",
+  "description": "Swap the character in any video",
+  "recipe": "wan-animate2",
+  "ready": true,
+  "prompt": "The character from the image performs exactly the motion, expressions and timing of the source video.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "New character",
+    "accept": "image",
+    "required": true,
+    "hint": "Who should star in the video"
+   },
+   {
+    "key": "video",
+    "label": "Source video",
+    "accept": "video",
+    "required": true,
+    "hint": "The performance to copy"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-video-face-swap",
+  "name": "Video Face Swap",
+  "category": "Video",
+  "description": "Put a face into any video",
+  "recipe": "wan-animate2",
+  "ready": true,
+  "prompt": "The person from the image performs exactly the motion, expressions and timing of the target video.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Face",
+    "accept": "image",
+    "required": true,
+    "hint": "A clear photo of the face to use"
+   },
+   {
+    "key": "video",
+    "label": "Target video",
+    "accept": "video",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-transitions",
+  "name": "Transitions",
+  "category": "Video",
+  "description": "Seamless transition between two shots",
+  "recipe": "wan22-flf2v-14b",
+  "ready": true,
+  "prompt": "Seamless transition: {option:fx}. One continuous shot, the camera moving throughout; both shots keep their exact content.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "First shot",
+    "accept": "image",
+    "required": true
+   },
+   {
+    "key": "endImage",
+    "label": "Second shot",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-hug",
+  "name": "Hug",
+  "category": "Video",
+  "description": "Two people share a warm hug",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The two people in the image turn to each other and share a warm, heartfelt hug, natural motion",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-bring-to-life",
+  "name": "Bring to Life",
+  "category": "Video",
+  "description": "Subtle cinemagraph motion for any photo",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "Subtle natural motion brings the photo to life: hair and clothes move gently in the breeze, soft blinking and breathing, slight handheld camera drift",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-dance",
+  "name": "Dance",
+  "category": "Video",
+  "description": "Make anyone dance",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The person {option:dance}, full body in frame, smooth natural motion, camera static",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-clipcut",
+  "name": "ClipCut",
+  "category": "Video",
+  "description": "One selfie → an outfit-change clip",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "Fashion reel: the person strikes a pose facing the camera, and on every beat their outfit snaps instantly into the next one — {option:vibe} — with a quick flash between each change while their face, hair and pose stay continuous. Energetic, music-video pacing.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-urban-cuts",
+  "name": "Urban Cuts",
+  "category": "Video",
+  "description": "Outfit changes in the city, in one clip",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "Urban fashion edit: the person walks toward the camera down a city street at night, spins on the beat and instantly reappears in a new outfit {prompt}, keeping their face and stride; neon reflections, handheld music-video energy.",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-sticker-match-cut",
+  "name": "Sticker Match Cut",
+  "category": "Video",
+  "description": "Sparkling sticker match-cut animation",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The subject peels off the scene as a glossy die-cut sticker with a white border, flips toward the camera with sparkles, and slaps back down into a new matching pose in the same frame. Playful stop-motion sticker animation with glitter bursts.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-game-dump",
+  "name": "Game Dump",
+  "category": "Fun",
+  "description": "You in iconic video-game styles",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Reimagine the person from the image as {option:game}, faithful to that game's art style, UI and lighting. Keep their face, hairstyle and outfit colors recognizable.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-nano-strike",
+  "name": "Nano Strike",
+  "category": "Fun",
+  "description": "Tactical-shooter squad cinematic",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "Tactical shooter game cinematic: the people from the image, now in matching tactical gear and helmets, move in formation through a dusty compound with rifles raised, dust and light shafts, then turn to the camera in a heroic squad pose. Game-engine graphics with a HUD overlay.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Squad photo",
+    "accept": "image",
+    "required": true,
+    "hint": "One photo of you or your group"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-nano-theft",
+  "name": "Nano Theft",
+  "category": "Fun",
+  "description": "You as an open-world game character",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The person from the image becomes a character in an open-world crime video game: third-person gameplay camera follows them as they run across a sunny city street, jump into a sports car and drive off, with game HUD, minimap and stylized game graphics.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-gtai",
+  "name": "GTAI",
+  "category": "Fun",
+  "description": "Classic open-world game gameplay starring you",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The person from the image is reimagined as a character in a classic open-world action game: in-game graphics, they walk confidently down a palm-lined street, pull a stylish move and the camera swings behind them as a loading-screen style title card flashes. Saturated sunset colors, game HUD.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-simlife",
+  "name": "Simlife",
+  "category": "Fun",
+  "description": "Life-sim character creator starring you",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "Life-simulation game character creator screen: the person from the image appears as a 3D game avatar with a green diamond floating above their head, rotating on a pedestal while outfits change with a soft chime, then they wave at the camera.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-3d-render",
+  "name": "3D Render",
+  "category": "Fun",
+  "description": "You as a polished 3D-animated character",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The person from the image transforms into a high-quality 3D animated film character with stylized proportions, polished skin shading and soft studio lighting; they turn toward the camera and smile as the camera slowly orbits. Keep their face, hair and outfit recognizable.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-3d-figure",
+  "name": "3D Figure",
+  "category": "Fun",
+  "description": "You as a collectible figurine, with box",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The camera glides across a desk to reveal a detailed collectible figurine of the person from the image on a clear acrylic base, next to its colorful retail box with their artwork; the figurine slowly rotates under soft light. Realistic plastic paint details.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-pixel-game",
+  "name": "Pixel Game",
+  "category": "Fun",
+  "description": "You as an 8-bit hero in a retro game",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The person from the image becomes an 8-bit pixel-art game character running and jumping through a side-scrolling retro platformer world, collecting coins and stomping an enemy, with chiptune-era pixel graphics, score counter and parallax pixel background.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-brick-cube",
+  "name": "Brick Cube",
+  "category": "Fun",
+  "description": "You as a toy brick figure",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The person from the image is rebuilt as a glossy plastic toy brick minifigure in a brick-built mini world; it waves and walks a few steps with stop-motion toy animation, studs and plastic reflections visible. Keep their hair and outfit colors.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-meme-generator",
+  "name": "Meme Generator",
+  "category": "Fun",
+  "description": "Turn any photo into a captioned meme",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Turn the image into a funny meme: exaggerate the subject's expression for comedic effect and add the caption \"{prompt}\" in bold white Impact-style text with a black outline at the top and bottom. Keep the subject recognizable.",
+  "userPrompt": "required",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-micro-beasts",
+  "name": "Micro-Beasts",
+  "category": "Fun",
+  "description": "Surround yourself with tiny cute animals",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Surround the person in the image with {option:animal}, palm-sized, climbing on their shoulders, sitting on their head and gathered at their feet, all looking adorable. Keep the person's face, pose, outfit, lighting and background unchanged.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-signboard",
+  "name": "Signboard",
+  "category": "Fun",
+  "description": "Your photo as a giant urban mural",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Show the image painted as a huge mural on the side of a city building, with realistic brick texture showing through the paint, weathering, scaffolding nearby and pedestrians on the street below for scale. Photorealistic street photography.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-paint-app",
+  "name": "Paint App",
+  "category": "Fun",
+  "description": "Your photo inside a retro 90s paint program",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Show the image as if it were being drawn in a 1990s desktop paint program on a bulky beige CRT monitor: chunky toolbar, color palette at the bottom, gray window chrome, slightly pixelated low-color version of the image on the canvas, screen glare and scanlines. Photo of the monitor on a desk.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-japanese-show",
+  "name": "Japanese Show",
+  "category": "Fun",
+  "description": "You as a guest on a retro Japanese TV variety show",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Place the person from the image as the special guest on a colorful 1990s Japanese TV variety show: bright studio set, cheering panelists, giant colorful on-screen captions and emoji-style graphics around them, slightly soft VHS broadcast look. Keep their face and outfit.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-social-media-icon",
+  "name": "Social Media Icon",
+  "category": "Fun",
+  "description": "Your photo framed by animated social icons",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The subject smiles at the camera while glossy 3D social media icons — hearts, likes, play buttons, chat bubbles and follower counters — pop in and float around them, spinning gently with soft shadows. Bright, clean, eye-catching creator intro.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-this-is-fine",
+  "name": "This Is Fine",
+  "category": "Fun",
+  "description": "You in the iconic burning-room meme",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The person from the image sits calmly at a small table holding a coffee mug in a room that is slowly filling with flames and smoke; they sip, smile and nod reassuringly at the camera as everything burns around them. Deadpan comedy.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-skibidi",
+  "name": "Idol Stage",
+  "category": "Fun",
+  "description": "Your own K-pop concert moment",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "Absurd meme video: the person's head pops out of a white toilet bowl in a public bathroom, bobbing and singing with exaggerated expressions while the camera zooms in and out to the beat. Silly, chaotic internet-meme energy.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-mukbang",
+  "name": "Mukbang",
+  "category": "Fun",
+  "description": "Your own viral eating show",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "Mukbang livestream: the person sits at a table piled with noodles, fried chicken and colorful dishes in front of a ring light and microphone, takes big enthusiastic bites, reacts with delight and gives a thumbs up to the camera.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-cloud-surf",
+  "name": "Cloud Surf",
+  "category": "Fun",
+  "description": "Surf dreamy pink clouds",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The person from the image surfs on a board across a sea of fluffy pastel-pink clouds at sunset, carving gracefully with arms out, hair blowing, soft dreamy light and glowing sky. The camera tracks alongside them.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-idol",
+  "name": "Idol",
+  "category": "Fun",
+  "description": "Become a K-pop idol on stage",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The person becomes a K-pop idol performing on a dazzling concert stage in a sparkling stage outfit: sharp choreography, a confident wink to the camera, colorful light beams, confetti and a cheering crowd with lightsticks.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-yes-kiss",
+  "name": "Surprise Kiss",
+  "category": "Fun",
+  "description": "A quick kiss on the cheek, then a big yes",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "Comedic meme scene: someone leans in and plants a quick playful kiss on the person's cheek; the person freezes in surprise, then breaks into a huge grin and pumps a fist yelling yes. Lighthearted, wholesome, exaggerated reactions.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-latex",
+  "name": "Latex",
+  "category": "Fun",
+  "description": "Glossy black latex high-fashion editorial",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "High-fashion editorial: the person's outfit transforms into a sleek, glossy black latex look with mirror-like reflections; they pose powerfully against a dark studio backdrop while hard strobe light glints across the shiny surface.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-j-magazine",
+  "name": "J-Magazine",
+  "category": "Fun",
+  "description": "You on a Japanese fashion magazine cover",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The person poses for a Japanese street-fashion magazine cover: bold Japanese headline typography, issue number and cover lines animate onto the frame around them as they shift between stylish poses, bright editorial flash photography.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-roller-coaster",
+  "name": "Roller Coaster",
+  "category": "Fun",
+  "description": "Ride a wild roller coaster",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The person sits in the front row of a roller coaster as it crests the top and plunges down a steep drop; their hair whips back, they scream with joy and throw their arms up while the theme park rushes past. Front-facing on-ride camera.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-60s-cafe",
+  "name": "60s Cafe",
+  "category": "Fun",
+  "description": "A vintage 1960s coffee-shop scene",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The person sits in a 1960s American diner-style café with checkered floor, chrome stools and a jukebox; they sip a milkshake and laugh, warm Technicolor film look with soft grain and gentle camera dolly.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-victory-card",
+  "name": "Victory Card",
+  "category": "Fun",
+  "description": "A winner-style celebration card",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "Champion celebration: golden confetti bursts as the person raises a shining trophy overhead; a bold winner card frame with metallic gold graphics and light rays animates around them, like a game's victory screen.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-sand-worm",
+  "name": "Sand Worm",
+  "category": "Fun",
+  "description": "A colossal sand creature rises behind you",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "Epic desert scene: the person stands on a dune in flowing robes as the ground trembles; behind them a colossal sandworm bursts out of the sand, its gaping circular maw rising into the sky with cascades of sand, while the person turns to look. Cinematic wide shot.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-j-poster",
+  "name": "J-Poster",
+  "category": "Fun",
+  "description": "A Japanese-style poster with bold typography",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The person becomes the star of a Japanese movie poster: bold vertical Japanese typography, anime-inspired graphic shapes and a red sun circle animate in around them while they hold a dramatic pose, printed paper texture.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-mascot",
+  "name": "Mascot",
+  "category": "Fun",
+  "description": "Turn yourself into a brand mascot",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The person transforms into a cheerful, chunky brand mascot costume version of themselves with an oversized cartoon head that keeps their features; the mascot waves, gives a thumbs up and does a little dance in a bright plaza.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-storm-creature",
+  "name": "Storm Creature",
+  "category": "Fun",
+  "description": "A looming monster in a dark storm behind you",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "Dark cinematic storm: rain lashes the person as they stand facing the camera; lightning flashes and reveals a gigantic shadowy creature looming in the clouds behind them, its eyes glowing, as thunder shakes the frame.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-burning-sunset",
+  "name": "Burning Sunset",
+  "category": "Fun",
+  "description": "An epic fire-lit sunset sky",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The sky behind the person ignites into an epic burning sunset of orange, crimson and gold with glowing clouds; warm rim light wraps around them as the camera slowly pushes in and embers drift through the air.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-comic-book",
+  "name": "Comic Book",
+  "category": "Fun",
+  "description": "You in an animated comic panel",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The scene turns into a comic book panel with bold ink lines, halftone dots and flat colors; the person strikes an action pose as speech bubbles and onomatopoeia like POW appear, and the panel border snaps into place.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-melting-doodle",
+  "name": "Melting Doodle",
+  "category": "Fun",
+  "description": "Dissolve into a trippy doodle drip",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The photo slowly turns into a hand-drawn marker doodle, then the lines and colors start melting and dripping down the frame in hypnotic psychedelic streams while the subject's outline wobbles.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-giallo-horror",
+  "name": "Giallo Horror",
+  "category": "Fun",
+  "description": "A 70s Italian horror movie scene",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "1970s Italian giallo horror scene: saturated red and green lighting, the person slowly turns toward the camera in suspense as a black-gloved hand and a shadow appear in the foreground; dramatic zoom, film grain and vintage lens flares.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-renaissance",
+  "name": "Renaissance",
+  "category": "Fun",
+  "description": "You as a living Renaissance painting",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The scene becomes a classical Renaissance oil painting with rich glazes, cracked varnish and chiaroscuro light; the person, dressed in period clothing, subtly moves, blinks and turns their head as if the painting came to life.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-rap-god",
+  "name": "Rap God",
+  "category": "Fun",
+  "description": "An epic rap performance scene",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The person performs a hard-hitting rap verse in a recording studio and music-video set: gold chains, bold gestures to the beat, low-angle camera, smoke, colored lights and flashing strobes.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-3d-rotation",
+  "name": "3D Rotation",
+  "category": "Fun",
+  "description": "Your photo as a rotating 3D model",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The subject becomes a solid 3D object on a clean background and rotates a smooth 360 degrees in place like a model in a 3D viewer, revealing consistent sides and back, soft studio lighting.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-ghoulgao",
+  "name": "Ghoulgao",
+  "category": "Fun",
+  "description": "Turn your photo into a horror nightmare",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "The atmosphere turns sinister: lights flicker, the person's skin pales and their eyes turn milky as ghoulish shadows creep across the walls; their face distorts into a terrifying ghoul and they lunge toward the camera. Horror film look.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-mugshot",
+  "name": "Mugshot",
+  "category": "Fun",
+  "description": "A police booking-scene video",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "Police booking scene: the person stands against a height chart wall holding a placard with a booking number; a camera flash fires, they turn to the side for the profile shot, then back to the front with a smirk. Gritty fluorescent lighting.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-banana-eating",
+  "name": "Still Life Snack",
+  "category": "Fun",
+  "description": "A calm, minimalist banana moment",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "Minimalist calm scene on a plain pastel background: the person peels a banana slowly and takes a bite, chewing contentedly with a serene smile. Soft even light, gentle and humorous.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "app-remove-background",
+  "name": "Remove Background",
+  "category": "Utility",
+  "description": "Transparent cut-out in one click",
+  "recipe": "bg-remove-birefnet",
+  "ready": true,
+  "prompt": "Remove the background",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-video-background-remover",
+  "name": "Video Background Remover",
+  "category": "Utility",
+  "description": "Cut the subject out of a whole video",
+  "recipe": "video-bg-remove-birefnet",
+  "ready": true,
+  "prompt": "Remove the background",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "video",
+    "label": "Video",
+    "accept": "video",
+    "required": true,
+    "hint": "The clip to cut out, every frame"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-clean-up-voice",
+  "name": "Clean up voice",
+  "category": "Utility",
+  "description": "Remove noise, echo and room sound from any voice",
+  "recipe": "voice-clean-reuse",
+  "ready": true,
+  "prompt": "Clean up the voice",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "audio",
+    "label": "Recording",
+    "accept": "audio",
+    "required": true,
+    "hint": "Speech in any language, or a video with sound"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-watermark-remover",
+  "name": "Watermark Remover",
+  "category": "Utility",
+  "description": "Clears text, logos, stickers and mosaics off a photo. The rest stays exactly as it was",
+  "recipe": "image-watermark-remove-qwen21",
+  "ready": true,
+  "prompt": "Remove the watermark",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true,
+    "hint": "A photo up to 4096 pixels on its longest side"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-object-remover",
+  "name": "Object Remover",
+  "category": "Utility",
+  "description": "Erase anything you describe",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Remove {prompt} from the image and fill the area naturally. Keep everything else exactly the same.",
+  "userPrompt": "required",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-change-background",
+  "name": "Change Background",
+  "category": "Utility",
+  "description": "Put the subject somewhere new",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Replace the background with {prompt}. Keep the subject, their pose and edges exactly, and match the lighting to the new environment.",
+  "userPrompt": "required",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-upscale",
+  "name": "Upscale",
+  "category": "Utility",
+  "description": "Sharper, larger images",
+  "recipe": "upscale-image-seedvr2",
+  "ready": false,
+  "prompt": "Upscale",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-vectorize",
+  "name": "Vectorize",
+  "category": "Utility",
+  "description": "Turn a logo, icon or illustration into a clean SVG",
+  "recipe": "image-vectorize-vtracer",
+  "ready": true,
+  "prompt": "Vectorize",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Image",
+    "accept": "image",
+    "required": true,
+    "hint": "A logo, icon or flat illustration works best"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-text-edit",
+  "name": "Text Edit",
+  "category": "Utility",
+  "description": "Change any text in an image",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "{prompt}. Match the original font, perspective, color and texture exactly, change nothing else.",
+  "userPrompt": "required",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-breakdown",
+  "name": "Breakdown",
+  "category": "Utility",
+  "description": "Split an image into labeled components",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Create an exploded knolling layout of everything in the image: each object, garment and accessory separated and neatly arranged on a clean light background, each with a small label naming it. Keep every item's exact design, colors and logos.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-hook-frame",
+  "name": "Hook Frame",
+  "category": "Utility",
+  "description": "Turn your opening frame into a stronger hook",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Rework this opening frame into a scroll-stopping hook thumbnail: stronger contrast and color, clearer focal point on the face or product, a more expressive moment and bold composition. Keep the same people, product and setting in a clean, purely photographic frame.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Opening frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The first frame of your video"
+   }
+  ],
+  "settings": {}
+ },
+ {
+  "id": "app-similarity-score",
+  "name": "IP Cleanup",
+  "category": "Utility",
+  "description": "Clean up logos and recognizable IP before posting",
+  "recipe": "qwen-image-21-edit",
+  "ready": true,
+  "prompt": "Make this image safe to publish: replace every visible brand logo, trademark, copyrighted character and recognizable branded design with generic, unbranded equivalents of the same shape and color. Keep everything else — people, composition, lighting — exactly the same.",
+  "userPrompt": "none",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Photo",
+    "accept": "image",
+    "required": true
+   }
+  ],
+  "settings": {}
+ }
+]

@@ -1,0 +1,136 @@
+{
+  "id": "tts-chatterbox-multilingual",
+  "title": "Chatterbox Multilingual TTS (voice clone, 23 languages)",
+  "does": "tts",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "Hello! This voice was cloned from a short reference clip."
+      ]
+    },
+    "audio": {
+      "type": "string",
+      "media": "audio",
+      "description": "The input sound."
+    },
+    "language": {
+      "type": "string",
+      "description": "Language.",
+      "default": "English (en)"
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "exaggeration": {
+      "type": "number",
+      "description": "Sets exaggeration on Chatterbox Multilingual TTS (FL_ChatterboxMultilingualTTS).",
+      "default": 0.5
+    },
+    "cfg": {
+      "type": "number",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 0.5
+    },
+    "temperature": {
+      "type": "number",
+      "description": "Sets temperature on Chatterbox Multilingual TTS (FL_ChatterboxMultilingualTTS).",
+      "default": 0.8
+    }
+  },
+  "required": [
+    "audio",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "3",
+      "kind": "audio"
+    }
+  ],
+  "needs": {
+    "vramGb": 6,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI_Fill-ChatterBox",
+        "repo": "https://github.com/filliptm/ComfyUI_Fill-ChatterBox"
+      }
+    ],
+    "autoDownloads": [
+      "FL_ChatterboxMultilingualTTS downloads ResembleAI/chatterbox (t3_mtl23ls_v2.safetensors 2.14 GB, s3gen.pt 1.06 GB, ve.pt, conds.pt, grapheme_mtl_merged_expanded_v1.json, Cangjie5_TC.json) into models/chatterbox/chatterbox_multilingual on first run"
+    ]
+  },
+  "licence": "Chatterbox weights MIT (ResembleAI); pack repo has no LICENSE file",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/tts-chatterbox-multilingual.json)",
+  "notes": "Template audio-chatterbox_tts_multilingual. prompt = text to speak; audio = 5-15 s clean reference of the voice to clone (required in this graph). language is a combo of \"Name (code)\" strings: Arabic (ar), Danish (da), German (de), Greek (el), English (en), Spanish (es), Finnish (fi), French (fr), Hebrew (he), Hindi (hi), Italian (it), Japanese (ja), Korean (ko), Malay (ms), Dutch (nl), Norwegian (no), Polish (pl), Portuguese (pt), Russian (ru), Swedish (sv), Swahili (sw), Turkish (tr), Chinese (zh). cfg = cfg_weight (0-1, default 0.5; lower = slower, more deliberate pacing), exaggeration 0-2 (0.5 neutral), temperature 0.05-2 (0.8). Long text is chunked by the node. seed is folded to 32 bits in the graph (node 11, the FL nodes cap seed at 2^32-1). Output MP3 V0. Install resemble-perth so outputs carry the Perth watermark (the pack treats it as optional). Get consent for cloned voices.",
+  "bind": {
+    "prompt": [
+      [
+        "2",
+        "text"
+      ]
+    ],
+    "audio": [
+      [
+        "1",
+        "audio"
+      ]
+    ],
+    "language": [
+      [
+        "2",
+        "language"
+      ]
+    ],
+    "seed": [
+      [
+        "10",
+        "value"
+      ]
+    ],
+    "exaggeration": [
+      [
+        "2",
+        "exaggeration"
+      ]
+    ],
+    "cfg": [
+      [
+        "2",
+        "cfg_weight"
+      ]
+    ],
+    "temperature": [
+      [
+        "2",
+        "temperature"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "3",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "cfg": 0.5,
+    "exaggeration": 0.5,
+    "temperature": 0.8,
+    "language": "English (en)"
+  },
+  "limits": {
+    "maxDurationSec": 300
+  }
+}

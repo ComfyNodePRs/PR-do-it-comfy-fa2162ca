@@ -1,0 +1,114 @@
+{
+  "id": "fps-rtx-framegen",
+  "title": "FPS Boost and slow motion on an RTX 40 series card or later: RTX Video Frame Generation by m, keep every n-th frame, cuts detected (ComfyUI Nvidia VFX Nodes)",
+  "does": "interpolate",
+  "status": "untested",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "multiplier": {
+      "type": "integer",
+      "description": "Sets value on m: frame-rate multiplier (2-16) (PrimitiveInt).",
+      "default": 2
+    },
+    "every": {
+      "type": "integer",
+      "description": "Sets value on n: keep every n-th frame (PrimitiveInt).",
+      "default": 1
+    },
+    "slowdown": {
+      "type": "integer",
+      "description": "Sets value on Slow-motion factor (PrimitiveFloat).",
+      "default": 1
+    },
+    "rtxQuality": {
+      "type": "string",
+      "description": "Sets mode on RTX Video Frame Generation: (N - 1) x m + 1 frames, cuts detected (RTXVideoFrameGeneration).",
+      "default": "MEDIUM"
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "13",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+      },
+      {
+        "name": "ComfyUI_Nvidia_VFX_Nodes",
+        "repo": "https://github.com/Comfy-Org/ComfyUI_Nvidia_VFX_Nodes/tree/38d790ded00650681fa3645362efe28c8560cf40"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "NVIDIA Software License Agreement (2025-05-05) and Product-Specific Terms for NVIDIA AI Products: the nvidia-vfx 0.2.0.0 runtime (RTX Video SDK libraries and their models, bundled in the wheel; free, proprietary, runs only on NVIDIA GPUs, no redistributing or reverse engineering, no published benchmarks without NVIDIA's permission); the wheel also carries the NVIDIA Open Model License (models commercially usable; NVIDIA claims no outputs) · ComfyUI Nvidia VFX Nodes Apache-2.0 · VideoHelperSuite GPL-3.0 code",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": false
+  },
+  "source": "hand-built (scripts/comfy/hand-built/fps-rtx-framegen.json)",
+  "notes": "interpolate-rife-fps with RTX Video Frame Generation in place of FrameInterpolate (same node ids, no model loader): the provider picks m (2-16) and n from the clip's frame rate so that source fps x m / n = target x slowdown, and links node 7 out when m is 1. The node returns (N - 1) x m + 1 frames for N inputs; the last frame is held once more first, so N source frames become N x m + 1 (the RIFE graph's count, fpsFrames). automatic_shot_change_detection is on, so a cut is not blended across. rtxQuality = the node's mode (LOW, MEDIUM (default), HIGH). Decodes the whole clip and holds source frames x m (the provider's RAM check counts it like RIFE). Needs an NVIDIA RTX 40 series card or later (the pack's README), a CUDA PyTorch (cu130 or newer) and a recent graphics driver; no CPU path. The node's inputs follow the pack's schema at 38d790d.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "multiplier": [
+      [
+        "6",
+        "value"
+      ]
+    ],
+    "every": [
+      [
+        "8",
+        "value"
+      ]
+    ],
+    "slowdown": [
+      [
+        "10",
+        "value"
+      ]
+    ],
+    "rtxQuality": [
+      [
+        "7",
+        "mode"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "13",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "multiplier": 2,
+    "every": 1,
+    "slowdown": 1,
+    "rtxQuality": "MEDIUM"
+  },
+  "limits": {
+    "maxMultiplier": 16
+  },
+  "validationError": "HTTP 400: missing_node_type: Node 'RTX Video Frame Generation: (N - 1) x m + 1 frames, cuts detected' not found. The custom node may not be installed. (Node ID '#7')"
+}

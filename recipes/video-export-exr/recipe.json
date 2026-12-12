@@ -1,0 +1,63 @@
+{
+  "id": "video-export-exr",
+  "title": "OpenEXR frame sequence (16-bit float, scene-linear) from a video (core SaveImageAdvanced)",
+  "does": "export-video",
+  "status": "needs-glue",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "5",
+      "kind": "video",
+      "role": "preview"
+    },
+    {
+      "node": "3",
+      "kind": "image",
+      "role": "frames"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "n/a (no model; ComfyUI core)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-export-exr.json)",
+  "notes": "params.format \"exr\" of the export-video operation. One half-float .exr per frame (role frames, in frame order); input_color_space sRGB applies the inverse sRGB curve, so the files are scene-linear Rec.709. Node 5 saves an H.264 preview with the clip's sound (role preview): the result shown in the feed; Fuobe zips the frames and attaches the zip to it. The frames have no sound. Decodes the whole clip: RAM grows with the length. Fuobe saves each frame as an image .bin file for now, as it does not yet map .exr (image/aces) to an extension; the zip is the deliverable anyway. Tested on CPU (1 s 64x64 16 fps clip, 0.06-0.2 s): 16 .exr files (<prefix>_00001.exr ...), HALF B/G/R channels, ZIP compression, linear transfer. With the preview (through Fuobe, 2 s 160x96 30 fps clip with sound): 60 .exr files zipped (2.6 MB, stored) onto an H.264 preview with AAC.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "5",
+        "filename_prefix"
+      ],
+      [
+        "3",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {}
+}

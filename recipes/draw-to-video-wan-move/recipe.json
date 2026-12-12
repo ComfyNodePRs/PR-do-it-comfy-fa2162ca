@@ -1,0 +1,260 @@
+{
+  "id": "draw-to-video-wan-move",
+  "title": "Wan-Move Draw-to-Video (motion paths, lightx2v)",
+  "does": "draw-to-video",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "tracks": {
+      "type": "string",
+      "description": "Sets value on Tracks JSON (one {x,y} per frame per track) (PrimitiveStringMultiline).",
+      "default": "[[{\"x\": 260, \"y\": 300}, {\"x\": 263, \"y\": 298}, {\"x\": 266, \"y\": 297}, {\"x\": 269, \"y\": 295}, {\"x\": 272, \"y\": 294}, {\"x\": 275, \"y\": 292}, {\"x\": 278, \"y\": 291}, {\"x\": 281, \"y\": 289}, {\"x\": 284, \"y\": 288}, {\"x\": 287, \"y\": 286}, {\"x\": 290, \"y\": 285}, {\"x\": 293, \"y\": 283}, {\"x\": 296, \"y\": 282}, {\"x\": 299, \"y\": 280}, {\"x\": 302, \"y\": 279}, {\"x\": 305, \"y\": 277}, {\"x\": 308, \"y\": 276}, {\"x\": 311, \"y\": 274}, {\"x\": 314, \"y\": 273}, {\"x\": 317, \"y\": 271}, {\"x\": 320, \"y\": 270}, {\"x\": 323, \"y\": 268}, {\"x\": 326, \"y\": 267}, {\"x\": 329, \"y\": 265}, {\"x\": 332, \"y\": 264}, {\"x\": 335, \"y\": 262}, {\"x\": 338, \"y\": 261}, {\"x\": 341, \"y\": 259}, {\"x\": 344, \"y\": 258}, {\"x\": 347, \"y\": 256}, {\"x\": 350, \"y\": 255}, {\"x\": 353, \"y\": 253}, {\"x\": 356, \"y\": 252}, {\"x\": 359, \"y\": 250}, {\"x\": 362, \"y\": 249}, {\"x\": 365, \"y\": 247}, {\"x\": 368, \"y\": 246}, {\"x\": 371, \"y\": 244}, {\"x\": 374, \"y\": 243}, {\"x\": 377, \"y\": 241}, {\"x\": 380, \"y\": 240}, {\"x\": 383, \"y\": 238}, {\"x\": 386, \"y\": 237}, {\"x\": 389, \"y\": 235}, {\"x\": 392, \"y\": 234}, {\"x\": 395, \"y\": 232}, {\"x\": 398, \"y\": 231}, {\"x\": 401, \"y\": 229}, {\"x\": 404, \"y\": 228}, {\"x\": 407, \"y\": 226}, {\"x\": 410, \"y\": 225}, {\"x\": 413, \"y\": 223}, {\"x\": 416, \"y\": 222}, {\"x\": 419, \"y\": 220}, {\"x\": 422, \"y\": 219}, {\"x\": 425, \"y\": 217}, {\"x\": 428, \"y\": 216}, {\"x\": 431, \"y\": 214}, {\"x\": 434, \"y\": 213}, {\"x\": 437, \"y\": 211}, {\"x\": 440, \"y\": 210}, {\"x\": 443, \"y\": 208}, {\"x\": 446, \"y\": 207}, {\"x\": 449, \"y\": 205}, {\"x\": 452, \"y\": 204}, {\"x\": 455, \"y\": 202}, {\"x\": 458, \"y\": 201}, {\"x\": 461, \"y\": 199}, {\"x\": 464, \"y\": 198}, {\"x\": 467, \"y\": 196}, {\"x\": 470, \"y\": 195}, {\"x\": 473, \"y\": 193}, {\"x\": 476, \"y\": 192}, {\"x\": 479, \"y\": 190}, {\"x\": 482, \"y\": 189}, {\"x\": 485, \"y\": 187}, {\"x\": 488, \"y\": 186}, {\"x\": 491, \"y\": 184}, {\"x\": 494, \"y\": 183}, {\"x\": 497, \"y\": 181}, {\"x\": 500, \"y\": 180}], [{\"x\": 600, \"y\": 220}, {\"x\": 598, \"y\": 220}, {\"x\": 596, \"y\": 220}, {\"x\": 594, \"y\": 220}, {\"x\": 592, \"y\": 220}, {\"x\": 590, \"y\": 220}, {\"x\": 588, \"y\": 220}, {\"x\": 586, \"y\": 220}, {\"x\": 584, \"y\": 220}, {\"x\": 582, \"y\": 220}, {\"x\": 580, \"y\": 220}, {\"x\": 578, \"y\": 220}, {\"x\": 576, \"y\": 220}, {\"x\": 574, \"y\": 220}, {\"x\": 572, \"y\": 220}, {\"x\": 570, \"y\": 220}, {\"x\": 568, \"y\": 220}, {\"x\": 566, \"y\": 220}, {\"x\": 564, \"y\": 220}, {\"x\": 562, \"y\": 220}, {\"x\": 560, \"y\": 220}, {\"x\": 558, \"y\": 220}, {\"x\": 556, \"y\": 220}, {\"x\": 554, \"y\": 220}, {\"x\": 552, \"y\": 220}, {\"x\": 550, \"y\": 220}, {\"x\": 548, \"y\": 220}, {\"x\": 546, \"y\": 220}, {\"x\": 544, \"y\": 220}, {\"x\": 542, \"y\": 220}, {\"x\": 540, \"y\": 220}, {\"x\": 538, \"y\": 220}, {\"x\": 536, \"y\": 220}, {\"x\": 534, \"y\": 220}, {\"x\": 532, \"y\": 220}, {\"x\": 530, \"y\": 220}, {\"x\": 528, \"y\": 220}, {\"x\": 526, \"y\": 220}, {\"x\": 524, \"y\": 220}, {\"x\": 522, \"y\": 220}, {\"x\": 520, \"y\": 220}, {\"x\": 518, \"y\": 220}, {\"x\": 516, \"y\": 220}, {\"x\": 514, \"y\": 220}, {\"x\": 512, \"y\": 220}, {\"x\": 510, \"y\": 220}, {\"x\": 508, \"y\": 220}, {\"x\": 506, \"y\": 220}, {\"x\": 504, \"y\": 220}, {\"x\": 502, \"y\": 220}, {\"x\": 500, \"y\": 220}, {\"x\": 498, \"y\": 220}, {\"x\": 496, \"y\": 220}, {\"x\": 494, \"y\": 220}, {\"x\": 492, \"y\": 220}, {\"x\": 490, \"y\": 220}, {\"x\": 488, \"y\": 220}, {\"x\": 486, \"y\": 220}, {\"x\": 484, \"y\": 220}, {\"x\": 482, \"y\": 220}, {\"x\": 480, \"y\": 220}, {\"x\": 478, \"y\": 220}, {\"x\": 476, \"y\": 220}, {\"x\": 474, \"y\": 220}, {\"x\": 472, \"y\": 220}, {\"x\": 470, \"y\": 220}, {\"x\": 468, \"y\": 220}, {\"x\": 466, \"y\": 220}, {\"x\": 464, \"y\": 220}, {\"x\": 462, \"y\": 220}, {\"x\": 460, \"y\": 220}, {\"x\": 458, \"y\": 220}, {\"x\": 456, \"y\": 220}, {\"x\": 454, \"y\": 220}, {\"x\": 452, \"y\": 220}, {\"x\": 450, \"y\": 220}, {\"x\": 448, \"y\": 220}, {\"x\": 446, \"y\": 220}, {\"x\": 444, \"y\": 220}, {\"x\": 442, \"y\": 220}, {\"x\": 440, \"y\": 220}]]"
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "a snowboarder carves down the slope, snow spraying behind"
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走"
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 832,
+      "maximum": 832,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 480,
+      "maximum": 832,
+      "multipleOf": 16
+    },
+    "frames": {
+      "type": "integer",
+      "description": "Number of frames. Prefer duration (seconds).",
+      "default": 81,
+      "maximum": 81
+    },
+    "motionStrength": {
+      "type": "integer",
+      "description": "Sets strength on WanMoveTrackToVideo.",
+      "default": 1
+    },
+    "fps": {
+      "type": "integer",
+      "description": "Frames per second.",
+      "default": 16
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 6
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 1
+    },
+    "shift": {
+      "type": "integer",
+      "description": "Sampling shift (flow models).",
+      "default": 8
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    },
+    "duration": {
+      "type": "number",
+      "description": "Length in seconds. Sets frames for you.",
+      "exclusiveMinimum": 0
+    }
+  },
+  "required": [
+    "image",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "18",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 25.4,
+    "models": [
+      {
+        "file": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "sizeGb": 6.74
+      },
+      {
+        "file": "wan_2.1_vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "clip_vision_h.safetensors",
+        "folder": "clip_vision",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/clip_vision/clip_vision_h.safetensors",
+        "sizeGb": 1.26
+      },
+      {
+        "file": "Wan21-WanMove_fp8_scaled_e4m3fn_KJ.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Kijai/WanVideo_comfy_fp8_scaled/resolve/main/WanMove/Wan21-WanMove_fp8_scaled_e4m3fn_KJ.safetensors",
+        "sizeGb": 16.4
+      },
+      {
+        "file": "lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/Lightx2v/lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors",
+        "sizeGb": 0.74
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (Ruihang/Wan-Move-14B-480P, lightx2v)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/draw-to-video-wan-move.json)",
+  "notes": "Official template video_wanmove_480p (turbo path). image = start frame (resized/center-cropped to width x height). tracks = JSON string: a list of tracks, each a list of {\"x\": px, \"y\": px} with exactly ONE point per output frame (frames points), in width x height pixel space; all tracks the same length (nodes_wanmove.py uses len(tracks[0])). Client: resample each drawn stroke to frames points by arc length, add a few parallel tracks per object, and constant-position tracks to pin the background. motionStrength = track conditioning strength (1.0). 480p model: keep the long side <= 832. 6 steps, cfg 1, er_sde, shift 8 (without the LoRA: 20 steps, cfg 6).",
+  "bind": {
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "tracks": [
+      [
+        "3",
+        "value"
+      ]
+    ],
+    "prompt": [
+      [
+        "6",
+        "text"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "7",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "2",
+        "width"
+      ],
+      [
+        "11",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "2",
+        "height"
+      ],
+      [
+        "11",
+        "height"
+      ]
+    ],
+    "frames": [
+      [
+        "11",
+        "length"
+      ]
+    ],
+    "motionStrength": [
+      [
+        "11",
+        "strength"
+      ]
+    ],
+    "fps": [
+      [
+        "17",
+        "fps"
+      ]
+    ],
+    "seed": [
+      [
+        "15",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "15",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "15",
+        "cfg"
+      ]
+    ],
+    "shift": [
+      [
+        "14",
+        "shift"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "18",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 832,
+    "height": 480,
+    "frames": 81,
+    "fps": 16,
+    "steps": 6,
+    "cfg": 1,
+    "shift": 8,
+    "motionStrength": 1,
+    "frameStep": 4
+  },
+  "limits": {
+    "maxWidth": 832,
+    "maxHeight": 832,
+    "maxFrames": 81,
+    "dimensionMultiple": 16
+  }
+}

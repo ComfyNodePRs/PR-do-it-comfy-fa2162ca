@@ -1,0 +1,131 @@
+{
+  "id": "flux1-kontext-dev-edit",
+  "title": "FLUX.1 Kontext [dev] Image Edit",
+  "does": "edit",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "Using this elegant style, create a portrait of a swan wearing a pearl tiara and lace collar, maintaining the same refined quality and soft color tones."
+      ]
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 20
+    },
+    "guidance": {
+      "type": "number",
+      "description": "Distilled guidance strength.",
+      "default": 2.5
+    }
+  },
+  "required": [
+    "image",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "136",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 16,
+    "diskGb": 17.7,
+    "models": [
+      {
+        "file": "flux1-dev-kontext_fp8_scaled.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/flux1-kontext-dev_ComfyUI/resolve/main/split_files/diffusion_models/flux1-dev-kontext_fp8_scaled.safetensors",
+        "sizeGb": 11.9
+      },
+      {
+        "file": "clip_l.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "t5xxl_fp8_e4m3fn_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp8_e4m3fn_scaled.safetensors",
+        "sizeGb": 5.16
+      },
+      {
+        "file": "ae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors",
+        "sizeGb": 0.34
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template flux_kontext_dev_basic from comfyui-workflow-templates 0.11.86",
+  "notes": "Instruction edit (\"change the background to ...\"). Output follows the input aspect at ~1 MP (FluxKontextImageScale).",
+  "bind": {
+    "prompt": [
+      [
+        "192:6",
+        "text"
+      ]
+    ],
+    "image": [
+      [
+        "190",
+        "image"
+      ]
+    ],
+    "seed": [
+      [
+        "192:31",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "192:31",
+        "steps"
+      ]
+    ],
+    "guidance": [
+      [
+        "192:35",
+        "guidance"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "136",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 20,
+    "guidance": 2.5
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048
+  }
+}

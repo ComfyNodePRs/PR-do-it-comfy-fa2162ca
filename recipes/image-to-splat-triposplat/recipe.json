@@ -1,0 +1,184 @@
+{
+  "id": "image-to-splat-triposplat",
+  "title": "Image to a Gaussian splat of the subject (TripoSplat, core nodes) + an orbit video",
+  "does": "splat",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "cutout": {
+      "type": "boolean",
+      "description": "Sets switch on Switch: Mask Source (ComfySwitchNode).",
+      "default": true
+    },
+    "numGaussians": {
+      "type": "integer",
+      "description": "Sets num_gaussians on TripoSplat Decode (VAEDecodeTripoSplat).",
+      "default": 262144
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 20
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 3
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "splatFormat": {
+      "type": "string",
+      "description": "Sets format on Create 3D File (from Splat) (SplatToFile3D).",
+      "default": "spz"
+    },
+    "orbitFrames": {
+      "type": "integer",
+      "description": "Sets frames on Render Splat (RenderSplat).",
+      "default": 75
+    }
+  },
+  "required": [
+    "image"
+  ],
+  "outputs": [
+    {
+      "node": "51",
+      "kind": "model3d",
+      "role": "splat"
+    },
+    {
+      "node": "42",
+      "kind": "video",
+      "role": "turntable"
+    }
+  ],
+  "needs": {
+    "vramGb": 8,
+    "diskGb": 3.8,
+    "models": [
+      {
+        "file": "dino_v3_vit_h.safetensors",
+        "folder": "clip_vision",
+        "url": "https://huggingface.co/VAST-AI/TripoSplat/resolve/main/clip_vision/dino_v3_vit_h.safetensors",
+        "sizeGb": 1.68
+      },
+      {
+        "file": "flux2-vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors",
+        "sizeGb": 0.34
+      },
+      {
+        "file": "triposplat_vae_decoder_fp16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/VAST-AI/TripoSplat/resolve/main/vae/triposplat_vae_decoder_fp16.safetensors",
+        "sizeGb": 0.58
+      },
+      {
+        "file": "triposplat_fp16.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/VAST-AI/TripoSplat/resolve/main/diffusion_models/triposplat_fp16.safetensors",
+        "sizeGb": 0.74
+      },
+      {
+        "file": "birefnet.safetensors",
+        "folder": "background_removal",
+        "url": "https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors",
+        "sizeGb": 0.44
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "MIT (VAST-AI/TripoSplat weights); the dino_v3_vit_h image encoder is under the DINOv3 License (royalty-free, commercial use allowed, trade-control limits; the app must show a \"Built with DINOv3\" notice); FLUX.2 VAE Apache-2.0; BiRefNet MIT",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/image-to-splat-triposplat.json)",
+  "notes": "Subject or product splat (3D Angles, 3D Jutsu props, a splat alternative to TRELLIS.2 spins). The official template 3d_triposplat_image_to_gaussian_splat (2026-06-02) with the UI-only live-preview patch removed and a 75-frame H.264 orbit (RenderSplat + CreateCameraInfo orbit yaw 35, pitch 30, distance 2.5; role turntable, 25 fps). Subject only: BiRefNet cuts it out first (cutout false = use the image's own alpha). Output 1 (role splat): splatFormat spz (Niantic, gzip, ~10x smaller, base colour), ply (full spherical harmonics) or ksplat, saved by SaveGLB under that extension. ComfyUI serves all three as application/octet-stream, so Fuobe goes by the extension: spz and ply are saved as 3D models (model/x-spz, model/ply), ksplat as a .bin file, and each output records its format. cutout is true by default (manifest defaults). numGaussians up to 1,048,576 (262,144 by default); seed drives both the sampler and the decoder. RenderSplat also takes a look_at camera, so a view picked in the browser can be rendered on the server. 3.78 GB of weights (TripoSplat 0.74, DINOv3 ViT-H 1.68, TripoSplat VAE decoder 0.58, FLUX.2 VAE 0.34, BiRefNet 0.44).",
+  "bind": {
+    "image": [
+      [
+        "99",
+        "image"
+      ]
+    ],
+    "cutout": [
+      [
+        "88:35",
+        "switch"
+      ]
+    ],
+    "numGaussians": [
+      [
+        "88:55",
+        "num_gaussians"
+      ]
+    ],
+    "steps": [
+      [
+        "88:6",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "88:6",
+        "cfg"
+      ]
+    ],
+    "seed": [
+      [
+        "88:6",
+        "seed"
+      ],
+      [
+        "88:55",
+        "seed"
+      ]
+    ],
+    "splatFormat": [
+      [
+        "92",
+        "format"
+      ]
+    ],
+    "orbitFrames": [
+      [
+        "75",
+        "frames"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "51",
+        "filename_prefix"
+      ],
+      [
+        "42",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 20,
+    "cfg": 3,
+    "numGaussians": 262144,
+    "orbitFrames": 75,
+    "splatFormat": "spz",
+    "cutout": true
+  },
+  "limits": {
+    "maxGaussians": 1048576
+  }
+}

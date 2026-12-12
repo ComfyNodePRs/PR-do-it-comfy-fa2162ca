@@ -1,0 +1,88 @@
+{
+  "id": "video-depth-vda-large",
+  "title": "Video Depth Map (Video Depth Anything Large, non-commercial weights)",
+  "does": "depth-video",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "colormap": {
+      "type": "string",
+      "description": "Sets colormap on Colour map (colormap: gray | inferno) (VideoDepthAnythingOutput).",
+      "default": "gray"
+    },
+    "sideBySide": {
+      "type": "boolean",
+      "description": "Sets value on Side by side (sideBySide) (PrimitiveBoolean).",
+      "default": false
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "7",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 8,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-Video-Depth-Anything",
+        "repo": "https://github.com/yuvraj108c/ComfyUI-Video-Depth-Anything"
+      }
+    ],
+    "autoDownloads": [
+      "LoadVideoDepthAnythingModel downloads depth-anything/Video-Depth-Anything-Large video_depth_anything_vitl.pth (about 1.5 GB) into models/videodepthanything on first run"
+    ]
+  },
+  "licence": "CC-BY-NC-4.0 (Video-Depth-Anything-Large weights: non-commercial)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-depth-vda-small.json)",
+  "notes": "video-depth-vda-small with the Large model: the model the parity studio's Depth Map runs. Its weights are CC-BY-NC-4.0: the licence is information (Settings → Models & licences lists it as Non-commercial with a switch), the Depth map defaults stay VDA-Small (Apache-2.0) on the GPU. Same graph otherwise: gray or inferno, side by side through the lazy switch, audio dropped.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "colormap": [
+      [
+        "5",
+        "colormap"
+      ]
+    ],
+    "sideBySide": [
+      [
+        "9",
+        "value"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "7",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "colormap": "gray",
+    "sideBySide": false
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048
+  }
+}

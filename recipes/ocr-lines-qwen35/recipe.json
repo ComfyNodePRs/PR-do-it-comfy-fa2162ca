@@ -1,0 +1,115 @@
+{
+  "id": "ocr-lines-qwen35",
+  "title": "Text lines with boxes for Layers: OvisOCR3 (Qwen3.5 0.8B OCR fine-tune) through core TextGenerate",
+  "does": "ocr",
+  "status": "needs-glue",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "maxSize": {
+      "type": "integer",
+      "description": "Sets largest_size on Longest side the model sees (maxSize; 1280 keeps small print legible) (ImageScaleToMaxDimension).",
+      "default": 1280
+    },
+    "checkpoint": {
+      "type": "string",
+      "description": "Sets clip_name on OCR model (checkpoint: ovisocr3_0.8b_bf16 default, or qwen3.5_0.8b / 2b / 4b_bf16) (CLIPLoader).",
+      "default": "ovisocr3_0.8b_bf16.safetensors"
+    },
+    "instruction": {
+      "type": "string",
+      "description": "Sets prompt on Read every text line with its box (instruction) (TextGenerate).",
+      "default": "Locate and transcribe every readable line of text in the image. Return a single JSON array in natural reading order.\n\nEach element follows this schema:\n`{\"bbox\": [x_min, y_min, x_max, y_max], \"text\": \"string\"}`\n\nRules:\n1. Use line-level annotations. Each element must represent exactly one visible line of text; keep the words of one line together and do not merge separate lines.\n2. The bbox coordinates are integers scaled to [0, 1000).\n3. Each bbox must tightly enclose its line.\n4. Preserve the original text exactly without translation, paraphrasing, correction, or completion.\n5. Output strictly valid JSON only. Do not output Markdown, explanations, or code fences."
+    },
+    "maxTokens": {
+      "type": "integer",
+      "description": "Sets max_length on Read every text line with its box (instruction) (TextGenerate).",
+      "default": 2048
+    }
+  },
+  "required": [
+    "image"
+  ],
+  "outputs": [
+    {
+      "node": "5",
+      "kind": "text",
+      "role": "lines"
+    },
+    {
+      "node": "8",
+      "kind": "text",
+      "role": "frame"
+    }
+  ],
+  "needs": {
+    "vramGb": 3,
+    "diskGb": 1.7,
+    "models": [
+      {
+        "file": "ovisocr3_0.8b_bf16.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/ATH-MaaS/OvisOCR3/resolve/main/model.safetensors",
+        "sizeGb": 1.71
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (OvisOCR3 weights by ATH-MaaS; the Qwen3.5 fallback checkpoints); ComfyUI core TextGenerate",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/ocr-lines-qwen35.json)",
+  "notes": "Output 1 (role lines, SaveText .json): a JSON array in reading order, [{\"bbox\":[x0,y0,x1,y1],\"text\":\"...\"}], one item per text line, box corners as integers RELATIVE 0-1000 of the image (checked against rendered ground truth: (60, 81) px in a 1024x768 poster came back as (62, 96)). Fuobe strips ``` / ```json fences, accepts both bbox/text and bbox_2d/text_content (the general Qwen3.5 checkpoints answer that way), divides the corners by 1000 and returns each line with its box as x, y, w, h from 0 to 1, plus all the lines as plain text. Output 2 (role frame, PreviewAny text): {\"width\", \"height\", \"coords\": \"relative-1000\"}, the size the model saw after the maxSize scaling. instruction = defaults.instruction: OvisOCR3's prompts/word_spotting.txt changed from word to line level (use the original prompt for word boxes). Greedy decoding (sampling off): no seed. maxSize 1280 keeps small print legible. checkpoint: ovisocr3_0.8b_bf16.safetensors (1.71 GB; upstream ATH-MaaS/OvisOCR3 model.safetensors, save it under this name), or qwen3.5_0.8b_bf16 (1.75 GB, Qwen/Qwen3.5-0.8B saved under that name), qwen3.5_2b_bf16 (4.55 GB) or qwen3.5_4b_bf16 (9.32 GB, already in the library); the Qwen3.5 checkpoints wrap the JSON in fences, use bbox_2d/text_content and split lines more often. Measured on a 4-core CPU-only ComfyUI: OvisOCR3 161-194 s per poster (5/5 lines, mean IoU 0.82, also a 12-degree rotated sticker), Qwen3.5-0.8B 396 s (5/5) and 645 s on a busy poster (4/5); a GPU should take seconds. Tested on ComfyUI v0.41; v0.42 (#17121) writes the empty think block exactly as Qwen3.5's template.",
+  "bind": {
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "maxSize": [
+      [
+        "2",
+        "largest_size"
+      ]
+    ],
+    "checkpoint": [
+      [
+        "3",
+        "clip_name"
+      ]
+    ],
+    "instruction": [
+      [
+        "4",
+        "prompt"
+      ]
+    ],
+    "maxTokens": [
+      [
+        "4",
+        "max_length"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "5",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "maxSize": 1280,
+    "maxTokens": 2048,
+    "checkpoint": "ovisocr3_0.8b_bf16.safetensors",
+    "instruction": "Locate and transcribe every readable line of text in the image. Return a single JSON array in natural reading order.\n\nEach element follows this schema:\n`{\"bbox\": [x_min, y_min, x_max, y_max], \"text\": \"string\"}`\n\nRules:\n1. Use line-level annotations. Each element must represent exactly one visible line of text; keep the words of one line together and do not merge separate lines.\n2. The bbox coordinates are integers scaled to [0, 1000).\n3. Each bbox must tightly enclose its line.\n4. Preserve the original text exactly without translation, paraphrasing, correction, or completion.\n5. Output strictly valid JSON only. Do not output Markdown, explanations, or code fences."
+  },
+  "limits": {}
+}

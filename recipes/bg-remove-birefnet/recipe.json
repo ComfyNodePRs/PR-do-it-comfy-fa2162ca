@@ -1,0 +1,63 @@
+{
+  "id": "bg-remove-birefnet",
+  "title": "Remove Background (BiRefNet, native)",
+  "does": "bg-remove",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    }
+  },
+  "required": [
+    "image"
+  ],
+  "outputs": [
+    {
+      "node": "1401",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 4,
+    "diskGb": 0.4,
+    "models": [
+      {
+        "file": "birefnet.safetensors",
+        "folder": "background_removal",
+        "url": "https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors",
+        "sizeGb": 0.44
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template utility_birefnet_remove_background from comfyui-workflow-templates 0.11.86 (modified, see notes)",
+  "notes": "Native core nodes (LoadBackgroundRemovalModel/RemoveBackground). Output is an RGBA PNG (transparent background). Template preview nodes replaced with SaveImage. MIT-licensed model.",
+  "bind": {
+    "image": [
+      [
+        "17",
+        "image"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "1401",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {
+    "maxWidth": 4096,
+    "maxHeight": 4096
+  }
+}

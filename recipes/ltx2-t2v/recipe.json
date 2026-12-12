@@ -1,0 +1,214 @@
+{
+  "id": "ltx2-t2v",
+  "title": "LTX-2 Text to Video + Audio",
+  "does": "t2v",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "A close-up of a cheerful girl puppet with curly auburn yarn hair and wide button eyes, holding a small red umbrella above her head. Rain falls gently around her. She looks upward and begins to sing with joy in English: \"It's raining, it's raining, I love it when its raining.\" Her fabric mouth opening and closing to a melodic tune. Her hands grip the umbrella handle as she sways slightly from side to side in rhythm. The camera holds steady as the rain sparkles against the soft lighting. Her eyes blink occasionally as she sings."
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": "blurry, low quality, still frame, frames, watermark, overlay, titles, has blurbox, has subtitles"
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1280,
+      "maximum": 1920,
+      "multipleOf": 64
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 720,
+      "maximum": 1920,
+      "multipleOf": 64
+    },
+    "frames": {
+      "type": "integer",
+      "description": "Number of frames. Prefer duration (seconds).",
+      "default": 121,
+      "maximum": 257
+    },
+    "fps": {
+      "type": "integer",
+      "description": "Frames per second.",
+      "default": 24
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 20
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 4
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    },
+    "duration": {
+      "type": "number",
+      "description": "Length in seconds. Sets frames for you.",
+      "exclusiveMinimum": 0
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "75",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 32,
+    "diskGb": 45.2,
+    "models": [
+      {
+        "file": "ltx-2-19b-dev-fp8.safetensors",
+        "folder": "checkpoints",
+        "url": "https://huggingface.co/Lightricks/LTX-2/resolve/main/ltx-2-19b-dev-fp8.safetensors",
+        "sizeGb": 27.08
+      },
+      {
+        "file": "gemma_3_12B_it_fp4_mixed.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/ltx-2/resolve/main/split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+        "sizeGb": 9.45
+      },
+      {
+        "file": "ltx-2-19b-distilled-lora-384.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/Lightricks/LTX-2/resolve/main/ltx-2-19b-distilled-lora-384.safetensors",
+        "sizeGb": 7.67
+      },
+      {
+        "file": "ltx-2-spatial-upscaler-x2-1.0.safetensors",
+        "folder": "latent_upscale_models",
+        "url": "https://huggingface.co/Lightricks/LTX-2/resolve/main/ltx-2-spatial-upscaler-x2-1.0.safetensors",
+        "sizeGb": 1
+      },
+      {
+        "file": "ltx-2-19b-dev-fp4.safetensors",
+        "folder": "checkpoints",
+        "url": "https://huggingface.co/Lightricks/LTX-2/resolve/main/ltx-2-19b-dev-fp4.safetensors",
+        "sizeGb": 19.99,
+        "optional": true
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template video_ltx2_t2v from comfyui-workflow-templates 0.11.86",
+  "notes": "Generates synchronized audio (speech/SFX/music) together with video. Two-stage: base pass at width/2 x height/2, then 2x latent upscale + 3-step distilled refine, so width/height are the FINAL size (multiples of 64). frames must be 8n+1 (121 = 5 s @24 fps). fps is set on both the float and int primitives.",
+  "bind": {
+    "prompt": [
+      [
+        "92:3",
+        "text"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "92:4",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "92:89",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "92:89",
+        "height"
+      ]
+    ],
+    "frames": [
+      [
+        "92:62",
+        "value"
+      ]
+    ],
+    "fps": [
+      [
+        "92:102",
+        "value"
+      ],
+      [
+        "92:103",
+        "value"
+      ]
+    ],
+    "seed": [
+      [
+        "92:11",
+        "noise_seed"
+      ],
+      [
+        "92:67",
+        "noise_seed"
+      ]
+    ],
+    "steps": [
+      [
+        "92:9",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "92:47",
+        "cfg"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "75",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1280,
+    "height": 720,
+    "frames": 121,
+    "fps": 24,
+    "steps": 20,
+    "cfg": 4,
+    "frameStep": 8
+  },
+  "limits": {
+    "maxWidth": 1920,
+    "maxHeight": 1920,
+    "maxFrames": 257,
+    "dimensionMultiple": 64
+  }
+}

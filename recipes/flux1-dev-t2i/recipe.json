@@ -1,0 +1,166 @@
+{
+  "id": "flux1-dev-t2i",
+  "title": "FLUX.1 [dev] Text to Image",
+  "does": "t2i",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "A fairy tale scene of a young girl with silver curly hair wearing a delicate white dress, standing among crystal butterflies and glowing glass roses. The scene is filled with soft magical light, like a dream from a fantasy world."
+      ]
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 2048,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 2048,
+      "multipleOf": 16
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 20
+    },
+    "guidance": {
+      "type": "number",
+      "description": "Distilled guidance strength.",
+      "default": 3.5
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "9",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 34.2,
+    "models": [
+      {
+        "file": "ae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors",
+        "sizeGb": 0.34
+      },
+      {
+        "file": "flux1-dev.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/flux1-dev/resolve/main/flux1-dev.safetensors",
+        "sizeGb": 23.8
+      },
+      {
+        "file": "clip_l.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "t5xxl_fp16.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp16.safetensors",
+        "sizeGb": 9.79
+      },
+      {
+        "file": "flux1-dev-int8-convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/AX1Y2JP/FLUX.1-dev-INT8-ConvRot/resolve/main/flux1-dev-int8-convrot.safetensors",
+        "sizeGb": 12.34,
+        "optional": true
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template flux_dev_full_text_to_image from comfyui-workflow-templates 0.11.86 (modified, see notes)",
+  "notes": "No negative prompt (cfg 1, distilled guidance). FluxGuidance node 1001 added so guidance is bindable (template implicit default is also 3.5). fp16 weights (23.8 GB) — ComfyUI offloads on 16-24 GB cards; set weight_dtype fp8 in node 194:46 for lower VRAM.",
+  "bind": {
+    "prompt": [
+      [
+        "194:49",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "194:48",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "194:48",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "194:50",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "194:50",
+        "steps"
+      ]
+    ],
+    "guidance": [
+      [
+        "1001",
+        "guidance"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "9",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 20,
+    "guidance": 3.5
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048,
+    "dimensionMultiple": 16
+  },
+  "sizes": {
+    "maxMegapixels": 2
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "id": "any-angle-shot",
+  "title": "Any Angle: one camera angle of a photo, the 3D view rendered there and repainted by Qwen-Image 2.1 + the AnyAngle LoRA",
+  "does": "edit",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "splatFile": {
+      "type": "string",
+      "media": "model3d",
+      "description": "Sets model_file on Load the 3D view (Load3D)."
+    },
+    "cameraYaw": {
+      "type": "integer",
+      "description": "Sets mode.yaw on Create Camera Info (CreateCameraInfo).",
+      "default": 125
+    },
+    "cameraPitch": {
+      "type": "integer",
+      "description": "Sets mode.pitch on Create Camera Info (CreateCameraInfo).",
+      "default": 10
+    },
+    "cameraDistance": {
+      "type": "number",
+      "description": "Sets mode.distance on Create Camera Info (CreateCameraInfo).",
+      "default": 1.83
+    },
+    "cameraFov": {
+      "type": "integer",
+      "description": "Sets fov on Create Camera Info (CreateCameraInfo).",
+      "default": 33
+    },
+    "targetX": {
+      "type": "integer",
+      "description": "Sets target_x on Create Camera Info (CreateCameraInfo).",
+      "default": 0
+    },
+    "targetY": {
+      "type": "integer",
+      "description": "Sets target_y on Create Camera Info (CreateCameraInfo).",
+      "default": 0
+    },
+    "targetZ": {
+      "type": "integer",
+      "description": "Sets target_z on Create Camera Info (CreateCameraInfo).",
+      "default": 0
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1536,
+      "maximum": 2048,
+      "multipleOf": 8
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1152,
+      "maximum": 2048,
+      "multipleOf": 8
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 25
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 1
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "image",
+    "splatFile"
+  ],
+  "outputs": [
+    {
+      "node": "58",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 32,
+    "diskGb": 17.4,
+    "models": [
+      {
+        "file": "qwen_image_2.1_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_int8_convrot.safetensors",
+        "sizeGb": 7.26
+      },
+      {
+        "file": "QI2.1_AnyAngle.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/lilylilith/QI_2.1_AnyAngle/resolve/5c8b4c8e05ba6328d54bf8d34ec724fef5a414ae/QI2.1_AnyAngle.safetensors",
+        "sizeGb": 0.12
+      },
+      {
+        "file": "qwen3vl_8b_int8_convrot.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+        "sizeGb": 9.35
+      },
+      {
+        "file": "qwen_image_2.1_vae_bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors",
+        "sizeGb": 0.68
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Qwen Research License Agreement (Qwen-Image 2.1, Qwen3-VL 8B encoder, VAE): NON-COMMERCIAL, research and evaluation only; the AnyAngle LoRA (lilylilith/QI_2.1_AnyAngle) Apache-2.0",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/any-angle-shot.json)",
+  "notes": "Step 2 of Any Angle, one job per angle. The saved .spz goes in like any input (splatFile) and Load3D reads it without the browser: its image entry points at the photo (the provider fills it), then File3DToSplat. CreateCameraInfo orbit takes the camera Fuobe works out (the photo's measured front view plus the preset's turn, height and distance; a close-up aims at the face's height), RenderSplat renders it at the photo's shape (up to 2048 px, black background). Qwen-Image 2.1 int8 + the AnyAngle LoRA at 1.0, loaded here (one model loader, so no request LoRA lands on another), TextEncodeQwenImage21 with the LoRA's own prompt \"Change the camera angle from <image2> to <image1>.\", image 1 the original photo, image 2 the render, resolution 1024 (about 1 MP out: 1184x896 from a 1536x1152 photo), KSampler 25 steps, cfg 1, euler, simple, seed 46. GPU test (RTX 5090): reload + render 2.3 s (a rebuild would be about 20 s), text encode 5.4 s, sampler 22.6 s, about 30 s an angle, peak 28.4-29.2 GiB (card total, with the desktop): vramGb 32, since a 24 GB card has no room to spare. Tested against the alternatives: the other image order gives back the original angle, cfg 3 is 5x slower and no better, bf16 is 2x slower, the photo behind the render adds a ghost second person, grey is no better than black.",
+  "bind": {
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "splatFile": [
+      [
+        "2",
+        "model_file"
+      ]
+    ],
+    "cameraYaw": [
+      [
+        "20",
+        "mode.yaw"
+      ]
+    ],
+    "cameraPitch": [
+      [
+        "20",
+        "mode.pitch"
+      ]
+    ],
+    "cameraDistance": [
+      [
+        "20",
+        "mode.distance"
+      ]
+    ],
+    "cameraFov": [
+      [
+        "20",
+        "fov"
+      ]
+    ],
+    "targetX": [
+      [
+        "20",
+        "target_x"
+      ]
+    ],
+    "targetY": [
+      [
+        "20",
+        "target_y"
+      ]
+    ],
+    "targetZ": [
+      [
+        "20",
+        "target_z"
+      ]
+    ],
+    "width": [
+      [
+        "30",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "30",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "56",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "56",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "56",
+        "cfg"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "58",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1536,
+    "height": 1152,
+    "steps": 25,
+    "cfg": 1
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048,
+    "dimensionMultiple": 8
+  }
+}

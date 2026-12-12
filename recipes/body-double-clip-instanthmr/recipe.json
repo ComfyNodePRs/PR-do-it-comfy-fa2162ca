@@ -1,0 +1,149 @@
+{
+  "id": "body-double-clip-instanthmr",
+  "title": "Body Double clip (the double over every frame, a pose video and an animated skinned GLB)",
+  "does": "body-capture-video",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "frames": {
+      "type": "string",
+      "media": "video",
+      "description": "Number of frames. Prefer duration (seconds)."
+    },
+    "look": {
+      "type": "string",
+      "description": "Sets look on Every person's double in the look (BodyDoubleLook).",
+      "default": "holo"
+    },
+    "duration": {
+      "type": "number",
+      "description": "Length in seconds. Sets frames for you.",
+      "exclusiveMinimum": 0
+    }
+  },
+  "required": [
+    "frames",
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "7",
+      "kind": "video"
+    },
+    {
+      "node": "12",
+      "kind": "model3d",
+      "role": "body"
+    },
+    {
+      "node": "9",
+      "kind": "video",
+      "role": "pose"
+    }
+  ],
+  "needs": {
+    "vramGb": 10,
+    "diskGb": 4.7,
+    "models": [
+      {
+        "file": "rt_detr_v4-x-hgnet_fp16.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/RT-DETR/resolve/8d913979f84c84f155b70ee77d96571a4728430b/diffusion_models/rt_detr_v4-x-hgnet_fp16.safetensors",
+        "sizeGb": 0.12
+      },
+      {
+        "file": "instanthmr_medium.safetensors",
+        "folder": "detection",
+        "url": "https://huggingface.co/jtydhr88/ComfyUI-InstantHMR/resolve/964effb58c3358ca8a0e35da386f49de1480ac9e/instanthmr_medium.safetensors",
+        "sizeGb": 0.18
+      },
+      {
+        "file": "sam_3d_body_dinov3_int8_convrot.safetensors",
+        "folder": "detection",
+        "url": "https://huggingface.co/Comfy-Org/sam-3d-body/resolve/7c974aea58e062252a6cb5b6f9b7f639d545b729/detection/sam_3d_body_dinov3_int8_convrot.safetensors",
+        "sizeGb": 1.99
+      },
+      {
+        "file": "sam3.1_multiplex_fp16.safetensors",
+        "folder": "checkpoints",
+        "url": "https://huggingface.co/Comfy-Org/sam3.1/resolve/main/checkpoints/sam3.1_multiplex_fp16.safetensors",
+        "sizeGb": 1.75
+      },
+      {
+        "file": "moge_2_vitl_normal_fp16.safetensors",
+        "folder": "geometry_estimation",
+        "url": "https://huggingface.co/Comfy-Org/MoGe/resolve/main/geometry_estimation/moge_2_vitl_normal_fp16.safetensors",
+        "sizeGb": 0.66
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-BodyDouble",
+        "repo": "https://github.com/workingprototype/Fuobe/tree/e5ed1abefc958ce937594aeffa6d5319cb39ff36/comfy-nodes/ComfyUI-BodyDouble"
+      },
+      {
+        "name": "ComfyUI-InstantHMR",
+        "repo": "https://github.com/workingprototype/Fuobe/tree/e4b74735062298af07bb931aed280a440d1b2958/comfy-nodes/ComfyUI-InstantHMR"
+      },
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "InstantHMR weights SAM License: the medium file is NON-COMMERCIAL (some training images are research-only); instanthmr_medium_commercial is the commercial-use variant. ComfyUI-InstantHMR code Apache-2.0; ComfyUI-BodyDouble MIT; MHR body model Apache-2.0; RT-DETR v4 Apache-2.0; SAM 3.1 and SAM 3D Body (its rig, for the skinned GLB) under Meta's SAM License, commercial use allowed under its terms; MoGe-2 MIT; VideoHelperSuite GPL-3.0 code",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/body-double-clip-instanthmr.json)",
+  "notes": "VHS_LoadVideoFFmpeg at 24 fps, up to frames (360 = 15 s), scaled to 960 px on the long side -> RT-DETR v4 (the performer: the best person box per frame) -> InstantHMR medium -> SAM3DBody_Smooth (gaussian, window 7, flips over 30 degrees kept) -> BodyDoubleFit. The double covers each person's whole outline, clothes and hair included: SAM 3.1 segments every RT-DETR person box (one mask per frame), MoGe-2 (resolution 9) gives the picture's normals and depth, and BodyDoubleLook fills the mask in the look: holo (normals), clay (normals lit from above left), thermal (nearness and facing on a Turbo colour map), ghost (holo at half strength), xray (cyan glass with bright rims) or skeleton (the SCAIL skeleton over the picture). Thermal and xray use one depth range for the whole clip, so their colours hold still. H.264, metadata off. Role pose: the SCAIL pose video on black. Role body: BuildPoseFile body_mesh, an animated skinned GLB (127 joints, 72 face morphs, 24 fps, camera translation absolute). The clip's sound is not carried. RTX 5090: SAM 3.1 and MoGe-2 take about 2 min for 124 frames (5 s).",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "video"
+      ]
+    ],
+    "frames": [
+      [
+        "1",
+        "frame_load_cap"
+      ]
+    ],
+    "look": [
+      [
+        "40",
+        "look"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "7",
+        "filename_prefix"
+      ],
+      [
+        "12",
+        "filename_prefix"
+      ],
+      [
+        "9",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "frames": 360,
+    "look": "holo"
+  },
+  "limits": {
+    "maxWidth": 4096,
+    "maxHeight": 4096
+  }
+}

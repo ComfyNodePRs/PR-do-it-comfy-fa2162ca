@@ -1,0 +1,254 @@
+{
+  "id": "lipsync-v2v-infinitetalk",
+  "title": "Lip re-sync real footage to a new voice: InfiniteTalk video-to-video (WanVideoWrapper)",
+  "does": "lipsync",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "audio": {
+      "type": "string",
+      "media": "audio",
+      "description": "The input sound."
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "a person is talking"
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": "bright tones, overexposed, static, blurred details, subtitles, worst quality, low quality"
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 832,
+      "maximum": 1280,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 480,
+      "maximum": 1280,
+      "multipleOf": 16
+    },
+    "frames": {
+      "type": "integer",
+      "description": "Number of frames. Prefer duration (seconds).",
+      "default": 1000,
+      "maximum": 1000
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 4
+    },
+    "startStep": {
+      "type": "integer",
+      "description": "Sets start_step on WanVideoSampler.",
+      "default": 2
+    },
+    "audioScale": {
+      "type": "number",
+      "description": "Sets audio_scale on MultiTalkWav2VecEmbeds.",
+      "default": 1.5
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    },
+    "duration": {
+      "type": "number",
+      "description": "Length in seconds. Sets frames for you.",
+      "exclusiveMinimum": 0
+    }
+  },
+  "required": [
+    "audio",
+    "prompt",
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "131",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 34.4,
+    "models": [
+      {
+        "file": "Wan2_1-InfiniteTalk_Single_Q8.gguf",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Kijai/WanVideo_comfy_GGUF/resolve/main/InfiniteTalk/Wan2_1-InfiniteTalk_Single_Q8.gguf",
+        "sizeGb": 2.65
+      },
+      {
+        "file": "wan2.1-i2v-14b-480p-Q8_0.gguf",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/city96/Wan2.1-I2V-14B-480P-gguf/resolve/main/wan2.1-i2v-14b-480p-Q8_0.gguf",
+        "sizeGb": 18.14
+      },
+      {
+        "file": "Wan2_1_VAE_bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/Wan2_1_VAE_bf16.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/Lightx2v/lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors",
+        "sizeGb": 0.74
+      },
+      {
+        "file": "clip_vision_h.safetensors",
+        "folder": "clip_vision",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/clip_vision/clip_vision_h.safetensors",
+        "sizeGb": 1.26
+      },
+      {
+        "file": "umt5-xxl-enc-bf16.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/umt5-xxl-enc-bf16.safetensors",
+        "sizeGb": 11.36
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-KJNodes",
+        "repo": "https://github.com/kijai/ComfyUI-KJNodes"
+      },
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+      },
+      {
+        "name": "ComfyUI-WanVideoWrapper",
+        "repo": "https://github.com/kijai/ComfyUI-WanVideoWrapper"
+      }
+    ],
+    "autoDownloads": [
+      "DownloadAndLoadWav2VecModel fetches TencentGameMate/chinese-wav2vec2-base (0.38 GB) on first run"
+    ]
+  },
+  "licence": "Apache-2.0 (Wan 2.1, InfiniteTalk, lightx2v)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/lipsync-v2v-infinitetalk.json)",
+  "notes": "Same model files as infinitetalk-wanwrapper (no new download). The source frames are VAE-encoded and only the last steps are re-denoised (steps 4, startStep 2), so camera, background and body stay; mouth, head and upper body follow the new audio. 81-frame windows until the audio ends. Changed from the original graph: VHS_LoadVideoFFmpeg gets only custom_width (height 0 keeps the source's proportions, no squashing) and ImageResizeKJv2 crops to width x height, which the provider takes from the source's own shape (aspect ratio \"auto\", read from the MP4 header) at the chosen resolution; frames (num_frames and VHS frame_load_cap) = the voice's length at 25 fps, at most 1000 (40 s): the provider refuses a longer voice instead of cutting it. Pass the clean dubbed voice, then mux the background with video-mux-audio.",
+  "bind": {
+    "video": [
+      [
+        "228",
+        "video"
+      ]
+    ],
+    "audio": [
+      [
+        "125",
+        "audio"
+      ]
+    ],
+    "prompt": [
+      [
+        "241",
+        "positive_prompt"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "241",
+        "negative_prompt"
+      ]
+    ],
+    "width": [
+      [
+        "245",
+        "value"
+      ]
+    ],
+    "height": [
+      [
+        "246",
+        "value"
+      ]
+    ],
+    "frames": [
+      [
+        "270",
+        "value"
+      ],
+      [
+        "228",
+        "frame_load_cap"
+      ]
+    ],
+    "seed": [
+      [
+        "128",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "128",
+        "steps"
+      ]
+    ],
+    "startStep": [
+      [
+        "128",
+        "start_step"
+      ]
+    ],
+    "audioScale": [
+      [
+        "194",
+        "audio_scale"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "131",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 832,
+    "height": 480,
+    "frames": 1000,
+    "steps": 4,
+    "startStep": 2,
+    "audioScale": 1.5,
+    "fps": 25
+  },
+  "limits": {
+    "maxWidth": 1280,
+    "maxHeight": 1280,
+    "dimensionMultiple": 16,
+    "maxFrames": 1000
+  }
+}

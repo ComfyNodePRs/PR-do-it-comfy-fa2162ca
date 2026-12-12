@@ -1,0 +1,98 @@
+{
+  "id": "translate-qwen35-textgen",
+  "title": "Translate text or timed caption lines with Qwen3.5 4B (core TextGenerate)",
+  "does": "translate",
+  "status": "ready",
+  "inputs": {
+    "instruction": {
+      "type": "string",
+      "description": "Sets string_a on StringConcatenate.",
+      "default": "Translate the text below into {language}. If it has \"start-end:\" timestamps, keep every line and keep the timestamps exactly as they are, translate only the text after the colon and keep it about as long as the original so it can be spoken in the same time. Output only the translation.\n\n"
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "0.00-2.10: Hello and welcome back.\n2.30-4.80: Today we test the new camera."
+      ]
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "maxTokens": {
+      "type": "integer",
+      "description": "Sets max_length on TextGenerate.",
+      "default": 2048
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "4",
+      "kind": "text"
+    }
+  ],
+  "needs": {
+    "vramGb": 10,
+    "diskGb": 9.3,
+    "models": [
+      {
+        "file": "qwen3.5_4b_bf16.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Qwen3.5/resolve/main/text_encoders/qwen3.5_4b_bf16.safetensors",
+        "sizeGb": 9.32
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (Qwen3.5)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/translate-qwen35-textgen.json)",
+  "notes": "Dubbing step 2 fully inside ComfyUI (Fuobe's LLM provider is the default; this keeps an all-open route). prompt = the text (e.g. the cue lines of dub-prepare-separate-transcribe), instruction = defaults.instruction with {language} = params.targetLanguage. Temperature 0.3 for faithful output. Changed from the original graph: the text binding is named prompt.",
+  "bind": {
+    "instruction": [
+      [
+        "2",
+        "string_a"
+      ]
+    ],
+    "prompt": [
+      [
+        "2",
+        "string_b"
+      ]
+    ],
+    "seed": [
+      [
+        "3",
+        "sampling_mode.seed"
+      ]
+    ],
+    "maxTokens": [
+      [
+        "3",
+        "max_length"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "4",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "maxTokens": 2048,
+    "instruction": "Translate the text below into {language}. If it has \"start-end:\" timestamps, keep every line and keep the timestamps exactly as they are, translate only the text after the colon and keep it about as long as the original so it can be spoken in the same time. Output only the translation.\n\n"
+  },
+  "limits": {}
+}

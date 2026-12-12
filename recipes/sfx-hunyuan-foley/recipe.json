@@ -1,0 +1,140 @@
+{
+  "id": "sfx-hunyuan-foley",
+  "title": "Sound effects: HunyuanVideo-Foley XL, text to audio (territory-restricted licence)",
+  "does": "sfx",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "footsteps on gravel, a car door closes"
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": "noisy, harsh"
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Length in seconds.",
+      "default": 8
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 50
+    },
+    "cfg": {
+      "type": "number",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 4.5
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "4",
+      "kind": "audio"
+    }
+  ],
+  "needs": {
+    "vramGb": 12,
+    "diskGb": 5.0,
+    "models": [
+      {
+        "file": "hunyuanvideo_foley_xl_fp8_e4m3fn.safetensors",
+        "folder": "foley",
+        "url": "https://huggingface.co/phazei/HunyuanVideo-Foley/resolve/main/hunyuanvideo_foley_xl_fp8_e4m3fn.safetensors",
+        "sizeGb": 3.75
+      },
+      {
+        "file": "vae_128d_48k_fp16.safetensors",
+        "folder": "foley",
+        "url": "https://huggingface.co/phazei/HunyuanVideo-Foley/resolve/main/vae_128d_48k_fp16.safetensors",
+        "sizeGb": 0.74
+      },
+      {
+        "file": "synchformer_state_dict_fp16.safetensors",
+        "folder": "foley",
+        "url": "https://huggingface.co/phazei/HunyuanVideo-Foley/resolve/main/synchformer_state_dict_fp16.safetensors",
+        "sizeGb": 0.47
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-HunyuanVideo-Foley",
+        "repo": "https://github.com/phazei/ComfyUI-HunyuanVideo-Foley"
+      }
+    ],
+    "autoDownloads": [
+      "HunyuanDependenciesLoader fetches the SigLIP2 and CLAP text encoders into the Hugging Face cache on first run"
+    ]
+  },
+  "licence": "Tencent Hunyuan Community License (territory EXCLUDES the EU, UK and South Korea)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/sfx-hunyuan-foley.json)",
+  "notes": "HunyuanFoleySampler.image is optional, so the same graph is text-to-audio (connect frames for video-synced foley). 48 kHz. Needs loguru (install-comfyui.sh).",
+  "bind": {
+    "prompt": [
+      [
+        "3",
+        "prompt"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "3",
+        "negative_prompt"
+      ]
+    ],
+    "duration": [
+      [
+        "3",
+        "duration"
+      ]
+    ],
+    "seed": [
+      [
+        "3",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "3",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "3",
+        "cfg_scale"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "4",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 50,
+    "cfg": 4.5,
+    "duration": 8
+  },
+  "limits": {}
+}

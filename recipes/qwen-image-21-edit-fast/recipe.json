@@ -1,0 +1,169 @@
+{
+  "id": "qwen-image-21-edit-fast",
+  "title": "Qwen-Image 2.1 Image Edit (up to 4 references) · 4 steps, LightX2V Lightning LoRA",
+  "does": "edit",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "default": ""
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "image2": {
+      "type": "string",
+      "media": "image",
+      "description": "A second picture."
+    },
+    "image3": {
+      "type": "string",
+      "media": "image",
+      "description": "A third picture."
+    },
+    "image4": {
+      "type": "string",
+      "media": "image",
+      "description": "A fourth picture."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "vae": {
+      "type": "string",
+      "description": "Sets vae_name on Load VAE (VAELoader).",
+      "default": "qwen_image_2.1_vae_bf16.safetensors"
+    },
+    "sigmas": {
+      "type": "string",
+      "description": "Sets sigmas on ManualSigmas.",
+      "default": "1.0, 0.917701, 0.787999, 0.553369, 0.0"
+    }
+  },
+  "required": [
+    "image",
+    "image2",
+    "image3",
+    "image4",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "90",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 20,
+    "diskGb": 17.4,
+    "models": [
+      {
+        "file": "qwen_image_2.1_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_int8_convrot.safetensors",
+        "sizeGb": 7.26
+      },
+      {
+        "file": "qwen3vl_8b_int8_convrot.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+        "sizeGb": 9.35
+      },
+      {
+        "file": "qwen_image_2.1_vae_bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors",
+        "sizeGb": 0.68
+      },
+      {
+        "file": "Qwen-Image-2.1-Lightning-4steps.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/lightx2v/Qwen-Image-2.1-Lightning/resolve/6b0a1176327c01522a44276c5da67331a025b6fc/pytorch_lora_weights.safetensors",
+        "sizeGb": 0.07
+      },
+      {
+        "file": "texture_fix_vae_for_qwen_image_2.1_bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/madebyollin/texture-fix-vae-for-qwen-image-2.1/resolve/9a10df811f183323e4e94d255c18add1924ce340/texture_fix_vae_for_qwen_image_2.1_bf16.safetensors",
+        "sizeGb": 0.68,
+        "optional": true
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Qwen Research License Agreement (Qwen-Image 2.1): NON-COMMERCIAL, research and evaluation only; LightX2V Lightning LoRA: no licence in the repository (no LICENSE file, empty card tag; comfyui-wiki says Apache-2.0); a Qwen-Image 2.1 adapter, so the base's Qwen Research License applies to what it runs on; Texture-Fix VAE (madebyollin @ 9a10df81, optional: Options → Decoder Clean): Qwen Research License (card: license_name qwen-research)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/qwen-image-21-edit-fast.json)",
+  "notes": "Options → Speed \"fast\" on qwen-image-21-edit: the same graph with a LoraLoaderModelOnly after the UNETLoader and its KSampler replaced by RandomNoise + CFGGuider (cfg 1) + KSamplerSelect euler + ManualSigmas + SamplerCustomAdvanced on the same latent. No steps binding: the sigmas are the schedule. lightx2v/Qwen-Image-2.1-Lightning @ 6b0a1176 (DMD, trained on 16 Ascend 910B NPUs): 4 steps at CFG 1 on the card's training schedule [1.0, 0.75, 0.5, 0.25] with exponential dynamic shifting (base_shift 0.5, max_shift 0.9, 256-8192 tokens of 16 px). ManualSigmas holds that schedule shifted for the canvas (text to image: 1 MP, 1.0, 0.857192, 0.666756, 0.400096, 0; edits: a 2048 square, 1.0, 0.917701, 0.787999, 0.553369, 0, since ImageScaleToMaxDimension scales image 1 to 2048 on its long side); Fuobe binds sigmas for the run's own canvas with the same shift. Chosen over the official Fun Acc 4-step LoRA, which needs VideoX-Fun's parallel-decoding output head and norm overrides (not a plain LoRA in ComfyUI). Options → Decoder \"Clean\" sets vae to the Texture-Fix VAE (madebyollin, a finetuned Qwen-Image 2.1 decoder, Qwen Research License; optional file, which the GPU pre-flight asks for when Clean is picked).",
+  "bind": {
+    "prompt": [
+      [
+        "30",
+        "prompt"
+      ]
+    ],
+    "image": [
+      [
+        "10",
+        "image"
+      ]
+    ],
+    "image2": [
+      [
+        "11",
+        "image"
+      ]
+    ],
+    "image3": [
+      [
+        "12",
+        "image"
+      ]
+    ],
+    "image4": [
+      [
+        "13",
+        "image"
+      ]
+    ],
+    "seed": [
+      [
+        "70",
+        "noise_seed"
+      ]
+    ],
+    "vae": [
+      [
+        "3",
+        "vae_name"
+      ]
+    ],
+    "sigmas": [
+      [
+        "73",
+        "sigmas"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "90",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048
+  }
+}

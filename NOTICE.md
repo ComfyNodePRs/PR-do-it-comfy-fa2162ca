@@ -1,0 +1,30 @@
+# Notices
+
+## Fuobe (MIT)
+
+Most of what this pack knows comes from [Fuobe](https://github.com/workingprototype/Fuobe), an open creative studio on
+ComfyUI, under the MIT licence (Copyright (c) 2026 workingprototype and the Fuobe contributors):
+
+- `recipes/*/workflow.json`: Fuobe's ComfyUI graphs (`workflows/comfyui/`), unchanged.
+- `recipes/*/recipe.json`: generated from Fuobe's `workflows/comfyui/manifest.json` (bindings, defaults, limits,
+  trained sizes, models, node packs, VRAM, licences, GPU test status) by `scripts/import_fuobe.py`.
+- `presets/*.json`: generated from Fuobe's preset catalog (`src/lib/catalog/`).
+- `comfyui_harness/compose.py`: canvas, frame, binding and LoRA rules ported from `src/lib/comfy.ts`.
+- `comfyui_harness/tools.py`: `explain_comfy_error` and output collection follow `src/lib/comfy.ts` and
+  `src/server/providers/comfyui.ts`.
+- `skills/`: adapted from Fuobe's playbooks (`skills/`).
+
+## Workflow sources
+
+Each card's `source` names where its graph started (ComfyUI's templates, a model vendor's example, a node pack's
+example, or Fuobe). Those graphs keep their authors' terms.
+
+## Models
+
+The harness downloads nothing on its own. When asked, `prepare` fetches the files a card lists from their own links.
+Every model has its own licence, shown on its card as `licence`. Some limit commercial use; the MiniMax H3 Community
+License excludes the US, EU, UK and South Korea. Check before you ship work.
+
+## ComfyUI
+
+ComfyUI is made by Comfy Org and its contributors. This pack is an independent project, not made or endorsed by Comfy Org.

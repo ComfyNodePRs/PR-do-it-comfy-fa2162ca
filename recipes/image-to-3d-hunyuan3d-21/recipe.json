@@ -1,0 +1,108 @@
+{
+  "id": "image-to-3d-hunyuan3d-21",
+  "title": "Image to 3D shape: Hunyuan3D 2.1 (native, untextured GLB; territory-restricted licence)",
+  "does": "image-to-3d",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 30
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 5
+    },
+    "octreeResolution": {
+      "type": "integer",
+      "description": "Sets octree_resolution on Hunyuan 3D VAE Decode (VAEDecodeHunyuan3D).",
+      "default": 256
+    }
+  },
+  "required": [
+    "image"
+  ],
+  "outputs": [
+    {
+      "node": "10",
+      "kind": "model3d"
+    }
+  ],
+  "needs": {
+    "vramGb": 10,
+    "diskGb": 7.4,
+    "models": [
+      {
+        "file": "hunyuan_3d_v2.1.safetensors",
+        "folder": "checkpoints",
+        "url": "https://huggingface.co/Comfy-Org/hunyuan3D_2.1_repackaged/resolve/main/hunyuan_3d_v2.1.safetensors",
+        "sizeGb": 7.37
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Tencent Hunyuan 3D 2.1 Community License (territory EXCLUDES the EU, UK and South Korea)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/image-to-3d-hunyuan3d-21.json)",
+  "notes": "Template 3d_hunyuan3d-v2.1. Shape only (no Hunyuan3D-Paint in the native nodes): clay previews or a separate texture step. Feed a background-removed image (bg-remove-birefnet).",
+  "bind": {
+    "image": [
+      [
+        "2",
+        "image"
+      ]
+    ],
+    "seed": [
+      [
+        "7",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "7",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "7",
+        "cfg"
+      ]
+    ],
+    "octreeResolution": [
+      [
+        "8",
+        "octree_resolution"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "10",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 30,
+    "cfg": 5,
+    "octreeResolution": 256
+  },
+  "limits": {}
+}

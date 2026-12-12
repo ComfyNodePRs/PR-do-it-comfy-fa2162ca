@@ -1,0 +1,85 @@
+{
+  "id": "voice-change-chatterbox",
+  "title": "Chatterbox Voice Changer (speech to speech)",
+  "does": "voice-change",
+  "status": "ready",
+  "inputs": {
+    "audio": {
+      "type": "string",
+      "media": "audio",
+      "description": "The input sound."
+    },
+    "audio2": {
+      "type": "string",
+      "media": "audio",
+      "description": "Audio number 2."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "audio",
+    "audio2"
+  ],
+  "outputs": [
+    {
+      "node": "4",
+      "kind": "audio"
+    }
+  ],
+  "needs": {
+    "vramGb": 3,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI_Fill-ChatterBox",
+        "repo": "https://github.com/filliptm/ComfyUI_Fill-ChatterBox"
+      }
+    ],
+    "autoDownloads": [
+      "FL_ChatterboxVC downloads ResembleAI/chatterbox s3gen.pt (1.06 GB) + conds.pt into models/chatterbox/chatterbox_vc on first run"
+    ]
+  },
+  "licence": "Chatterbox weights MIT (ResembleAI); pack repo has no LICENSE file",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/voice-change-chatterbox.json)",
+  "notes": "Template audio-chatterbox_vc. audio = performance to convert (timing and prosody are kept), audio2 = 5-15 s of the target voice. Zero-shot, no training. seed is folded to 32 bits in the graph (node 11). To re-voice a video: extract its audio client-side (or GetVideoComponents.audio -> FL_ChatterboxVC -> CreateVideo(audio=...)) and remux.",
+  "bind": {
+    "audio": [
+      [
+        "1",
+        "audio"
+      ]
+    ],
+    "audio2": [
+      [
+        "2",
+        "audio"
+      ]
+    ],
+    "seed": [
+      [
+        "10",
+        "value"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "4",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {
+    "maxDurationSec": 300
+  }
+}

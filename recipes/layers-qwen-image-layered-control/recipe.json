@@ -1,0 +1,149 @@
+{
+  "id": "layers-qwen-image-layered-control",
+  "title": "Layers: pull out a named element (Qwen-Image-Layered-Control)",
+  "does": "layers",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "guitar"
+      ]
+    },
+    "numLayers": {
+      "type": "integer",
+      "description": "Sets layers on Empty Qwen Image Layered Latent (EmptyQwenImageLayeredLatentImage).",
+      "default": 2
+    },
+    "maxSize": {
+      "type": "integer",
+      "description": "Sets largest_size on Scale Image to Max Dimension (ImageScaleToMaxDimension).",
+      "default": 640
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 20
+    },
+    "cfg": {
+      "type": "number",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 2.5
+    }
+  },
+  "required": [
+    "image",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "60",
+      "kind": "image",
+      "role": "layers"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 50.5,
+    "models": [
+      {
+        "file": "qwen_image_layered_control_bf16.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/DiffSynth-Studio/Qwen-Image-Layered-Control/resolve/main/qwen_image_layered_control_bf16.safetensors",
+        "sizeGb": 40.86
+      },
+      {
+        "file": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "sizeGb": 9.38
+      },
+      {
+        "file": "qwen_image_layered_vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-Layered_ComfyUI/resolve/main/split_files/vae/qwen_image_layered_vae.safetensors",
+        "sizeGb": 0.25
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (DiffSynth-Studio Qwen-Image-Layered-Control)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/layers-qwen-image-layered-control.json)",
+  "notes": "Template image_qwen_image_layered_control. prompt names the element(s) to separate (\"guitar\", \"the headline text\"); numLayers 2 gives [rest, element] back to front. The parity studio's Layers \"Separate layer\" / click-to-extract. 40.9 GB bf16 download, cast to fp8_e4m3fn at load.",
+  "bind": {
+    "image": [
+      [
+        "74",
+        "image"
+      ]
+    ],
+    "prompt": [
+      [
+        "83:6",
+        "text"
+      ]
+    ],
+    "numLayers": [
+      [
+        "83:123",
+        "layers"
+      ]
+    ],
+    "maxSize": [
+      [
+        "82",
+        "largest_size"
+      ]
+    ],
+    "seed": [
+      [
+        "83:3",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "83:3",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "83:3",
+        "cfg"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "60",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 20,
+    "cfg": 2.5,
+    "numLayers": 2,
+    "maxSize": 640
+  },
+  "limits": {
+    "maxLayers": 10
+  }
+}

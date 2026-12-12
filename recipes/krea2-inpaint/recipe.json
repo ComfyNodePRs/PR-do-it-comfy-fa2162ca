@@ -1,0 +1,136 @@
+{
+  "id": "krea2-inpaint",
+  "title": "Krea 2 Inpaint: the masked area painted by the Krea 2 inpaint-edit LoRA (Ostris edit nodes)",
+  "does": "inpaint",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "A small wooden boat sailing toward the island."
+      ]
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "mask": {
+      "type": "string",
+      "media": "image",
+      "description": "A black and white mask: white is the area to change."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 8
+    }
+  },
+  "required": [
+    "image",
+    "mask",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "29",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 20,
+    "diskGb": 19.1,
+    "models": [
+      {
+        "file": "krea2_turbo_fp8_scaled.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_turbo_fp8_scaled.safetensors",
+        "sizeGb": 13.14
+      },
+      {
+        "file": "qwen3vl_4b_fp8_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/text_encoders/qwen3vl_4b_fp8_scaled.safetensors",
+        "sizeGb": 5.24
+      },
+      {
+        "file": "qwen_image_vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "krea2_inpaint_edit.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/Cierpliwy/krea2-inpaint-edit/resolve/main/v1_512/krea2_inpaint_edit.safetensors",
+        "sizeGb": 0.46
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-Krea2-Ostris-Edit",
+        "repo": "https://github.com/ostris/ComfyUI-Krea2-Ostris-Edit"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "Krea 2 Community License (free under US$1M yearly revenue; enterprise terms above it); the inpaint-edit LoRA by Cierpliwy under the same licence; ComfyUI-Krea2-Ostris-Edit MIT",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/krea2-inpaint.json)",
+  "notes": "The edit stage of Cierpliwy's krea2-inpaint-workflows examples: Krea 2 Turbo → LoRA krea2_inpaint_edit at 1.0 (the v1 512 file; the model card now recommends krea2_inpaint_edit_v2_17500) → Krea2OstrisEditModelPatch with kv_cache on (the card: needed for correct masked editing); TextEncodeKrea2OstrisEdit (clip, vae, image1 = the photo with the masked area black) as the positive, ConditioningZeroOut as the negative; EmptyLatentImage at the reference's size; KSampler 8 steps, cfg 1, euler_ancestral, simple. mask = separate PNG, red channel, white = paint here (the flux1-fill-inpaint convention). The reference is scaled to about 1 MP on the 16-pixel grid (the add-on's limit until ostris PR #10); the whole picture is redrawn, nothing is pasted back. Needs the ComfyUI-Krea2-Ostris-Edit nodes.",
+  "bind": {
+    "prompt": [
+      [
+        "20",
+        "prompt"
+      ]
+    ],
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "mask": [
+      [
+        "2",
+        "image"
+      ]
+    ],
+    "seed": [
+      [
+        "23",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "23",
+        "steps"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "29",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 8
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048
+  }
+}

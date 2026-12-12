@@ -1,0 +1,78 @@
+{
+  "id": "video-trim",
+  "title": "Trim a clip by seconds (core Trim Video, keeps fps and audio)",
+  "does": "trim",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "startTime": {
+      "type": "integer",
+      "description": "Where to start in the clip, in seconds.",
+      "default": 0
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Length in seconds.",
+      "default": 5
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "3",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "n/a (no model)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-trim.json)",
+  "notes": "startTime = params.startTime, duration = params.endTime - params.startTime (0 = to the end). Keeps the source fps, size and audio. Shorts Studio segmenting: one job per <=5 s window. Runs on CPU (verified end to end through Fuobe).",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "startTime": [
+      [
+        "2",
+        "start_time"
+      ]
+    ],
+    "duration": [
+      [
+        "2",
+        "duration"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "3",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "duration": 5,
+    "startTime": 0
+  },
+  "limits": {}
+}

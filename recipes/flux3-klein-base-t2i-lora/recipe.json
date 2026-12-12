@@ -1,0 +1,186 @@
+{
+  "id": "flux3-klein-base-t2i-lora",
+  "title": "FLUX 3 Image Klein Base text to image with LoRAs (50 steps, CFG 3.5; the base LoRAs are trained on)",
+  "does": "t2i",
+  "status": "needs-glue",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "A neat poster that reads \"FUOBE\" in bold letters"
+      ]
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 4096,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 4096,
+      "multipleOf": 16
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 50
+    },
+    "cfg": {
+      "type": "number",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 3.5
+    },
+    "unet": {
+      "type": "string",
+      "description": "Sets unet_name on FLUX 3 Image Klein Base (int8 convrot; your LoRAs load after it) (UNETLoader).",
+      "default": "flux3-image-klein-base-int8-convrot.safetensors"
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "9",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 16,
+    "diskGb": 17.7,
+    "models": [
+      {
+        "file": "flux3-image-klein-base-int8-convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/feef60b0aaf63a4773ace96636ebbcf43b881312/diffusion_models/flux3-image-klein-base-int8-convrot.safetensors",
+        "sizeGb": 5.81
+      },
+      {
+        "file": "qwen3vl_4b_int8_convrot.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Fibo-2.0/resolve/main/text_encoders/qwen3vl_4b_int8_convrot.safetensors",
+        "sizeGb": 4.86
+      },
+      {
+        "file": "flux2-vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors",
+        "sizeGb": 0.34
+      },
+      {
+        "file": "qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/feef60b0aaf63a4773ace96636ebbcf43b881312/text_encoders/qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors",
+        "sizeGb": 6.72
+      },
+      {
+        "file": "flux3-image-klein-base-nvfp4.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/feef60b0aaf63a4773ace96636ebbcf43b881312/diffusion_models/flux3-image-klein-base-nvfp4.safetensors",
+        "sizeGb": 5.26,
+        "optional": true
+      },
+      {
+        "file": "flux3-image-klein-base-bf16.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy/resolve/feef60b0aaf63a4773ace96636ebbcf43b881312/diffusion_models/flux3-image-klein-base-bf16.safetensors",
+        "sizeGb": 11.08,
+        "optional": true
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "FLUX Kommunity License v1.0 (FLUX 3 Image Klein and Klein Base: non-commercial use, plus commercial outputs for Qualifying Users under US$5M gross annual revenue; other commercial use needs a BFL licence; not blanket permission for commercial fine-tuning or distribution); Qwen3-VL-4B-Instruct encoder and the FLUX 3 prompt upsampler (Qwen3.5 9B fine-tune) Apache-2.0; FLUX.2 VAE Apache-2.0",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/flux3-klein-base-t2i-lora.json)",
+  "notes": "flux3-klein-t2i on Klein Base, the undistilled checkpoint BFL, fal's trainer and AI-Toolkit train LoRAs on: 50 steps, CFG 3.5, euler / simple (the card), the empty negative now counts. The run's LoRAs (a trained FLUX 3 Klein Soul ID, Settings -> LoRAs) are injected after the UNETLoader as a LoraLoaderModelOnly stack. Same prompt helper, Prompt helper off and layout rules as flux3-klein-t2i. About three times the distilled model's sampling time.",
+  "bind": {
+    "prompt": [
+      [
+        "11",
+        "prompt"
+      ]
+    ],
+    "width": [
+      [
+        "6",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "6",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "7",
+        "seed"
+      ],
+      [
+        "11",
+        "sampling_mode.seed"
+      ]
+    ],
+    "steps": [
+      [
+        "7",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "7",
+        "cfg"
+      ]
+    ],
+    "unet": [
+      [
+        "1",
+        "unet_name"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "9",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 50,
+    "cfg": 3.5,
+    "unet": "flux3-image-klein-base-int8-convrot.safetensors"
+  },
+  "limits": {
+    "maxWidth": 4096,
+    "maxHeight": 4096,
+    "dimensionMultiple": 16
+  }
+}

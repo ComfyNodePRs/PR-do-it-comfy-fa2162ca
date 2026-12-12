@@ -1,0 +1,138 @@
+{
+  "id": "krea2-turbo-i2i",
+  "title": "Krea 2 Turbo image to image (your picture redrawn at the strength you pick)",
+  "does": "edit",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "megapixels": {
+      "type": "integer",
+      "description": "Sets megapixels on About 2 MP (Krea 2's size), sides on the 16-pixel grid (ImageScaleToTotalPixels).",
+      "default": 2
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "The same photo with natural skin texture and soft daylight."
+      ]
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 8
+    },
+    "strength": {
+      "type": "number",
+      "description": "Effect strength.",
+      "default": 0.6
+    }
+  },
+  "required": [
+    "image",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "29",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 20,
+    "diskGb": 18.6,
+    "models": [
+      {
+        "file": "krea2_turbo_fp8_scaled.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_turbo_fp8_scaled.safetensors",
+        "sizeGb": 13.14
+      },
+      {
+        "file": "qwen3vl_4b_fp8_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/text_encoders/qwen3vl_4b_fp8_scaled.safetensors",
+        "sizeGb": 5.24
+      },
+      {
+        "file": "qwen_image_vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors",
+        "sizeGb": 0.25
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Krea 2 Community License (free under US$1M yearly revenue; enterprise terms above it)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/krea2-turbo-i2i.json)",
+  "notes": "Image to image on Krea 2 Turbo, built like z-image-turbo-i2i: the picture scaled to about 2 MP on the 16-pixel grid, VAE-encoded, then Krea 2 Turbo's sampler (8 steps, cfg 1, euler, simple) at denoise = strength (0.6). The result keeps the picture's shape.",
+  "bind": {
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "megapixels": [
+      [
+        "2",
+        "megapixels"
+      ]
+    ],
+    "prompt": [
+      [
+        "6",
+        "text"
+      ]
+    ],
+    "seed": [
+      [
+        "3",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "3",
+        "steps"
+      ]
+    ],
+    "strength": [
+      [
+        "3",
+        "denoise"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "29",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 8,
+    "strength": 0.6,
+    "megapixels": 2
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048,
+    "dimensionMultiple": 16
+  }
+}

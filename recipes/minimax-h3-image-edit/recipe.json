@@ -1,0 +1,158 @@
+{
+  "id": "minimax-h3-image-edit",
+  "title": "MiniMax H3 Image edit with up to 5 pictures (<Picture 1> is the one edited; 6 steps at about 4 MP)",
+  "does": "edit",
+  "status": "needs-glue",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "In <Picture 1>, change the dress to a liquid-silver satin evening gown"
+      ]
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "image2": {
+      "type": "string",
+      "media": "image",
+      "description": "A second picture."
+    },
+    "image3": {
+      "type": "string",
+      "media": "image",
+      "description": "A third picture."
+    },
+    "image4": {
+      "type": "string",
+      "media": "image",
+      "description": "A fourth picture."
+    },
+    "image5": {
+      "type": "string",
+      "media": "image",
+      "description": "Image number 5."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "image",
+    "image2",
+    "image3",
+    "image4",
+    "image5",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "9",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 32,
+    "diskGb": 49.3,
+    "models": [
+      {
+        "file": "minimax_h3_image_pruned_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/892de7cb61df49753bf15145a711154803a355cb/diffusion_models/minimax_h3_image_pruned_int8_convrot.safetensors",
+        "sizeGb": 20.98
+      },
+      {
+        "file": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/54472221d27c695fca9621b0c3ed52f06c4af707/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "sizeGb": 27.14
+      },
+      {
+        "file": "minimax_h3_image_vae_fp16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/892de7cb61df49753bf15145a711154803a355cb/vae/minimax_h3_image_vae_fp16.safetensors",
+        "sizeGb": 1.17
+      },
+      {
+        "file": "qwen3.5_9b_w4a8_gptq.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/530a4c94f92c35ef6818b1b035a983fe9dcf5f54/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors",
+        "sizeGb": 7.34,
+        "optional": true
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "MiniMax-H3-Image Community License (the MiniMax H3 Image model and its VAE): territory EXCLUDES the US, the EU, the UK and South Korea; annualized revenue above US$1M, or a hosted service for third parties, needs MiniMax's prior written authorization; show \"MiniMax-H3-Image\" on the product's interface; no outputs used to improve other AI models · MiniMax H3 Community License (the packaged Qwen3-VL-32B text encoder) · Qwen3.5 9B (the Prompt helper) Apache-2.0",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/minimax-h3-image-edit.json)",
+  "notes": "Comfy-Org's image_minimax_h3_image templates (workflow_templates 0.11.105) in API form, core nodes only, without the subgraph, ResolutionSelector, ComfySwitchNode, PreviewAny, image compare and notes. MiniMaxH3ImageConditioning (ComfyUI master from ede4e5fe, PR #17655) gives the positive conditioning and the latent the KSampler starts from; the negative is ConditioningZeroOut. 6 steps, CFG 1, euler / simple, denoise 1. Prompt helper (off unless params.extra.promptHelper is \"on\"): the words go into the template's task text (StringReplace on \"{input text}\"), TextGenerateV2 on Qwen3.5 9B w4a8 (thinking on, temperature 1, top_k 20, top_p 0.95, 8192 tokens) writes one JSON object, and JsonExtractString reads its expanded_caption. Off, skipPromptHelper links the conditioning's prompt to the \"Your words\" node and the helper's nodes go. The model is tuned for 2048 x 2048 of area (about 4 MP) and works up to about 16 MP (4096 x 4096 at 1:1). VRAM: measured on a 32 GB card (the DiT is 21 GB and the encoder 27 GB; ComfyUI offloads the encoder after it runs). Each picture is fed as the template does: LoadImage, ResizeImageMaskNode to 4 MP (scale total pixels, area), then to the 32 px grid (scale to multiple, area), into MiniMaxH3ImageConditioning images.image_N; GetImageSize of Picture 1 after both resizes sets the width and height, so the result keeps Picture 1's shape at about 4 MP. Pictures not given are left out from the last (the conditioning takes them as optional inputs). The prompt names them <Picture 1> ... <Picture 5>. With the helper on, TextGenerateV2 also looks at Picture 1 (images.image1). MiniMax H3 Community License: not licensed for use in the US, EU, UK or South Korea.",
+  "bind": {
+    "prompt": [
+      [
+        "4",
+        "value"
+      ]
+    ],
+    "image": [
+      [
+        "20",
+        "image"
+      ]
+    ],
+    "image2": [
+      [
+        "21",
+        "image"
+      ]
+    ],
+    "image3": [
+      [
+        "22",
+        "image"
+      ]
+    ],
+    "image4": [
+      [
+        "23",
+        "image"
+      ]
+    ],
+    "image5": [
+      [
+        "24",
+        "image"
+      ]
+    ],
+    "seed": [
+      [
+        "7",
+        "seed"
+      ],
+      [
+        "11",
+        "sampling_mode.seed"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "9",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {
+    "maxImages": 5
+  }
+}

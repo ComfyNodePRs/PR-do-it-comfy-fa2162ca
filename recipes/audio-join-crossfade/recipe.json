@@ -1,0 +1,95 @@
+{
+  "id": "audio-join-crossfade",
+  "title": "Join two audio clips with a crossfade (core audio nodes)",
+  "does": "audio-join",
+  "status": "needs-glue",
+  "inputs": {
+    "audio": {
+      "type": "string",
+      "media": "audio",
+      "description": "The input sound."
+    },
+    "audio2": {
+      "type": "string",
+      "media": "audio",
+      "description": "Audio number 2."
+    },
+    "fadeCurve": {
+      "type": "string",
+      "media": "audio",
+      "description": "Sets audio on Crossfade curve the provider writes: stereo, left = fade-in, right = fade-out (fadeCurve) (LoadAudio)."
+    },
+    "crossfade": {
+      "type": "integer",
+      "description": "Sets value on Crossfade seconds (crossfade) (PrimitiveFloat).",
+      "default": 1
+    }
+  },
+  "required": [
+    "audio",
+    "audio2",
+    "fadeCurve"
+  ],
+  "outputs": [
+    {
+      "node": "17",
+      "kind": "audio"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "n/a (no model; ComfyUI core audio nodes; VideoHelperSuite loader, GPL-3.0 code)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/audio-join-crossfade.json)",
+  "notes": "audio then audio2, overlapped by crossfade seconds (params.crossfade, > 0; 0.02 gives a click-free hard join). fadeCurve = the same curve WAV as audio-loop-crossfade, crossfade seconds long, written by the provider. More clips (params.audios in order): the provider rewrites the graph for all of them in one prompt (expand \"audios\"): every clip but the last is read by a VHS loader (for its length), the first gives its body, each middle clip its head, middle and tail, the last its head and the rest, and each seam is tail x fade-out + next head x fade-in, all concatenated in order; middle clips must be longer than 2 x crossfade. The output runs at the highest sample rate of the clips (AudioConcat resamples) and is saved as FLAC. Clips placed at exact times are audio-timeline's job. Tested on CPU: 3 s 44.1 kHz tones + 2 s 48 kHz noise, crossfade 0.5 s -> FLAC 4.500 s at 48 kHz stereo in 0.2-2.1 s; the tones keep their level (-9.0 dB RMS) up to 2.5 s, the overlap ramps over 0.5 s and the noise follows at its own level (-15.2 dB): no headroom is taken off here.",
+  "bind": {
+    "audio": [
+      [
+        "1",
+        "audio"
+      ]
+    ],
+    "audio2": [
+      [
+        "2",
+        "audio"
+      ]
+    ],
+    "fadeCurve": [
+      [
+        "3",
+        "audio"
+      ]
+    ],
+    "crossfade": [
+      [
+        "5",
+        "value"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "17",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "crossfade": 1
+  },
+  "limits": {}
+}

@@ -1,0 +1,75 @@
+{
+  "id": "interpolate-film",
+  "title": "Frame Interpolation (FILM, native)",
+  "does": "interpolate",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "multiplier": {
+      "type": "integer",
+      "description": "Sets value on Int (Multiplier) (PrimitiveInt).",
+      "default": 2
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "7",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 4,
+    "diskGb": 0.1,
+    "models": [
+      {
+        "file": "film_net_fp16.safetensors",
+        "folder": "frame_interpolation",
+        "url": "https://huggingface.co/Comfy-Org/frame_interpolation/resolve/main/frame_interpolation/film_net_fp16.safetensors",
+        "sizeGb": 0.07
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template utility_video_frame_interpolation from comfyui-workflow-templates 0.11.86",
+  "notes": "Native FrameInterpolate node. Output fps = source fps x multiplier (same duration, smoother motion). Audio passthrough.",
+  "bind": {
+    "video": [
+      [
+        "4",
+        "file"
+      ]
+    ],
+    "multiplier": [
+      [
+        "16:9",
+        "value"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "7",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "multiplier": 2
+  },
+  "limits": {
+    "maxMultiplier": 16
+  }
+}

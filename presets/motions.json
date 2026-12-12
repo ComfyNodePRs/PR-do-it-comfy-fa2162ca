@@ -1,0 +1,2493 @@
+[
+ {
+  "id": "motion-zoom-in",
+  "name": "Zoom In",
+  "category": "Push & Pull",
+  "description": "The camera slowly and steadily zooms in on the subject, gradually building focus and tension",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera slowly and steadily zooms in on the subject, gradually building focus and tension",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-zoom-out",
+  "name": "Zoom Out",
+  "category": "Push & Pull",
+  "description": "The camera slowly zooms out from the subject, gradually revealing more of the scene and a growing sense of distance",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera slowly zooms out from the subject, gradually revealing more of the scene and a growing sense of distance",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-zoom",
+  "name": "Zoom",
+  "category": "Push & Pull",
+  "description": "A smooth optical zoom toward the subject with the camera position fixed, perspective compressing as the framing tightens",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A smooth optical zoom toward the subject with the camera position fixed, perspective compressing as the framing tightens",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-dolly-in",
+  "name": "Dolly In",
+  "category": "Push & Pull",
+  "description": "The camera performs a smooth, steady dolly in toward the subject, gradually tightening the framing",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera performs a smooth, steady dolly in toward the subject, gradually tightening the framing",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-dolly-out",
+  "name": "Dolly Out",
+  "category": "Push & Pull",
+  "description": "The camera smoothly dollies backward away from the subject, revealing more of the surroundings",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera smoothly dollies backward away from the subject, revealing more of the surroundings",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-super-dolly-in",
+  "name": "Super Dolly In",
+  "category": "Push & Pull",
+  "description": "A fast, dramatic dolly push from a wide shot all the way into an extreme close-up of the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A fast, dramatic dolly push from a wide shot all the way into an extreme close-up of the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-super-dolly-out",
+  "name": "Super Dolly Out",
+  "category": "Push & Pull",
+  "description": "A fast, continuous dolly pull from a close-up back to a very wide establishing shot",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A fast, continuous dolly pull from a close-up back to a very wide establishing shot",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-crash-zoom-in",
+  "name": "Crash Zoom In",
+  "category": "Push & Pull",
+  "description": "A sudden, violent crash zoom snaps into the subject's face in a fraction of a second, with slight motion blur",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A sudden, violent crash zoom snaps into the subject's face in a fraction of a second, with slight motion blur",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-crash-zoom-out",
+  "name": "Crash Zoom Out",
+  "category": "Push & Pull",
+  "description": "A sudden crash zoom snaps out from the subject to a wide shot with motion blur",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A sudden crash zoom snaps out from the subject to a wide shot with motion blur",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-rapid-zoom-in",
+  "name": "Rapid Zoom In",
+  "category": "Push & Pull",
+  "description": "A rapid optical zoom in toward the subject, fast but controlled",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A rapid optical zoom in toward the subject, fast but controlled",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-rapid-zoom-out",
+  "name": "Rapid Zoom Out",
+  "category": "Push & Pull",
+  "description": "A rapid optical zoom out away from the subject, fast but controlled",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A rapid optical zoom out away from the subject, fast but controlled",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-dolly-zoom-in",
+  "name": "Dolly Zoom In",
+  "category": "Push & Pull",
+  "description": "Vertigo dolly zoom: the camera dollies forward while zooming out, the background stretches away while the subject stays the same size",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Vertigo dolly zoom: the camera dollies forward while zooming out, the background stretches away while the subject stays the same size",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-dolly-zoom-out",
+  "name": "Dolly Zoom Out",
+  "category": "Push & Pull",
+  "description": "Reverse vertigo dolly zoom: the camera pulls back while zooming in, the background compresses toward the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Reverse vertigo dolly zoom: the camera pulls back while zooming in, the background compresses toward the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-yoyo-zoom",
+  "name": "YoYo Zoom",
+  "category": "Push & Pull",
+  "description": "The camera zooms quickly in on the subject and then immediately back out, a playful yo-yo zoom",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera zooms quickly in on the subject and then immediately back out, a playful yo-yo zoom",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-eyes-in",
+  "name": "Eyes In",
+  "category": "Push & Pull",
+  "description": "The camera pushes in rapidly toward the subject's eyes, ending on an extreme close-up of one eye",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera pushes in rapidly toward the subject's eyes, ending on an extreme close-up of one eye",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-mouth-in",
+  "name": "Mouth In",
+  "category": "Push & Pull",
+  "description": "The camera pushes in rapidly toward the subject's mouth, ending on an extreme close-up",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera pushes in rapidly toward the subject's mouth, ending on an extreme close-up",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-eating-zoom",
+  "name": "Eating Zoom",
+  "category": "Push & Pull",
+  "description": "The subject takes a big bite of food as the camera punches in fast to a tight close-up of their mouth and the food, then eases back out as they chew happily",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject takes a big bite of food as the camera punches in fast to a tight close-up of their mouth and the food, then eases back out as they chew happily",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-through-object-in",
+  "name": "Through Object In",
+  "category": "Push & Pull",
+  "description": "The camera flies forward through a foreground object or opening and continues toward the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera flies forward through a foreground object or opening and continues toward the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-through-object-out",
+  "name": "Through Object Out",
+  "category": "Push & Pull",
+  "description": "The camera pulls backward through a foreground object or opening, revealing the scene",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera pulls backward through a foreground object or opening, revealing the scene",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-earth-zoom-out",
+  "name": "Earth Zoom Out",
+  "category": "Push & Pull",
+  "description": "The camera pulls back rapidly and continuously from the subject, rising above the street, then the city, the continent and finally the whole Earth seen from space",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera pulls back rapidly and continuously from the subject, rising above the street, then the city, the continent and finally the whole Earth seen from space",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-360-orbit",
+  "name": "360 Orbit",
+  "category": "Orbit",
+  "description": "The camera orbits a full 360 degrees around the subject at a constant height, keeping them centered",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera orbits a full 360 degrees around the subject at a constant height, keeping them centered",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-arc-left",
+  "name": "Arc Left",
+  "category": "Orbit",
+  "description": "The camera arcs smoothly to the left around the subject, keeping them centered in frame",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera arcs smoothly to the left around the subject, keeping them centered in frame",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-arc-right",
+  "name": "Arc Right",
+  "category": "Orbit",
+  "description": "The camera arcs smoothly to the right around the subject, keeping them centered in frame",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera arcs smoothly to the right around the subject, keeping them centered in frame",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-lazy-susan",
+  "name": "Lazy Susan",
+  "category": "Orbit",
+  "description": "The subject slowly rotates in place as if on a turntable while the camera stays still",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject slowly rotates in place as if on a turntable while the camera stays still",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-3d-rotation",
+  "name": "3D Rotation",
+  "category": "Orbit",
+  "description": "The subject spins smoothly 360 degrees in place, centered on a clean background, revealing every side like a product on a turntable",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject spins smoothly 360 degrees in place, centered on a clean background, revealing every side like a product on a turntable",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-bullet-time",
+  "name": "Bullet Time",
+  "category": "Orbit",
+  "description": "Bullet time: the action freezes in mid-air while the camera sweeps around the subject in a fast arc",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Bullet time: the action freezes in mid-air while the camera sweeps around the subject in a fast arc",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-lazy-orbit",
+  "name": "Lazy Orbit",
+  "category": "Orbit",
+  "description": "A slow, graceful partial orbit around the subject with gentle parallax",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A slow, graceful partial orbit around the subject with gentle parallax",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-glam",
+  "name": "Glam",
+  "category": "Orbit",
+  "description": "High-speed camera glides in a smooth arc around the subject in glamorous slow motion, hair and fabric flowing, light glinting, fashion-commercial polish",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. High-speed camera glides in a smooth arc around the subject in glamorous slow motion, hair and fabric flowing, light glinting, fashion-commercial polish",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-crane-up",
+  "name": "Crane Up",
+  "category": "Vertical",
+  "description": "The camera cranes up smoothly, rising above the subject to reveal the scene from above",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera cranes up smoothly, rising above the subject to reveal the scene from above",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-crane-down",
+  "name": "Crane Down",
+  "category": "Vertical",
+  "description": "The camera cranes down smoothly from a high angle to the subject's eye level",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera cranes down smoothly from a high angle to the subject's eye level",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-crane-over-the-head",
+  "name": "Crane Over The Head",
+  "category": "Vertical",
+  "description": "The camera rises and travels over the subject's head, ending looking down from behind",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera rises and travels over the subject's head, ending looking down from behind",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-jib-up",
+  "name": "Jib Up",
+  "category": "Vertical",
+  "description": "A short jib move upward that reveals the background behind the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A short jib move upward that reveals the background behind the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-jib-down",
+  "name": "Jib Down",
+  "category": "Vertical",
+  "description": "A short jib move downward settling on the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A short jib move downward settling on the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-pedestal-down",
+  "name": "Pedestal Down",
+  "category": "Vertical",
+  "description": "The camera lowers straight down on a pedestal, its angle held perfectly level, sliding from above the subject's head to their eye level",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera lowers straight down on a pedestal, its angle held perfectly level, sliding from above the subject's head to their eye level",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-tilt-up",
+  "name": "Tilt Up",
+  "category": "Vertical",
+  "description": "The camera tilts up slowly from the subject's feet to their face",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera tilts up slowly from the subject's feet to their face",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-tilt-down",
+  "name": "Tilt Down",
+  "category": "Vertical",
+  "description": "The camera tilts down slowly from the sky to the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera tilts down slowly from the sky to the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-overhead",
+  "name": "Overhead",
+  "category": "Vertical",
+  "description": "A top-down overhead shot that slowly rotates and descends toward the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A top-down overhead shot that slowly rotates and descends toward the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-buckle-up",
+  "name": "Buckle Up",
+  "category": "Vertical",
+  "description": "Extreme low angle from directly beneath the subject, as if filmed through a transparent glass floor, looking up at the soles of their shoes and their towering figure as they move",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Extreme low angle from directly beneath the subject, as if filmed through a transparent glass floor, looking up at the soles of their shoes and their towering figure as they move",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-pan",
+  "name": "Pan",
+  "category": "Lateral",
+  "description": "The camera pans slowly and smoothly across the scene from a fixed position, settling on the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera pans slowly and smoothly across the scene from a fixed position, settling on the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-pan-left",
+  "name": "Pan Left",
+  "category": "Lateral",
+  "description": "The camera pans smoothly to the left across the scene",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera pans smoothly to the left across the scene",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-pan-right",
+  "name": "Pan Right",
+  "category": "Lateral",
+  "description": "The camera pans smoothly to the right across the scene",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera pans smoothly to the right across the scene",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-dolly-left",
+  "name": "Dolly Left",
+  "category": "Lateral",
+  "description": "The camera dollies smoothly to the left on a track, parallel to the subject, revealing the scene with gentle parallax",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera dollies smoothly to the left on a track, parallel to the subject, revealing the scene with gentle parallax",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-dolly-right",
+  "name": "Dolly Right",
+  "category": "Lateral",
+  "description": "The camera dollies smoothly to the right on a track, parallel to the subject, revealing the scene with gentle parallax",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera dollies smoothly to the right on a track, parallel to the subject, revealing the scene with gentle parallax",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-truck-left",
+  "name": "Truck Left",
+  "category": "Lateral",
+  "description": "The camera trucks sideways to the left, parallel to the subject, with strong parallax",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera trucks sideways to the left, parallel to the subject, with strong parallax",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-truck-right",
+  "name": "Truck Right",
+  "category": "Lateral",
+  "description": "The camera trucks sideways to the right, parallel to the subject, with strong parallax",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera trucks sideways to the right, parallel to the subject, with strong parallax",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-tracking",
+  "name": "Tracking",
+  "category": "Lateral",
+  "description": "A smooth tracking shot travels alongside the moving subject at their pace, keeping them framed while the background slides past",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A smooth tracking shot travels alongside the moving subject at their pace, keeping them framed while the background slides past",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-double-dolly",
+  "name": "Double Dolly",
+  "category": "Lateral",
+  "description": "The subject and the camera glide forward together, the subject stays perfectly still in frame as if floating while the background drifts past, dreamlike music-video look",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject and the camera glide forward together, the subject stays perfectly still in frame as if floating while the background drifts past, dreamlike music-video look",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-whip-pan",
+  "name": "Whip Pan",
+  "category": "Lateral",
+  "description": "A fast whip pan with heavy motion blur that snaps to the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A fast whip pan with heavy motion blur that snaps to the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-dutch-angle",
+  "name": "Dutch Angle",
+  "category": "Lateral",
+  "description": "The camera rolls into a tilted Dutch angle, creating tension",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera rolls into a tilted Dutch angle, creating tension",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-incline",
+  "name": "Incline",
+  "category": "Lateral",
+  "description": "The whole frame is steeply tilted as if the world itself is on a slope; the subject stands and moves at an impossible angle, gravity-defying and surreal",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The whole frame is steeply tilted as if the world itself is on a slope; the subject stands and moves at an impossible angle, gravity-defying and surreal",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-handheld",
+  "name": "Handheld",
+  "category": "Handheld & POV",
+  "description": "Handheld documentary camera with natural shake and small reframing movements",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Handheld documentary camera with natural shake and small reframing movements",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-bts",
+  "name": "BTS",
+  "category": "Handheld & POV",
+  "description": "Casual behind-the-scenes handheld footage: the camera wanders around the subject between takes, catching candid moments, quick reframes and slight shake",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Casual behind-the-scenes handheld footage: the camera wanders around the subject between takes, catching candid moments, quick reframes and slight shake",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-pov",
+  "name": "POV",
+  "category": "Handheld & POV",
+  "description": "First-person point-of-view shot through the eyes of a character, hands occasionally entering the frame, natural head movement",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. First-person point-of-view shot through the eyes of a character, hands occasionally entering the frame, natural head movement",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-snorricam",
+  "name": "Snorricam",
+  "category": "Handheld & POV",
+  "description": "Snorricam: the camera is rigged to the subject's body, their face stays locked in frame while the world moves around them",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Snorricam: the camera is rigged to the subject's body, their face stays locked in frame while the world moves around them",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-head-tracking",
+  "name": "Head Tracking",
+  "category": "Handheld & POV",
+  "description": "The camera tracks the subject's head closely from the front as they move",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera tracks the subject's head closely from the front as they move",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-object-pov",
+  "name": "Object POV",
+  "category": "Handheld & POV",
+  "description": "First-person point of view from an object moving through the scene",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. First-person point of view from an object moving through the scene",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-hero-cam",
+  "name": "Hero Cam",
+  "category": "Handheld & POV",
+  "description": "Low-angle hero shot that slowly rises and pushes in, the subject looks powerful",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Low-angle hero shot that slowly rises and pushes in, the subject looks powerful",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-action-run",
+  "name": "Action Run",
+  "category": "Handheld & POV",
+  "description": "The subject sprints at full speed toward the camera as a shaky handheld camera runs backward in front of them, dynamic angles and motion blur",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject sprints at full speed toward the camera as a shaky handheld camera runs backward in front of them, dynamic angles and motion blur",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-catwalk",
+  "name": "Catwalk",
+  "category": "Handheld & POV",
+  "description": "The subject struts down a runway with a confident model walk while the camera tracks backward in front of them, smooth and fashion-forward",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject struts down a runway with a confident model walk while the camera tracks backward in front of them, smooth and fashion-forward",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-rap-flex",
+  "name": "Rap Flex",
+  "category": "Handheld & POV",
+  "description": "Rap music video camera: low angle with a fisheye-like wide lens, smooth slides and slow push-ins as the subject flexes confidently toward the lens",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Rap music video camera: low angle with a fisheye-like wide lens, smooth slides and slow push-ins as the subject flexes confidently toward the lens",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-downhill-pov",
+  "name": "Downhill POV",
+  "category": "Handheld & POV",
+  "description": "Fast first-person ride down a steep slope, the camera bouncing over bumps and swerving through tight turns, adrenaline rush",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Fast first-person ride down a steep slope, the camera bouncing over bumps and swerving through tight turns, adrenaline rush",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-wiggle",
+  "name": "Wiggle",
+  "category": "Handheld & POV",
+  "description": "Playful wiggle camera with quick small shakes",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Playful wiggle camera with quick small shakes",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-fisheye",
+  "name": "Fisheye",
+  "category": "Handheld & POV",
+  "description": "Ultra-wide fisheye lens close to the subject with exaggerated distortion and fast movement",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Ultra-wide fisheye lens close to the subject with exaggerated distortion and fast movement",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-fpv-drone",
+  "name": "FPV Drone",
+  "category": "Drone & Vehicle",
+  "description": "Fast FPV drone flight diving and banking through the scene, then racing past the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Fast FPV drone flight diving and banking through the scene, then racing past the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-drone-reveal",
+  "name": "Drone Reveal",
+  "category": "Drone & Vehicle",
+  "description": "An aerial drone rises and pulls back to reveal a vast landscape around the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. An aerial drone rises and pulls back to reveal a vast landscape around the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-aerial-pullback",
+  "name": "Aerial Pullback",
+  "category": "Drone & Vehicle",
+  "description": "The camera starts close on the subject and pulls back and up in one continuous aerial move, ending on a high wide shot of the whole location",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera starts close on the subject and pulls back and up in one continuous aerial move, ending on a high wide shot of the whole location",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-helicopter-shot",
+  "name": "Helicopter Shot",
+  "category": "Drone & Vehicle",
+  "description": "Sweeping helicopter shot high above the landscape, slowly circling and descending toward the subject, epic scale",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Sweeping helicopter shot high above the landscape, slowly circling and descending toward the subject, epic scale",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-road-rush",
+  "name": "Road Rush",
+  "category": "Drone & Vehicle",
+  "description": "Low camera skimming just above the road at high speed, lane markings streaking past, rushing toward the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Low camera skimming just above the road at high speed, lane markings streaking past, rushing toward the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-car-grip",
+  "name": "Car Grip",
+  "category": "Drone & Vehicle",
+  "description": "Camera mounted on the side of a moving car, the background streaks past",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Camera mounted on the side of a moving car, the background streaks past",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-car-chasing",
+  "name": "Car Chasing",
+  "category": "Drone & Vehicle",
+  "description": "A pursuit camera chasing the subject at speed from behind and slightly above",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A pursuit camera chasing the subject at speed from behind and slightly above",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-robo-arm",
+  "name": "Robo Arm",
+  "category": "Drone & Vehicle",
+  "description": "Precise motion-control robotic arm move: a fast swooping arc that stops perfectly on the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Precise motion-control robotic arm move: a fast swooping arc that stops perfectly on the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-robot-arm",
+  "name": "Robot Arm",
+  "category": "Drone & Vehicle",
+  "description": "High-speed robotic camera arm whips from a wide angle into a tight close-up and freezes precisely, then swings smoothly around the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. High-speed robotic camera arm whips from a wide angle into a tight close-up and freezes precisely, then swings smoothly around the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-flying",
+  "name": "Flying",
+  "category": "Drone & Vehicle",
+  "description": "The camera flies smoothly through the air alongside the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera flies smoothly through the air alongside the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-general",
+  "name": "General",
+  "category": "Time & Focus",
+  "description": "Natural, balanced cinematic camera work with gentle movement and clean framing",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Natural, balanced cinematic camera work with gentle movement and clean framing",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-static",
+  "name": "Static",
+  "category": "Time & Focus",
+  "description": "Locked-off static tripod shot; only the subject moves",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Locked-off static tripod shot; only the subject moves",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-hyperlapse",
+  "name": "Hyperlapse",
+  "category": "Time & Focus",
+  "description": "Hyperlapse: the camera moves forward while time is sped up, people and clouds streak by",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Hyperlapse: the camera moves forward while time is sped up, people and clouds streak by",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-timelapse",
+  "name": "Timelapse",
+  "category": "Time & Focus",
+  "description": "Static timelapse: clouds race, light changes quickly, the subject stays still",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Static timelapse: clouds race, light changes quickly, the subject stays still",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-timelapse-human",
+  "name": "Timelapse Human",
+  "category": "Time & Focus",
+  "description": "Timelapse of the subject: their movements are sped up into quick bursts of activity while the surrounding environment and light change naturally",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Timelapse of the subject: their movements are sped up into quick bursts of activity while the surrounding environment and light change naturally",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-timelapse-landscape",
+  "name": "Timelapse Landscape",
+  "category": "Time & Focus",
+  "description": "Landscape timelapse: clouds stream across the sky, shadows sweep over the land and light shifts from day toward dusk while the camera stays fixed",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Landscape timelapse: clouds stream across the sky, shadows sweep over the land and light shifts from day toward dusk while the camera stays fixed",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-timelapse-glam",
+  "name": "Timelapse Glam",
+  "category": "Time & Focus",
+  "description": "Glamorous timelapse: the subject holds a pose as hair, makeup, outfit and lighting shift rapidly around them, the camera slowly pushing in",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Glamorous timelapse: the subject holds a pose as hair, makeup, outfit and lighting shift rapidly around them, the camera slowly pushing in",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-slow-motion",
+  "name": "Slow Motion",
+  "category": "Time & Focus",
+  "description": "Dramatic high-frame-rate slow motion of every detail",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Dramatic high-frame-rate slow motion of every detail",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-low-shutter",
+  "name": "Low Shutter",
+  "category": "Time & Focus",
+  "description": "Low shutter speed look with dreamy motion trails and light streaks",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Low shutter speed look with dreamy motion trails and light streaks",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-focus-change",
+  "name": "Focus Change",
+  "category": "Time & Focus",
+  "description": "Rack focus from the foreground to the subject in the background",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Rack focus from the foreground to the subject in the background",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-roll-transition",
+  "name": "Roll Transition",
+  "category": "Transitions",
+  "description": "The camera rolls forward like a spinning wheel, rotating through the frame to transition seamlessly from the start frame into the end frame",
+  "recipe": "wan22-flf2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera rolls forward like a spinning wheel, rotating through the frame to transition seamlessly from the start frame into the end frame",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   },
+   {
+    "key": "endImage",
+    "label": "End frame",
+    "accept": "image",
+    "required": true,
+    "hint": "Where the transition lands"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-flying-cam-transition",
+  "name": "Flying Cam Transition",
+  "category": "Transitions",
+  "description": "The camera lifts off and flies rapidly out of the scene, soaring through the air and swooping down into a new location to land on the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera lifts off and flies rapidly out of the scene, soaring through the air and swooping down into a new location to land on the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-baseball-kick",
+  "name": "Baseball Kick",
+  "category": "Action & Sports",
+  "description": "The subject winds up and delivers a powerful high kick, leg snapping through the frame with dramatic impact and a slight camera shake",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject winds up and delivers a powerful high kick, leg snapping through the frame with dramatic impact and a slight camera shake",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-basketball-dunks",
+  "name": "Basketball Dunks",
+  "category": "Action & Sports",
+  "description": "The subject sprints, leaps high and slams a basketball through the hoop, hanging on the rim as the camera follows from a low angle",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject sprints, leaps high and slams a basketball through the hoop, hanging on the rim as the camera follows from a low angle",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-boxing",
+  "name": "Boxing",
+  "category": "Action & Sports",
+  "description": "The subject throws quick jabs and hooks with fast head movement while the camera stays up close, rhythmic and intense",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject throws quick jabs and hooks with fast head movement while the camera stays up close, rhythmic and intense",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-face-punch",
+  "name": "Face Punch",
+  "category": "Action & Sports",
+  "description": "A fist flies into frame and lands on the subject's face, their head snapping sideways in slow motion with sweat droplets and raw impact",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A fist flies into frame and lands on the subject's face, their head snapping sideways in slow motion with sweat droplets and raw impact",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-kiss",
+  "name": "Kiss",
+  "category": "Action & Sports",
+  "description": "The two people lean in slowly and share a tender kiss in soft focus, the camera gently circling them",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The two people lean in slowly and share a tender kiss in soft focus, the camera gently circling them",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-moonwalk-left",
+  "name": "Moonwalk Left",
+  "category": "Action & Sports",
+  "description": "The subject performs a smooth moonwalk, gliding backward to the left while facing forward, retro dance style",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject performs a smooth moonwalk, gliding backward to the left while facing forward, retro dance style",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-moonwalk-right",
+  "name": "Moonwalk Right",
+  "category": "Action & Sports",
+  "description": "The subject performs a smooth moonwalk, gliding backward to the right while facing forward, retro dance style",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject performs a smooth moonwalk, gliding backward to the right while facing forward, retro dance style",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-skate-cruise",
+  "name": "Skate Cruise",
+  "category": "Action & Sports",
+  "description": "The subject cruises relaxed on a skateboard down a sunny street, simply pushing and gliding with all four wheels on the ground, the camera tracking alongside",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject cruises relaxed on a skateboard down a sunny street, simply pushing and gliding with all four wheels on the ground, the camera tracking alongside",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-skateboard-glide",
+  "name": "Skateboard Glide",
+  "category": "Action & Sports",
+  "description": "The subject glides smoothly on a skateboard, board rolling effortlessly, flowing and stylish",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject glides smoothly on a skateboard, board rolling effortlessly, flowing and stylish",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-skateboard-ollie",
+  "name": "Skateboard Ollie",
+  "category": "Action & Sports",
+  "description": "The subject pops a clean ollie, rider and board lifting off the ground together and landing smoothly",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject pops a clean ollie, rider and board lifting off the ground together and landing smoothly",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-ski-carving",
+  "name": "Ski Carving",
+  "category": "Action & Sports",
+  "description": "A skier carves fast, clean turns down the slope, edges biting into the snow, the camera following",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A skier carves fast, clean turns down the slope, edges biting into the snow, the camera following",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-ski-powder",
+  "name": "Ski Powder",
+  "category": "Action & Sports",
+  "description": "A skier floats through deep fresh powder, soft explosive sprays of snow bursting with every turn",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A skier floats through deep fresh powder, soft explosive sprays of snow bursting with every turn",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-snowboard-carving",
+  "name": "Snowboard Carving",
+  "category": "Action & Sports",
+  "description": "A snowboarder lays deep controlled carves into the slope, a curtain of snow spraying from the board's edge",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A snowboarder lays deep controlled carves into the slope, a curtain of snow spraying from the board's edge",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-snowboard-powder",
+  "name": "Snowboard Powder",
+  "category": "Action & Sports",
+  "description": "A snowboarder surfs through fresh powder with wide flowing turns and big sprays of snow",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A snowboarder surfs through fresh powder with wide flowing turns and big sprays of snow",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-classic-static",
+  "name": "Classic Static",
+  "category": "Camera Styles",
+  "description": "Classic locked-off cinema framing with perfectly composed static shots and minimal, deliberate movement",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Classic locked-off cinema framing with perfectly composed static shots and minimal, deliberate movement",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-documentary-snap",
+  "name": "Documentary Snap",
+  "category": "Camera Styles",
+  "description": "Documentary style: handheld camera reacting to the action with quick snap zooms and reframes, observational and raw",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Documentary style: handheld camera reacting to the action with quick snap zooms and reframes, observational and raw",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-dreamy-flow",
+  "name": "Dreamy Flow",
+  "category": "Camera Styles",
+  "description": "Dreamy floating camera that drifts slowly and weightlessly around the subject with soft focus and gentle slow motion",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Dreamy floating camera that drifts slowly and weightlessly around the subject with soft focus and gentle slow motion",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-epic-scale",
+  "name": "Epic Scale",
+  "category": "Camera Styles",
+  "description": "Epic large-scale camera work: sweeping crane and aerial moves that emphasize the vastness of the world around the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Epic large-scale camera work: sweeping crane and aerial moves that emphasize the vastness of the world around the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-impossible-camera",
+  "name": "Impossible Camera",
+  "category": "Camera Styles",
+  "description": "Impossible camera move that flies through tiny gaps, passes through glass and objects and swoops around the subject in one continuous path",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Impossible camera move that flies through tiny gaps, passes through glass and objects and swoops around the subject in one continuous path",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-intimate-observer",
+  "name": "Intimate Observer",
+  "category": "Camera Styles",
+  "description": "Intimate close camera that quietly observes the subject from near their shoulder, subtle breathing movement and shallow depth of field",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Intimate close camera that quietly observes the subject from near their shoulder, subtle breathing movement and shallow depth of field",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-one-take",
+  "name": "One Take",
+  "category": "Camera Styles",
+  "description": "Single continuous oner: a fluid Steadicam move follows the subject through the space in one unbroken take",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Single continuous oner: a fluid Steadicam move follows the subject through the space in one unbroken take",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-raw-chaos",
+  "name": "Raw Chaos",
+  "category": "Camera Styles",
+  "description": "Chaotic, aggressive handheld camera with violent shakes, whip pans and crash zooms, raw and frantic",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Chaotic, aggressive handheld camera with violent shakes, whip pans and crash zooms, raw and frantic",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "motion-silent-machine",
+  "name": "Silent Machine",
+  "category": "Camera Styles",
+  "description": "Precise, mechanical camera motion: perfectly linear slow slides and pushes with symmetrical framing, cold and controlled",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Precise, mechanical camera motion: perfectly linear slow slides and pushes with symmetrical framing, cold and controlled",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ }
+]

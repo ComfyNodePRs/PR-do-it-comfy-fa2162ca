@@ -1,0 +1,141 @@
+{
+  "id": "qwen-image-edit-2511-multi-fast",
+  "title": "Qwen-Image-Edit 2511 Multi-Image (3 images) · 4 steps, Lightning LoRA",
+  "does": "edit",
+  "status": "needs-glue",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "Change the furniture leather difference in image 1 to the fur material in image 2."
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": ""
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "image2": {
+      "type": "string",
+      "media": "image",
+      "description": "A second picture."
+    },
+    "image3": {
+      "type": "string",
+      "media": "image",
+      "description": "A third picture."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "image",
+    "image2",
+    "image3",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "9",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 31.0,
+    "models": [
+      {
+        "file": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning/resolve/main/Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
+        "sizeGb": 0.85
+      },
+      {
+        "file": "qwen_image_vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "qwen_image_edit_2511_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-Edit_ComfyUI/resolve/main/split_files/diffusion_models/qwen_image_edit_2511_int8_convrot.safetensors",
+        "sizeGb": 20.5
+      },
+      {
+        "file": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "sizeGb": 9.38
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (Qwen-Image-Edit-2511, Lightning LoRA)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": false
+  },
+  "source": "derived from qwen-image-edit-2511-multi (see notes)",
+  "notes": "Options → Speed \"fast\" (the default) on qwen-image-edit-2511-multi: the same graph with LightX2V's Qwen-Image-Edit-2511-Lightning 4-step LoRA (LoraLoaderModelOnly, strength 1) between the UNETLoader and ModelSamplingAuraFlow, 4 steps at cfg 1, euler / simple. No steps or cfg binding: the LoRA sets both. \"best\" runs qwen-image-edit-2511-multi (40 steps, cfg 4). TextEncodeQwenImageEditPlus takes up to 3 images; refer to them as \"image 1/2/3\" in the prompt. All three are required. Output size follows image 1.",
+  "bind": {
+    "prompt": [
+      [
+        "170:151",
+        "prompt"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "170:149",
+        "prompt"
+      ]
+    ],
+    "image": [
+      [
+        "41",
+        "image"
+      ]
+    ],
+    "image2": [
+      [
+        "83",
+        "image"
+      ]
+    ],
+    "image3": [
+      [
+        "1201",
+        "image"
+      ]
+    ],
+    "seed": [
+      [
+        "170:169",
+        "seed"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "9",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048
+  }
+}

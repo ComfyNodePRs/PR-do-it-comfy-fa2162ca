@@ -1,0 +1,144 @@
+{
+  "id": "fibo2-edit-turbo-edit",
+  "title": "FIBO 2 Edit Turbo image edit (4 steps), up to 4 references",
+  "does": "edit",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "default": ""
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "image2": {
+      "type": "string",
+      "media": "image",
+      "description": "A second picture."
+    },
+    "image3": {
+      "type": "string",
+      "media": "image",
+      "description": "A third picture."
+    },
+    "image4": {
+      "type": "string",
+      "media": "image",
+      "description": "A fourth picture."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 4
+    }
+  },
+  "required": [
+    "image",
+    "image2",
+    "image3",
+    "image4",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "56",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 16,
+    "diskGb": 13.6,
+    "models": [
+      {
+        "file": "fibo2_edit_turbo_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Fibo-2.0/resolve/main/diffusion_models/fibo2_edit_turbo_int8_convrot.safetensors",
+        "sizeGb": 8.41
+      },
+      {
+        "file": "qwen3vl_4b_int8_convrot.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Fibo-2.0/resolve/main/text_encoders/qwen3vl_4b_int8_convrot.safetensors",
+        "sizeGb": 4.86
+      },
+      {
+        "file": "flux2-vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors",
+        "sizeGb": 0.34
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "CC-BY-NC-4.0 (Bria FIBO 2.0 weights: NON-COMMERCIAL; commercial use needs a Bria agreement)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/fibo2-edit-turbo-edit.json)",
+  "notes": "The FIBO 2 Edit Turbo multi-image edit workflow: fibo2-dev-edit on the Edit Turbo weights, 4 steps, cfg 1 (no negative pass), euler / simple; references 3 and 4 wired like reference 2, and left out when not given. Edits only: the turbo weights aren't used for text to image.",
+  "bind": {
+    "prompt": [
+      [
+        "112",
+        "prompt"
+      ]
+    ],
+    "image": [
+      [
+        "113",
+        "image"
+      ]
+    ],
+    "image2": [
+      [
+        "116",
+        "image"
+      ]
+    ],
+    "image3": [
+      [
+        "117",
+        "image"
+      ]
+    ],
+    "image4": [
+      [
+        "118",
+        "image"
+      ]
+    ],
+    "seed": [
+      [
+        "3",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "3",
+        "steps"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "56",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 4
+  },
+  "limits": {}
+}

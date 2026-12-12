@@ -1,0 +1,259 @@
+{
+  "id": "video-erase-void",
+  "title": "Remove an object AND what it causes (shadows, reflections, things it moves): Netflix VOID, two passes (core nodes)",
+  "does": "remove-object",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "startTime": {
+      "type": "integer",
+      "description": "Where to start in the clip, in seconds.",
+      "default": 0
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Length in seconds.",
+      "default": 0
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 672,
+      "maximum": 1024,
+      "multipleOf": 8
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 384,
+      "maximum": 1024,
+      "multipleOf": 8
+    },
+    "maskPrompt": {
+      "type": "string",
+      "description": "What to select, in words.",
+      "default": "the person"
+    },
+    "maskGrow": {
+      "type": "integer",
+      "description": "Grow the mask by this many pixels.",
+      "default": 8
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "An empty snowy mountain slope under a clear sky."
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": ""
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 6
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 30
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "skipPass2": {
+      "type": "boolean",
+      "description": "Sets value on Skip pass 2 (skipPass2: halves the time; pass 1 suffices for most clips) (PrimitiveBoolean).",
+      "default": false
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "prompt",
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "52",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 40,
+    "diskGb": 34.3,
+    "models": [
+      {
+        "file": "sam3.1_multiplex_fp16.safetensors",
+        "folder": "checkpoints",
+        "url": "https://huggingface.co/Comfy-Org/sam3.1/resolve/main/checkpoints/sam3.1_multiplex_fp16.safetensors",
+        "sizeGb": 1.75
+      },
+      {
+        "file": "t5xxl_fp16.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/void-model/resolve/main/text_encoders/t5xxl_fp16.safetensors",
+        "sizeGb": 9.79
+      },
+      {
+        "file": "cogvideox_vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/void-model/resolve/main/vae/cogvideox_vae.safetensors",
+        "sizeGb": 0.43
+      },
+      {
+        "file": "void_pass1.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/void-model/resolve/main/diffusion_models/void_pass1.safetensors",
+        "sizeGb": 11.14
+      },
+      {
+        "file": "raft_large_C_T_SKHT_V2-ff5fadd5.safetensors",
+        "folder": "optical_flow",
+        "url": "https://huggingface.co/Comfy-Org/void-model/resolve/main/optical_flow/raft_large_C_T_SKHT_V2-ff5fadd5.safetensors",
+        "sizeGb": 0.02
+      },
+      {
+        "file": "void_pass2.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/void-model/resolve/main/diffusion_models/void_pass2.safetensors",
+        "sizeGb": 11.14
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "VOID weights Apache-2.0 (netflix/void-model), BUT fine-tuned from CogVideoX-Fun-V1.5-5b-InP, whose 5B transformer is under the CogVideoX License: free for academic research; commercial use only after registering for its basic commercial licence (open.bigmodel.cn), and at most 1 million service visits a month without a further licence; no military or illegal use. T5-XXL and the CogVideoX VAE Apache-2.0; RAFT BSD-3-Clause; SAM 3.1 under Meta's SAM License",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-erase-void.json)",
+  "notes": "The premium removal: VOID also removes what the object causes (shadows, reflections, objects it holds falling). Comfy-Org template utility_void_video_inpainting (2026-05-14), flattened, with SAM3_VideoTrack (maskPrompt) instead of per-frame SAM3_Detect. The binary mask goes straight into VOIDInpaintConditioning (1 = remove) as in the template; VOIDQuadmaskPreprocess is only for VOID's own 4-level quadmasks. Window in seconds like the VACE graphs (startTime, duration; Video Slice decodes only the window, at most 197 frames + half a frame at the clip's fps): the graph keeps the largest 8n+5 frames it decoded (45, 53 ... 197: an even latent length, which VOIDInpaintConditioning / VOIDWarpedNoise would otherwise round down to) and trims the sound to exactly those frames, so picture and sound stay the same length. duration 0 = the longest window (197 frames, 7.9 s at 25 fps); windows of 197 / fps seconds tile a longer clip. Output = the work size, not the source size: width x height is the budget (672x384 by default, VOID's training size) in the CLIP's shape (multiples of 8, at most 1024 a side; 672x376 for 16:9, 376x672 for 9:16), scaled, never cropped: the whole frame is re-rendered, so upscale afterwards if needed. The window's sound is kept. Pass 2 re-samples with noise warped along pass 1's optical flow (RAFT) for steadier long clips; skipPass2 true halves the time (pass 1 \"is sufficient for most videos\" per Netflix's card). The switch is lazy, so pass 2 does not run then, but void_pass2 and the RAFT file must still be installed (ComfyUI checks every loader that feeds the output before it runs). Downloads 32.5 GB: 2 x 11.14 GB passes, T5-XXL fp16 9.79 GB (the same file as FLUX's t5xxl_fp16), CogVideoX VAE 0.43 GB, RAFT 0.02 GB. VRAM: Netflix's reference code needs 40 GB+; in ComfyUI, plan on a 24 GB card with offloading. Changed from the original graph: the seconds-based window, the in-graph 8n+5 count and the aspect-keeping work size (the original bound startFrame / frames and centre-cropped). The window and work-size nodes ran on CPU: a 10 s 640x360 25 fps clip with sound, startTime 0.5, duration 0 -> 197 frames at 672x376, 7.880 s of picture and of sound; duration 2 -> 45 frames, 1.800 s of both.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "startTime": [
+      [
+        "85",
+        "start_time"
+      ]
+    ],
+    "duration": [
+      [
+        "82",
+        "value"
+      ]
+    ],
+    "width": [
+      [
+        "87",
+        "value"
+      ]
+    ],
+    "height": [
+      [
+        "88",
+        "value"
+      ]
+    ],
+    "maskPrompt": [
+      [
+        "8",
+        "text"
+      ]
+    ],
+    "maskGrow": [
+      [
+        "11",
+        "expand"
+      ]
+    ],
+    "prompt": [
+      [
+        "16",
+        "text"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "17",
+        "text"
+      ]
+    ],
+    "cfg": [
+      [
+        "21",
+        "cfg"
+      ],
+      [
+        "44",
+        "cfg"
+      ]
+    ],
+    "steps": [
+      [
+        "22",
+        "steps"
+      ],
+      [
+        "45",
+        "steps"
+      ]
+    ],
+    "seed": [
+      [
+        "24",
+        "noise_seed"
+      ]
+    ],
+    "skipPass2": [
+      [
+        "49",
+        "value"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "52",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 672,
+    "height": 384,
+    "steps": 30,
+    "cfg": 6,
+    "duration": 0,
+    "startTime": 0,
+    "maskGrow": 8,
+    "skipPass2": false
+  },
+  "limits": {
+    "maxWidth": 1024,
+    "maxHeight": 1024,
+    "maxFrames": 197,
+    "dimensionMultiple": 8
+  }
+}

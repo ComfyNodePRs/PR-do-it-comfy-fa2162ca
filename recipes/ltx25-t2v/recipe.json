@@ -1,0 +1,189 @@
+{
+  "id": "ltx25-t2v",
+  "title": "LTX-2.5 Text to Video + Audio (distilled)",
+  "does": "t2v",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "A close-up of an Arctic hunter's face, his eyes fixed straight ahead, narrowed and locked on something in the far distance directly in front of him, frost dusting his dark beard, one hand slowly reaching toward the rifle slung on his back, his breath quick and shallow, the tension in his jaw visible even through the scarf. The camera slowly pulls back, revealing him crouched at the edge of an ice floe, and ahead of him, in the exact direction of his gaze, a polar bear moves slowly along a distant ice ridge, its pale coat blending into the white haze, facing toward him. The pull-back continues, the hunter in the foreground and the bear far ahead, the two facing each other across the dark lead of water, the ice field and grey sea stretching around them, seabirds wheeling overhead. Midway through the shot, the complete title \"LTX-2.5\" fades in large and centered, plain white sans-serif letters with wide spacing, no glow, no shadow, no ornament, the lettering large enough to dominate the center of the frame, emerging slowly from the mist, resting still and blending into the snowscape, with the hunter and the bear still visible below on either side of the title, staying through the end of the scene. The wind carries the distant sound of shifting ice, a single low growl rolling across the water."
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": "pc game, console game, video game, cartoon, childish, ugly"
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1280,
+      "maximum": 1920,
+      "multipleOf": 64
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 704,
+      "maximum": 1920,
+      "multipleOf": 64
+    },
+    "frames": {
+      "type": "integer",
+      "description": "Number of frames. Prefer duration (seconds).",
+      "default": 121,
+      "maximum": 241
+    },
+    "fps": {
+      "type": "integer",
+      "description": "Frames per second.",
+      "default": 24
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    },
+    "duration": {
+      "type": "number",
+      "description": "Length in seconds. Sets frames for you.",
+      "exclusiveMinimum": 0
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "75",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 39.7,
+    "models": [
+      {
+        "file": "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+        "folder": "latent_upscale_models",
+        "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+        "sizeGb": 1
+      },
+      {
+        "file": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors",
+        "sizeGb": 21.5
+      },
+      {
+        "file": "ltx-2.5-video-vae-bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/vae/ltx-2.5-video-vae-bf16.safetensors",
+        "sizeGb": 1.47
+      },
+      {
+        "file": "ltx-2.5-audio-vae-bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/vae/ltx-2.5-audio-vae-bf16.safetensors",
+        "sizeGb": 0.36
+      },
+      {
+        "file": "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Lightricks/LTX-2.5/resolve/main/text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+        "sizeGb": 15.37
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template video_ltx2_5_t2v from comfyui-workflow-templates 0.11.86 (modified, see notes)",
+  "notes": "Newest LTX (22B distilled, int8). Fixed manual sigma schedules (no steps/cfg). width/height are FINAL size (base pass at half size, then 2x latent upscale) -> multiples of 64. frames = seconds*fps+1 (template default 5 s @24 fps = 121). The template's optional Gemma prompt-enhancer branch is disabled.",
+  "bind": {
+    "prompt": [
+      [
+        "405:376",
+        "value"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "405:373",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "405:372",
+        "value"
+      ]
+    ],
+    "height": [
+      [
+        "405:360",
+        "value"
+      ]
+    ],
+    "frames": [
+      [
+        "405:356",
+        "length"
+      ],
+      [
+        "405:366",
+        "frames_number"
+      ]
+    ],
+    "fps": [
+      [
+        "405:361",
+        "value"
+      ]
+    ],
+    "seed": [
+      [
+        "405:339",
+        "noise_seed"
+      ],
+      [
+        "405:338",
+        "noise_seed"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "75",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1280,
+    "height": 704,
+    "frames": 121,
+    "fps": 24,
+    "frameStep": 8
+  },
+  "limits": {
+    "maxWidth": 1920,
+    "maxHeight": 1920,
+    "maxFrames": 241,
+    "dimensionMultiple": 64
+  }
+}

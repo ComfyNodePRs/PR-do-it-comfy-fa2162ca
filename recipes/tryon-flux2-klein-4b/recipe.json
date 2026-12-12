@@ -1,0 +1,160 @@
+{
+  "id": "tryon-flux2-klein-4b",
+  "title": "Virtual try-on: FLUX.2 [klein] 4B + try-on LoRA (person + top + bottom)",
+  "does": "try-on",
+  "status": "needs-glue",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "image2": {
+      "type": "string",
+      "media": "image",
+      "description": "A second picture."
+    },
+    "image3": {
+      "type": "string",
+      "media": "image",
+      "description": "A third picture."
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "TRYON a full-body photo of a person. Replace the outfit with the top and bottom as shown in the reference images. The final image is a full body shot."
+      ]
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 4
+    },
+    "loraStrength": {
+      "type": "integer",
+      "description": "Strength of the LoRA the recipe loads.",
+      "default": 1
+    }
+  },
+  "required": [
+    "image",
+    "image2",
+    "image3",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "9",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 10,
+    "diskGb": 12.5,
+    "models": [
+      {
+        "file": "flux-2-klein-4b-fp8.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/resolve/main/flux-2-klein-4b-fp8.safetensors",
+        "sizeGb": 4.07
+      },
+      {
+        "file": "qwen_3_4b.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors",
+        "sizeGb": 8.04
+      },
+      {
+        "file": "flux2-vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors",
+        "sizeGb": 0.34
+      },
+      {
+        "file": "tryon-klein-4b.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/xocialize/tryon-FLUX.2-klein-4B-lora/resolve/main/tryon-klein-4b.safetensors",
+        "sizeGb": 0.09
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-RMBG",
+        "repo": "https://github.com/1038lab/ComfyUI-RMBG"
+      }
+    ],
+    "autoDownloads": [
+      "ClothesSegment (ComfyUI-RMBG) downloads segformer_b2_clothes (0.11 GB) into models/RMBG/segformer_clothes on first run"
+    ]
+  },
+  "licence": "Apache-2.0 (FLUX.2 [klein] 4B, try-on LoRA by xocialize); segformer_b2_clothes MIT; ComfyUI-RMBG code GPL-3.0",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/tryon-flux2-klein-4b.json)",
+  "notes": "Reference order is load-bearing (LoRA card): image = person, image2 = top (or a dress / whole outfit), image3 = bottom. image2 is required; without image3 the provider bypasses the bottom's ReferenceLatent pair (one garment reference) instead of passing the top as the bottom. The LoRA was trained on clothing-agnostic inputs, so ClothesSegment greys the old outfit out first. Trigger word TRYON (defaults.promptPrefix: the provider puts it at the start of the prompt). Output size = the person image (~1 MP).",
+  "bind": {
+    "image": [
+      [
+        "76",
+        "image"
+      ]
+    ],
+    "image2": [
+      [
+        "81",
+        "image"
+      ]
+    ],
+    "image3": [
+      [
+        "77",
+        "image"
+      ]
+    ],
+    "prompt": [
+      [
+        "75:74",
+        "text"
+      ]
+    ],
+    "seed": [
+      [
+        "75:73",
+        "noise_seed"
+      ]
+    ],
+    "steps": [
+      [
+        "75:62",
+        "steps"
+      ]
+    ],
+    "loraStrength": [
+      [
+        "75:400",
+        "strength_model"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "9",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 4,
+    "loraStrength": 1,
+    "promptPrefix": "TRYON"
+  },
+  "limits": {}
+}

@@ -1,0 +1,83 @@
+{
+  "id": "video-export-pro",
+  "title": "Pro codec export: ProRes 422 HQ / 4444, H.265 10-bit, FFV1 lossless, H.264 (VideoHelperSuite)",
+  "does": "export-video",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "format": {
+      "type": "string",
+      "description": "Sets format on Pro codec (format: video/ProRes | video/h265-mp4 | video/ffv1-mkv | video/16bit-png; profile for ProRes) (VHS_VideoCombine).",
+      "default": "video/ProRes"
+    },
+    "profile": {
+      "type": "string",
+      "description": "Sets profile on Pro codec (format: video/ProRes | video/h265-mp4 | video/ffv1-mkv | video/16bit-png; profile for ProRes) (VHS_VideoCombine).",
+      "default": "hq"
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "3",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "n/a (no model; VideoHelperSuite GPL-3.0 code and the system ffmpeg's prores_ks / libx265 / ffv1 / libx264 encoders)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-export-pro.json)",
+  "notes": "params.format -> format (+ profile): prores_422_hq -> video/ProRes + hq; prores_4444 -> video/ProRes + 4444 (also lt, standard, 4444xq); h265_10bit -> video/h265-mp4 (pix_fmt yuv420p10le, its first option); ffv1 -> video/ffv1-mkv (lossless, rgba64le); h264 -> video/h264-mp4; exr -> video-export-exr. VHS falls back to each format widget's default when an input is missing, and adds profile only for ProRes. VHS writes <prefix>_00001.<ext> (.mov ProRes, .mp4 H.264/H.265, .mkv FFV1; no sound) and, when the clip has sound, <prefix>_00001-audio.<ext>, the only file the history lists (under \"gifs\"); it also leaves a first-frame .png next to them. Fuobe saves an FFV1 export as a .bin video file for now, as it does not yet map .mkv (video/x-matroska) to an extension. Decodes the whole clip (GetVideoComponents): RAM grows with the length. Tested on CPU (a 1 s 64x64 16 fps clip with AAC sound, 0.16-0.4 s each, checked with ffprobe): ProRes HQ .mov yuv444p10le + pcm_s16le; ProRes 4444 yuv444p12le; h265-mp4 HEVC Main 10 yuv420p10le + AAC; ffv1-mkv gbrap16le + FLAC; h264-mp4 High yuv420p + AAC; 16 frames and 1.000 s in every file; bt709 tags (FFV1: gbr matrix, sRGB transfer, bt709 primaries).",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "format": [
+      [
+        "3",
+        "format"
+      ]
+    ],
+    "profile": [
+      [
+        "3",
+        "profile"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "3",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "format": "video/ProRes",
+    "profile": "hq"
+  },
+  "limits": {}
+}

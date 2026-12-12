@@ -1,0 +1,159 @@
+{
+  "id": "video-segment-resample",
+  "title": "Cut a segment at a target fps and size, plus its first frame (VHS loader)",
+  "does": "trim",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "fps": {
+      "type": "string",
+      "media": "video",
+      "description": "Frames per second."
+    },
+    "startFrame": {
+      "type": "string",
+      "media": "video",
+      "description": "Sets skip_first_frames on VHS_LoadVideo (VHS_LoadVideoFFmpeg)."
+    },
+    "frames": {
+      "type": "string",
+      "media": "video",
+      "description": "Number of frames. Prefer duration (seconds).",
+      "maximum": 241
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 832,
+      "maximum": 1920,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 480,
+      "maximum": 1920,
+      "multipleOf": 16
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    },
+    "duration": {
+      "type": "number",
+      "description": "Length in seconds. Sets frames for you.",
+      "exclusiveMinimum": 0
+    }
+  },
+  "required": [
+    "fps",
+    "frames",
+    "startFrame",
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "4",
+      "kind": "video"
+    },
+    {
+      "node": "7",
+      "kind": "image",
+      "role": "first-frame"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "n/a (no model)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-segment-resample.json)",
+  "notes": "VHS_LoadVideoFFmpeg resamples to fps (force_rate) first, then skips startFrame frames (= params.startTime * fps) and keeps frames (= (endTime - startTime) * fps, 4n+1 for Wan); ImageScale crops to width x height (aspect ratio + resolution). 81 frames @16 fps = 5.06 s, the Wan 2.2 window. Second output = the segment's first frame (restyle it, then video-restyle-wan22-fun-vace). Also the Mixed Media frame sampler (fps 4-24). Runs on CPU.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "video"
+      ]
+    ],
+    "fps": [
+      [
+        "1",
+        "force_rate"
+      ],
+      [
+        "3",
+        "fps"
+      ]
+    ],
+    "startFrame": [
+      [
+        "1",
+        "skip_first_frames"
+      ]
+    ],
+    "frames": [
+      [
+        "1",
+        "frame_load_cap"
+      ]
+    ],
+    "width": [
+      [
+        "2",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "2",
+        "height"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "4",
+        "filename_prefix"
+      ],
+      [
+        "7",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 832,
+    "height": 480,
+    "frames": 81,
+    "fps": 16,
+    "startFrame": 0,
+    "frameStep": 4
+  },
+  "limits": {
+    "maxWidth": 1920,
+    "maxHeight": 1920,
+    "dimensionMultiple": 16,
+    "maxFrames": 241
+  }
+}

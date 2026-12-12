@@ -1,0 +1,10 @@
+{
+  "name": "comfyui-harness",
+  "version": "0.1.0",
+  "description": "Make images, video, sound and 3D on your own ComfyUI: 284 GPU-tested recipes behind six MCP tools, plus creative playbooks.",
+  "author": { "name": "saitec" },
+  "homepage": "https://saitec.github.io/comfyui-harness/",
+  "repository": "https://github.com/saitec/comfyui-harness",
+  "license": "MIT",
+  "keywords": ["comfyui", "image", "video", "mcp", "gpu"]
+}

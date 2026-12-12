@@ -1,0 +1,123 @@
+{
+  "id": "interpolate-rife-fps",
+  "title": "FPS Boost and slow motion to an exact frame rate: interpolate by m, keep every n-th frame (core FrameInterpolate)",
+  "does": "interpolate",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "checkpoint": {
+      "type": "string",
+      "description": "Sets model_name on Interpolation model (checkpoint: RIFE 4.26 or FILM) (FrameInterpolationModelLoader).",
+      "default": "rife_v4.26.safetensors"
+    },
+    "multiplier": {
+      "type": "integer",
+      "description": "Sets value on m: frames made per source frame (multiplier, 2-16) (PrimitiveInt).",
+      "default": 2
+    },
+    "every": {
+      "type": "integer",
+      "description": "Sets value on n: keep every n-th frame (every) (PrimitiveInt).",
+      "default": 1
+    },
+    "slowdown": {
+      "type": "integer",
+      "description": "Sets value on Slow motion factor (slowdown, 1 = same speed) (PrimitiveFloat).",
+      "default": 1
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "13",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 2,
+    "diskGb": 0.0,
+    "models": [
+      {
+        "file": "rife_v4.26.safetensors",
+        "folder": "frame_interpolation",
+        "url": "https://huggingface.co/Comfy-Org/frame_interpolation/resolve/main/frame_interpolation/rife_v4.26.safetensors",
+        "sizeGb": 0.02
+      },
+      {
+        "file": "film_net_fp16.safetensors",
+        "folder": "frame_interpolation",
+        "url": "https://huggingface.co/Comfy-Org/Frame-Interpolation/resolve/main/frame_interpolation/film_net_fp16.safetensors",
+        "sizeGb": 0.07,
+        "optional": true
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "RIFE 4.26 and FILM weights from Comfy-Org/frame_interpolation (MIT / Apache-2.0); VideoHelperSuite (GPL-3.0 code) for Select Every Nth",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/interpolate-rife-fps.json)",
+  "notes": "The parity studio's FPS Boost targets (24 / 30 / 60 / 90 / 120 fps) and slow motion on the open engine. The provider picks m (multiplier, 2-16) and n (every) from the clip's own frame rate (its header) so that source fps x m / n = target x slowdown (24 -> 30 m5 n4, 24 -> 60 m5 n2, 24 -> 90 m15 n4, 24 -> 120 m5, 30 -> 60 m2, 60 -> 90 m3 n2, 60 -> 120 m2; a target the source rate is a whole multiple of (60 -> 30: m1 n2) only drops frames, and then the provider links FrameInterpolate out; other lower targets still interpolate (30 -> 24: m4 n5)). The output fps is computed in the graph from the decoded frame rate (source fps x m / (n x slowdown)); m and n need the header's rate, so the provider refuses a clip without one rather than guess. The last frame is held once more before interpolating, so the clip keeps its length (N frames become N x m + 1, about one output frame longer than the source) instead of losing a source frame. slowdown > 1 stretches the clip (2 = twice as long); the provider then drops the sound link (it would no longer match). checkpoint film_net_fp16.safetensors runs FILM (better on large motion, about 31x slower on CPU). Holds the whole interpolated clip in memory (the source frames, their copy with the last frame held, and source frames x m; the selection is a view): the provider refuses clips that need more than half the server's RAM. Frame counts and lengths, checked on CPU: 24 fps 2 s 320x180 -> 60 fps = 121 frames, 2.017 s (m 5, n 2); 25 fps 3 s with sound -> 30 fps at 2x slow motion = 181 frames, 6.03 s, no sound track; 30 fps 2 s with sound -> 24 fps = 49 frames, 2.04 s, sound kept (m 4, n 5).",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "checkpoint": [
+      [
+        "5",
+        "model_name"
+      ]
+    ],
+    "multiplier": [
+      [
+        "6",
+        "value"
+      ]
+    ],
+    "every": [
+      [
+        "8",
+        "value"
+      ]
+    ],
+    "slowdown": [
+      [
+        "10",
+        "value"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "13",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "multiplier": 2,
+    "every": 1,
+    "slowdown": 1,
+    "checkpoint": "rife_v4.26.safetensors"
+  },
+  "limits": {
+    "maxMultiplier": 16
+  }
+}

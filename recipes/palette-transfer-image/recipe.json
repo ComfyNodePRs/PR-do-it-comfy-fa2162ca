@@ -1,0 +1,81 @@
+{
+  "id": "palette-transfer-image",
+  "title": "Palette Lock (ColorTransfer to a swatch)",
+  "does": "grade",
+  "status": "needs-glue",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "image2": {
+      "type": "string",
+      "media": "image",
+      "description": "A second picture."
+    },
+    "strength": {
+      "type": "number",
+      "description": "Effect strength.",
+      "default": 0.8
+    }
+  },
+  "required": [
+    "image",
+    "image2"
+  ],
+  "outputs": [
+    {
+      "node": "4",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "no model (ComfyUI core ColorTransfer)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/palette-transfer-image.json)",
+  "notes": "Soul HEX parity: image = picture to recolor, image2 = palette swatch PNG the app renders from the HEX list (e.g. 512x512 bands sized by intended coverage). ColorTransfer method mkl_lab (alternatives reinhard_lab, histogram; not bound), strength 0-10 (0.8 default; > 1 exaggerates). Pair with hex codes in the generation prompt (FLUX.2 understands \"#E4572E\") for semantic placement. Histogram matching shifts skin tones: keep strength <= 0.8. Runs on CPU.",
+  "bind": {
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "image2": [
+      [
+        "2",
+        "image"
+      ]
+    ],
+    "strength": [
+      [
+        "3",
+        "strength"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "4",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "strength": 0.8
+  },
+  "limits": {
+    "maxWidth": 8192,
+    "maxHeight": 8192
+  }
+}

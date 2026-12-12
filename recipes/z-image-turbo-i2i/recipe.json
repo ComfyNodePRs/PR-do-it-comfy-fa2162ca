@@ -1,0 +1,157 @@
+{
+  "id": "z-image-turbo-i2i",
+  "title": "Z-Image Turbo image to image (Fuobe Soul edit: the look and its LoRAs on your picture)",
+  "does": "edit",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "megapixels": {
+      "type": "integer",
+      "description": "Sets megapixels on Soul's tier: about 1 MP (720p) or 2 MP (1080p), sides on the 16-pixel grid (ImageScaleToTotalPixels).",
+      "default": 1
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "The same photo restyled: soft daylight, natural skin texture"
+      ]
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 8
+    },
+    "strength": {
+      "type": "number",
+      "description": "Effect strength.",
+      "default": 0.6
+    },
+    "shift": {
+      "type": "integer",
+      "description": "Sampling shift (flow models).",
+      "default": 3
+    }
+  },
+  "required": [
+    "image",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "19",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 12,
+    "diskGb": 20.7,
+    "models": [
+      {
+        "file": "z_image_turbo_bf16.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_bf16.safetensors",
+        "sizeGb": 12.31
+      },
+      {
+        "file": "qwen_3_4b.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors",
+        "sizeGb": 8.04
+      },
+      {
+        "file": "ae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors",
+        "sizeGb": 0.34
+      },
+      {
+        "file": "z_image_turbo_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_int8_convrot.safetensors",
+        "sizeGb": 6.2,
+        "optional": true
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (Z-Image Turbo)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/z-image-turbo-i2i.json)",
+  "notes": "Fuobe Soul's edit route (Soul 2.0 image-to-image): the picture scaled to Soul's tier (megapixels 1 = 720p, 2 = 1080p) on the 16-pixel grid, VAE-encoded, then the Soul sampler (8 steps, cfg 1, res_multistep, shift 3) at denoise = strength (0.6 like fal's z-image/turbo/image-to-image; about 0.17 would be the parity studio's refiner pass). The look's LoRAs are injected after the UNETLoader (LoraLoaderModelOnly), as on z-image-turbo-t2i. The result keeps the picture's shape.",
+  "bind": {
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "megapixels": [
+      [
+        "2",
+        "megapixels"
+      ]
+    ],
+    "prompt": [
+      [
+        "14",
+        "text"
+      ]
+    ],
+    "seed": [
+      [
+        "17",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "17",
+        "steps"
+      ]
+    ],
+    "strength": [
+      [
+        "17",
+        "denoise"
+      ]
+    ],
+    "shift": [
+      [
+        "13",
+        "shift"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "19",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 8,
+    "shift": 3,
+    "strength": 0.6,
+    "megapixels": 1
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048,
+    "dimensionMultiple": 16
+  }
+}

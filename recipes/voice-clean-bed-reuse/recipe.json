@@ -1,0 +1,194 @@
+{
+  "id": "voice-clean-bed-reuse",
+  "title": "Clean the dialogue of a soundtrack and keep its music and effects (DBS + NVIDIA RE-USE)",
+  "does": "enhance-voice",
+  "status": "ready",
+  "inputs": {
+    "audio": {
+      "type": "string",
+      "media": "audio",
+      "description": "The input sound."
+    },
+    "reuseModel": {
+      "type": "string",
+      "description": "Sets model on Load RE-USE (REUSELoader).",
+      "default": "NemotronLabs-RE-USE.safetensors"
+    },
+    "separationModel": {
+      "type": "string",
+      "description": "Sets model on DBS Loader (DBSLoader).",
+      "default": "DBS-BSRNN-DnR"
+    },
+    "channels": {
+      "type": "string",
+      "description": "Sets channels on DBS Separate (music / sfx / speech) (DBSSeparate).",
+      "default": "mono"
+    },
+    "rate": {
+      "type": "string",
+      "description": "Sets rate on Clean up voice (RE-USE) (REUSEEnhance).",
+      "default": "source"
+    },
+    "roomToneDb": {
+      "type": "integer",
+      "description": "Sets room_tone_db on Clean up voice (RE-USE) (REUSEEnhance).",
+      "default": -24
+    },
+    "level": {
+      "type": "string",
+      "description": "Sets level on Clean up voice (RE-USE) (REUSEEnhance).",
+      "default": "match input"
+    },
+    "bedDb": {
+      "type": "integer",
+      "description": "Sets bed_db on Clean up voice (RE-USE) (REUSEEnhance).",
+      "default": 0
+    }
+  },
+  "required": [
+    "audio"
+  ],
+  "outputs": [
+    {
+      "node": "7",
+      "kind": "audio"
+    },
+    {
+      "node": "8",
+      "kind": "text",
+      "role": "report"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0.1,
+    "models": [
+      {
+        "file": "NemotronLabs-RE-USE.safetensors",
+        "folder": "reuse",
+        "url": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE/resolve/31f82f2efad1095034492f236e8dac9239ba713b/model.safetensors",
+        "sizeGb": 0.04
+      },
+      {
+        "file": "DBS-BSRNN-DnR/model.safetensors",
+        "folder": "dbs",
+        "url": "https://huggingface.co/JusperLee/DBS-BSRNN-DnR/resolve/5af343f57f106fbb95efe8a60f1a3999eeb0aef8/model.safetensors",
+        "sizeGb": 0.02
+      },
+      {
+        "file": "DBS-BSRNN-DnR/config.json",
+        "folder": "dbs",
+        "url": "https://huggingface.co/JusperLee/DBS-BSRNN-DnR/resolve/5af343f57f106fbb95efe8a60f1a3999eeb0aef8/config.json",
+        "sizeGb": 0
+      },
+      {
+        "file": "DBS-TIGER-DnR/model.safetensors",
+        "folder": "dbs",
+        "url": "https://huggingface.co/JusperLee/DBS-TIGER-DnR/resolve/22da7d4cd3ea63f9365181008bff1c0d2ab6fb2b/model.safetensors",
+        "sizeGb": 0.004
+      },
+      {
+        "file": "DBS-TIGER-DnR/config.json",
+        "folder": "dbs",
+        "url": "https://huggingface.co/JusperLee/DBS-TIGER-DnR/resolve/22da7d4cd3ea63f9365181008bff1c0d2ab6fb2b/config.json",
+        "sizeGb": 0
+      },
+      {
+        "file": "NemotronLabs-RE-USE-laughter.safetensors",
+        "folder": "reuse",
+        "url": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE-laughter/resolve/1b1521dd659608e1e063ada83e0acfe1da473a8b/model.safetensors",
+        "sizeGb": 0.04,
+        "optional": true
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-DBS",
+        "repo": "https://github.com/hiroki-abe-58/ComfyUI-DBS/tree/f656e53434b5485c148a2866fbd6ddc6b6152ed6"
+      },
+      {
+        "name": "ComfyUI-RE-USE",
+        "repo": "https://github.com/workingprototype/Fuobe/tree/8cc0417b5cb8a603f06502d97d5c6d8c6035ea0d/comfy-nodes/ComfyUI-RE-USE"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "RE-USE weights OpenMDW-1.1 (NVIDIA; 'ready for commercial use' on the card; the card's safety section points to the NVIDIA Open Model License for use-case limits); ComfyUI-RE-USE code MIT with adapted RE-USE code OpenMDW-1.1; DBS weights Apache-2.0 (JusperLee; trained on DnR v2, CC BY 4.0); ComfyUI-DBS code MIT; vendored DBS code Apache-2.0 with MIT notices (BS-RoFormer, MSST, TIGER)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/voice-clean-bed-reuse.json)",
+  "notes": "CPU OK. The video soundtrack variant of voice-clean-reuse (the provider runs it for params.extra.background \"keep\"): DBS splits the soundtrack (graph A's nodes), RE-USE cleans only the dialogue, and REUSEEnhance mixes the original music & effects (the original minus the speech, AudioMerge subtract) back under it at bed_db, at the higher of the two rates, peak at most -1 dBFS. A source with more than 2 channels runs in mono with music + effects as the bed (node 5 rewired, as graph A). The result has the input's length, starting at 0, so it goes back on the picture with video-mux-audio-replace. DBS was trained on English mixes; the dialogue split is its strong part (15-16 dB).",
+  "bind": {
+    "audio": [
+      [
+        "1",
+        "audio"
+      ]
+    ],
+    "reuseModel": [
+      [
+        "2",
+        "model"
+      ]
+    ],
+    "separationModel": [
+      [
+        "3",
+        "model"
+      ]
+    ],
+    "channels": [
+      [
+        "4",
+        "channels"
+      ],
+      [
+        "6",
+        "channels"
+      ]
+    ],
+    "rate": [
+      [
+        "6",
+        "rate"
+      ]
+    ],
+    "roomToneDb": [
+      [
+        "6",
+        "room_tone_db"
+      ]
+    ],
+    "level": [
+      [
+        "6",
+        "level"
+      ]
+    ],
+    "bedDb": [
+      [
+        "6",
+        "bed_db"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "7",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "reuseModel": "NemotronLabs-RE-USE.safetensors",
+    "separationModel": "DBS-BSRNN-DnR",
+    "rate": "source",
+    "channels": "mono",
+    "roomToneDb": -24,
+    "level": "match input",
+    "bedDb": 0
+  },
+  "limits": {}
+}

@@ -1,0 +1,178 @@
+{
+  "id": "flux2-dev-t2i-turbo",
+  "title": "FLUX.2 [dev] Text to Image (Turbo LoRA, 8-step)",
+  "does": "t2i",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "high fashion, vintage couture, street photography, luxury fashion shoot, neo brutalist architecture, pastel paints"
+      ]
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 2048,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 2048,
+      "multipleOf": 16
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 8
+    },
+    "guidance": {
+      "type": "integer",
+      "description": "Distilled guidance strength.",
+      "default": 4
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "9",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 32,
+    "diskGb": 74.0,
+    "models": [
+      {
+        "file": "full_encoder_small_decoder.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/black-forest-labs/FLUX.2-small-decoder/resolve/main/full_encoder_small_decoder.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "flux2_dev_fp8mixed.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/diffusion_models/flux2_dev_fp8mixed.safetensors",
+        "sizeGb": 35.46
+      },
+      {
+        "file": "mistral_3_small_flux2_bf16.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/text_encoders/mistral_3_small_flux2_bf16.safetensors",
+        "sizeGb": 35.58
+      },
+      {
+        "file": "Flux_2-Turbo-LoRA_comfyui.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/ByteZSzn/Flux.2-Turbo-ComfyUI/resolve/main/Flux_2-Turbo-LoRA_comfyui.safetensors",
+        "sizeGb": 2.76
+      },
+      {
+        "file": "flux2-dev-nvfp4-mixed.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/black-forest-labs/FLUX.2-dev-NVFP4/resolve/main/flux2-dev-nvfp4-mixed.safetensors",
+        "sizeGb": 22.77,
+        "optional": true
+      },
+      {
+        "file": "mistral_3_small_flux2_fp8.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/text_encoders/mistral_3_small_flux2_fp8.safetensors",
+        "sizeGb": 18.03,
+        "optional": true
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template image_flux2_text_to_image from comfyui-workflow-templates 0.11.86",
+  "notes": "Same as flux2-dev-t2i with the official template's \"Enable Turbo LoRA\" path (Flux_2-Turbo-LoRA, 8 steps).",
+  "bind": {
+    "prompt": [
+      [
+        "98:6",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "98:47",
+        "width"
+      ],
+      [
+        "98:48",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "98:47",
+        "height"
+      ],
+      [
+        "98:48",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "98:25",
+        "noise_seed"
+      ]
+    ],
+    "steps": [
+      [
+        "98:99",
+        "value"
+      ]
+    ],
+    "guidance": [
+      [
+        "98:26",
+        "guidance"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "9",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 8,
+    "guidance": 4
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048,
+    "dimensionMultiple": 16
+  }
+}

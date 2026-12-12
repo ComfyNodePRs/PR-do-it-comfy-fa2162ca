@@ -1,0 +1,131 @@
+{
+  "id": "music-yue2-cover",
+  "title": "YuE2 3B: a cover of a song (its melody, new style and lyrics)",
+  "does": "music",
+  "status": "ready",
+  "inputs": {
+    "audio": {
+      "type": "string",
+      "media": "audio",
+      "description": "The input sound."
+    },
+    "tags": {
+      "type": "string",
+      "description": "Style tags for the music.",
+      "default": "English, warm female vocal, contemporary pop, 96 BPM, piano, rounded electric bass, restrained drums"
+    },
+    "lyrics": {
+      "type": "string",
+      "description": "Song lyrics.",
+      "default": "[Verse]\nMorning light across the window\n\n[Chorus]\nRun with me into the sunlight"
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Length in seconds.",
+      "default": 300,
+      "maximum": 300
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 32
+    }
+  },
+  "required": [
+    "audio"
+  ],
+  "outputs": [
+    {
+      "node": "8",
+      "kind": "audio"
+    }
+  ],
+  "needs": {
+    "vramGb": 12,
+    "diskGb": 5.3,
+    "models": [
+      {
+        "file": "yue2_3b_int8_convrot.safetensors",
+        "folder": "checkpoints",
+        "url": "https://huggingface.co/Comfy-Org/YuE2/resolve/main/checkpoints/yue2_3b_int8_convrot.safetensors",
+        "sizeGb": 3.96
+      },
+      {
+        "file": "sheetsage2_bf16.safetensors",
+        "folder": "audio_encoders",
+        "url": "https://huggingface.co/Comfy-Org/YuE2/resolve/main/audio_encoders/sheetsage2_bf16.safetensors",
+        "sizeGb": 1.39
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "CC-BY-NC-4.0 (m-a-p/YuE2-3B @ 8f24312f and m-a-p/SheetSage2 @ b83c3d79 weights; the Comfy-Org/YuE2 repack @ 2f76ca75 is tagged the same)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/music-yue2-cover.json)",
+  "notes": "From the core template audio_yue2_music_cover from comfyui-workflow-templates 0.11.86 (comfyui_workflow_templates_json 0.1.112), hand-transcribed: MP3 V0. audio = the song to cover (LoadAudio). SheetSage2 transcribes its melody to ABC (\"melody\" mode, the template's), which YuE2 sings with the new style and lyrics: lyrics close to the original's phrasing and syllable count fit the melody best. The source audio is not YuE2's conditioning, only its melody. SheetSage2 bf16 1.39 GB. VRAM is not published: 12 GB is Fuobe's estimate for the int8 checkpoint and SheetSage2.",
+  "bind": {
+    "audio": [
+      [
+        "9",
+        "audio"
+      ]
+    ],
+    "tags": [
+      [
+        "3",
+        "style"
+      ]
+    ],
+    "lyrics": [
+      [
+        "3",
+        "lyrics"
+      ]
+    ],
+    "duration": [
+      [
+        "3",
+        "max_duration"
+      ]
+    ],
+    "seed": [
+      [
+        "3",
+        "seed"
+      ],
+      [
+        "6",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "6",
+        "steps"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "8",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 32,
+    "duration": 300
+  },
+  "limits": {
+    "maxDurationSec": 300
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "video-depth-da3",
+  "title": "Video Depth Map (Depth Anything 3 Mono)",
+  "does": "depth-video",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "sideBySide": {
+      "type": "boolean",
+      "description": "Sets value on Side by side (sideBySide) (PrimitiveBoolean).",
+      "default": false
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "7",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 4,
+    "diskGb": 1.3,
+    "models": [
+      {
+        "file": "depth_anything_3_mono_large.safetensors",
+        "folder": "geometry_estimation",
+        "url": "https://huggingface.co/Comfy-Org/Depth-Anything-3/resolve/main/geometry_estimation/depth_anything_3_mono_large.safetensors",
+        "sizeGb": 1.34
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (DA3MONO-LARGE; DA3-LARGE / GIANT are CC-BY-NC, do not swap them in)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-depth-da3.json)",
+  "notes": "Template utility_depth_anything3_video_depth_estimation: LoadDA3Model -> DA3Inference (resolution 504, step 14; mode \"mono\") -> DA3Render (output \"depth\", output.normalization v2_style) -> CreateVideo (source fps + audio). Grayscale depth video (near = bright). Per-frame model (some flicker possible); video-depth-vda-small is the temporally stable alternative. DynamicCombo inputs are dotted keys in API format.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "sideBySide": [
+      [
+        "9",
+        "value"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "7",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "sideBySide": false
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048
+  }
+}

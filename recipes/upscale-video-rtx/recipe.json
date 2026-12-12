@@ -1,0 +1,104 @@
+{
+  "id": "upscale-video-rtx",
+  "title": "Video Upscale on an NVIDIA RTX card: RTX Video Super Resolution (1-4x) in passes of a few frames, sound kept (ComfyUI Nvidia VFX Nodes)",
+  "does": "upscale-video",
+  "status": "needs-glue",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "framesPerBatch": {
+      "type": "integer",
+      "description": "Sets frames_per_batch on Meta batch: re-queue every framesPerBatch frames (memory stays flat) (VHS_BatchManager).",
+      "default": 16
+    },
+    "shortSide": {
+      "type": "integer",
+      "description": "Sets value on Shorter edge asked for (shortSide) (PrimitiveInt).",
+      "default": 1080
+    },
+    "rtxQuality": {
+      "type": "string",
+      "description": "Sets quality on RTX Video Super Resolution (quality: rtxQuality) (RTXVideoSuperResolution).",
+      "default": "ULTRA"
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "8",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+      },
+      {
+        "name": "ComfyUI_Nvidia_VFX_Nodes",
+        "repo": "https://github.com/Comfy-Org/ComfyUI_Nvidia_VFX_Nodes/tree/38d790ded00650681fa3645362efe28c8560cf40"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "NVIDIA Software License Agreement (2025-05-05) and Product-Specific Terms for NVIDIA AI Products: the nvidia-vfx 0.2.0.0 runtime (RTX Video SDK libraries and their models, bundled in the wheel; free, proprietary, runs only on NVIDIA GPUs, no redistributing or reverse engineering, no published benchmarks without NVIDIA's permission); the wheel also carries the NVIDIA Open Model License (models commercially usable; NVIDIA claims no outputs) · ComfyUI Nvidia VFX Nodes Apache-2.0 · VideoHelperSuite GPL-3.0 code",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": false
+  },
+  "source": "hand-built (scripts/comfy/hand-built/upscale-video-rtx.json)",
+  "notes": "Built like upscale-video-esrgan-chunked: VHS_LoadVideoFFmpeg decodes framesPerBatch frames per pass (VHS_BatchManager re-queues the prompt until the clip is done) and one H.264 encode stays open across passes; the last pass writes the file with the source's sound at the source frame rate. RTX Video Super Resolution (node 6) scales by min(4, max(1, shortSide / the clip's shorter edge)) (ComfyMathExpression 5 from VHS_VideoInfo's loaded size), rounds the size to 8 and splits its own work into chunks of at most 16 MP of output; ResizeImageMaskNode 7 then lands exactly on shortSide (the shape kept). rtxQuality: ULTRA (compressed sources, the default) or HIGHBITRATE_ULTRA (clean, high-bitrate sources); LOW-HIGH are faster. Needs an NVIDIA RTX card, ComfyUI on a CUDA PyTorch (cu130 or newer, the pack's README) and a graphics driver of 570.190+ / 580.82+ / 590.44+ on Linux (570.65+ on Windows); no CPU, Apple or AMD path. The runtime ships its models, so nothing downloads at run time. The node's inputs follow the pack's schema at 38d790d.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "video"
+      ]
+    ],
+    "framesPerBatch": [
+      [
+        "2",
+        "frames_per_batch"
+      ]
+    ],
+    "shortSide": [
+      [
+        "4",
+        "value"
+      ]
+    ],
+    "rtxQuality": [
+      [
+        "6",
+        "quality"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "8",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "framesPerBatch": 16,
+    "shortSide": 1080,
+    "rtxQuality": "ULTRA"
+  },
+  "limits": {
+    "maxWidth": 3840,
+    "maxHeight": 3840,
+    "maxScale": 4
+  },
+  "validationError": "HTTP 400: missing_node_type: Node 'RTX Video Super Resolution (quality: rtxQuality)' not found. The custom node may not be installed. (Node ID '#6')"
+}

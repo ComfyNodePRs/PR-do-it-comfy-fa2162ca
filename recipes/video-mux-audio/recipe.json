@@ -1,0 +1,102 @@
+{
+  "id": "video-mux-audio",
+  "title": "Add a soundtrack: new voice + background stem mixed onto a video (picture stream-copied)",
+  "does": "mux",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "audio": {
+      "type": "string",
+      "media": "audio",
+      "description": "The input sound."
+    },
+    "audio2": {
+      "type": "string",
+      "media": "audio",
+      "description": "Audio number 2."
+    },
+    "backgroundVolumeDb": {
+      "type": "integer",
+      "description": "Sets volume on Background level (dB) (AudioAdjustVolume).",
+      "default": 0
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Length in seconds.",
+      "default": 60
+    }
+  },
+  "required": [
+    "audio",
+    "audio2",
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "8",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "n/a (no model)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-mux-audio.json)",
+  "notes": "audio = the new voice (Chatterbox dub, narration), audio2 = the background stem of dub-prepare-separate-transcribe or a music bed (backgroundVolumeDb, e.g. -12 under narration). Both are mixed over EmptyAudio of the video's length (duration: the provider reads it from the MP4 header), because AudioMerge cuts audio2 to audio1's length. Concatenate Video with complete_audio copies the video stream packet by packet (no decode, no re-encode: lossless, constant memory) and encodes only the new AAC soundtrack. Video length is unchanged. Without audio2 the provider uses video-mux-audio-replace. Runs on CPU (verified end to end through Fuobe; +0.02 GB RAM for a 900-frame clip).",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "audio": [
+      [
+        "3",
+        "audio"
+      ]
+    ],
+    "audio2": [
+      [
+        "4",
+        "audio"
+      ]
+    ],
+    "backgroundVolumeDb": [
+      [
+        "5",
+        "volume"
+      ]
+    ],
+    "duration": [
+      [
+        "9",
+        "duration"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "8",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "duration": 60,
+    "backgroundVolumeDb": 0
+  },
+  "limits": {}
+}

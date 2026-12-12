@@ -1,0 +1,172 @@
+{
+  "id": "qwen-image-21-edit-small",
+  "title": "Qwen-Image 2.1 Image Edit on a 16 GB GPU (Zen Image Edit, up to 4 references)",
+  "does": "edit",
+  "status": "untested",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "default": ""
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "image2": {
+      "type": "string",
+      "media": "image",
+      "description": "A second picture."
+    },
+    "image3": {
+      "type": "string",
+      "media": "image",
+      "description": "A third picture."
+    },
+    "image4": {
+      "type": "string",
+      "media": "image",
+      "description": "A fourth picture."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 30
+    },
+    "vae": {
+      "type": "string",
+      "description": "Sets vae_name on Load VAE (VAELoader).",
+      "default": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "required": [
+    "image",
+    "image2",
+    "image3",
+    "image4",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "90",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 16,
+    "diskGb": 8.6,
+    "models": [
+      {
+        "file": "qwen_image_2.1_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_int8_convrot.safetensors",
+        "sizeGb": 7.26
+      },
+      {
+        "file": "qwen_image_2.1_vae_bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors",
+        "sizeGb": 0.68
+      },
+      {
+        "file": "adapter_v12.safetensors",
+        "folder": "text_encoders",
+        "url": "https://github.com/recoilme/zen-image-edit-comfyui/releases/download/v2/adapter_v12.safetensors",
+        "sizeGb": 0.64
+      },
+      {
+        "file": "texture_fix_vae_for_qwen_image_2.1_bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/madebyollin/texture-fix-vae-for-qwen-image-2.1/resolve/9a10df811f183323e4e94d255c18add1924ce340/texture_fix_vae_for_qwen_image_2.1_bf16.safetensors",
+        "sizeGb": 0.68,
+        "optional": true
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "zen-image-edit-comfyui",
+        "repo": "https://github.com/recoilme/zen-image-edit-comfyui/tree/7a29e58c973b84798df926e3251727884fdacc2d"
+      }
+    ],
+    "autoDownloads": [
+      "Qwen3.5-0.8B (1.7 GB, Apache-2.0), the text encoder: Fuobe uses the pinned copy in models/text_encoders/qwen3.5_0.8b when it is there (hf download Qwen/Qwen3.5-0.8B --revision 2fc06364715b967f1860aea9cf38778875588b17 --local-dir models/text_encoders/qwen3.5_0.8b); otherwise the loader downloads it from Hugging Face on first run"
+    ]
+  },
+  "licence": "Qwen Research License Agreement (Qwen-Image 2.1): NON-COMMERCIAL, research and evaluation only; Zen Image Edit fusion adapter adapter_v12 (AiArtLab / recoilme, release v2 of zen-image-edit-comfyui, sha256 85578cd0): Qwen Research License; Qwen3.5-0.8B (Qwen @ 2fc06364): Apache-2.0; zen-image-edit-comfyui nodes @ 7a29e58c: Apache-2.0; Texture-Fix VAE (madebyollin @ 9a10df81, optional: Options → Decoder Clean): Qwen Research License (card: license_name qwen-research)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": false
+  },
+  "source": "hand-built (scripts/comfy/hand-built/qwen-image-21-edit-small.json)",
+  "notes": "The small-GPU edit, as zen-image-edit-comfyui's edit_api.json: ZenImage21TextEncode with the VAE linked (the DiT splices the references in as latents), resolution 1024 (references resized to about 1 MP on the 32 grid, the geometry adapter v12 was tuned at), image_1 the picture to change (the canvas follows it), image_2-4 optional references (left out when not given). Same sampler as qwen-image-21-t2i-small. English prompts only. Options → Decoder \"Clean\" sets vae to the Texture-Fix VAE (madebyollin, a finetuned Qwen-Image 2.1 decoder, Qwen Research License; optional file, which the GPU pre-flight asks for when Clean is picked).",
+  "bind": {
+    "prompt": [
+      [
+        "5",
+        "prompt"
+      ]
+    ],
+    "image": [
+      [
+        "10",
+        "image"
+      ]
+    ],
+    "image2": [
+      [
+        "11",
+        "image"
+      ]
+    ],
+    "image3": [
+      [
+        "12",
+        "image"
+      ]
+    ],
+    "image4": [
+      [
+        "13",
+        "image"
+      ]
+    ],
+    "seed": [
+      [
+        "6",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "6",
+        "steps"
+      ]
+    ],
+    "vae": [
+      [
+        "3",
+        "vae_name"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "90",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 30
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048
+  }
+}

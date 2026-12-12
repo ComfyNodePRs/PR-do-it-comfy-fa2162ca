@@ -1,0 +1,173 @@
+{
+  "id": "krea2-outpaint",
+  "title": "Krea 2 Expand: the canvas grown on black and filled by the Krea 2 inpaint-edit LoRA (Ostris edit nodes)",
+  "does": "outpaint",
+  "status": "untested",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "A small wooden boat sailing toward the island."
+      ]
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "padLeft": {
+      "type": "integer",
+      "description": "Pixels to add on the left.",
+      "default": 256
+    },
+    "padTop": {
+      "type": "integer",
+      "description": "Pixels to add on top.",
+      "default": 256
+    },
+    "padRight": {
+      "type": "integer",
+      "description": "Pixels to add on the right.",
+      "default": 256
+    },
+    "padBottom": {
+      "type": "integer",
+      "description": "Pixels to add on the bottom.",
+      "default": 256
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 8
+    }
+  },
+  "required": [
+    "image",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "29",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 20,
+    "diskGb": 19.1,
+    "models": [
+      {
+        "file": "krea2_turbo_fp8_scaled.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_turbo_fp8_scaled.safetensors",
+        "sizeGb": 13.14
+      },
+      {
+        "file": "qwen3vl_4b_fp8_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/text_encoders/qwen3vl_4b_fp8_scaled.safetensors",
+        "sizeGb": 5.24
+      },
+      {
+        "file": "qwen_image_vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "krea2_inpaint_edit.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/Cierpliwy/krea2-inpaint-edit/resolve/main/v1_512/krea2_inpaint_edit.safetensors",
+        "sizeGb": 0.46
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-Krea2-Ostris-Edit",
+        "repo": "https://github.com/ostris/ComfyUI-Krea2-Ostris-Edit"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "Krea 2 Community License (free under US$1M yearly revenue; enterprise terms above it); the inpaint-edit LoRA by Cierpliwy under the same licence; ComfyUI-Krea2-Ostris-Edit MIT",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": false
+  },
+  "source": "hand-built (scripts/comfy/hand-built/krea2-outpaint.json)",
+  "notes": "krea2-inpaint's edit stage on a bigger canvas, as in the add-on's outpaint_example: the photo on black grown by padLeft/padTop/padRight/padBottom px (ImagePadForOutpaint with feathering 0, then black over its mask: a hard edge like the example's SolidMask canvas), scaled to about 1 MP, then the same LoRA, patch (kv_cache on) and 8 euler_ancestral steps. Default pads 256 px a side (the example grows a 512 px picture by a quarter of its side on each). The prompt describes the whole scene. The v1 512 LoRA was trained without outpainting masks (v2 adds them, model card). Needs the ComfyUI-Krea2-Ostris-Edit nodes.",
+  "bind": {
+    "prompt": [
+      [
+        "20",
+        "prompt"
+      ]
+    ],
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "padLeft": [
+      [
+        "8",
+        "left"
+      ]
+    ],
+    "padTop": [
+      [
+        "8",
+        "top"
+      ]
+    ],
+    "padRight": [
+      [
+        "8",
+        "right"
+      ]
+    ],
+    "padBottom": [
+      [
+        "8",
+        "bottom"
+      ]
+    ],
+    "seed": [
+      [
+        "23",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "23",
+        "steps"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "29",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 8,
+    "padLeft": 256,
+    "padTop": 256,
+    "padRight": 256,
+    "padBottom": 256
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048,
+    "padMultiple": 8
+  }
+}

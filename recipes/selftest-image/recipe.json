@@ -1,0 +1,53 @@
+{
+  "id": "selftest-image",
+  "title": "Self-test: invert image",
+  "does": "edit",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    }
+  },
+  "required": [
+    "image"
+  ],
+  "outputs": [
+    {
+      "node": "3",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (Fuobe self-test, no model weights)",
+  "notes": "Runs on any ComfyUI (CPU is fine). Used by Settings → Run self-test and the e2e test. Validated by actually running it end to end through Fuobe on ComfyUI 0.41 (CPU).",
+  "bind": {
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "3",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {}
+}

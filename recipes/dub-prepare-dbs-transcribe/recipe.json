@@ -1,0 +1,180 @@
+{
+  "id": "dub-prepare-dbs-transcribe",
+  "title": "Separate the dialogue from the music and effects (DBS) and transcribe it with timestamps (Qwen3-ASR 1.7B)",
+  "does": "separate-audio",
+  "status": "ready",
+  "inputs": {
+    "audio": {
+      "type": "string",
+      "media": "audio",
+      "description": "The input sound."
+    },
+    "separationModel": {
+      "type": "string",
+      "description": "Sets model on DBS Loader (DBSLoader).",
+      "default": "DBS-BSRNN-DnR"
+    },
+    "sourceLanguage": {
+      "type": "string",
+      "description": "Sets language on AILab_Qwen3ASRSubtitle.",
+      "default": "auto"
+    },
+    "asrModel": {
+      "type": "string",
+      "description": "Sets model on AILab_Qwen3ASRSubtitle.",
+      "default": "Qwen/Qwen3-ASR-1.7B-hf"
+    },
+    "hints": {
+      "type": "string",
+      "description": "Sets hints on AILab_Qwen3ASRSubtitle.",
+      "default": ""
+    },
+    "maxChars": {
+      "type": "integer",
+      "description": "Sets max_chars on AILab_Qwen3ASRSubtitle.",
+      "default": 40
+    }
+  },
+  "required": [
+    "audio"
+  ],
+  "outputs": [
+    {
+      "node": "5",
+      "kind": "audio"
+    },
+    {
+      "node": "6",
+      "kind": "audio"
+    },
+    {
+      "node": "8",
+      "kind": "text",
+      "role": "cues"
+    },
+    {
+      "node": "9",
+      "kind": "text",
+      "role": "transcript"
+    },
+    {
+      "node": "10",
+      "kind": "text",
+      "role": "language"
+    }
+  ],
+  "needs": {
+    "vramGb": 8,
+    "diskGb": 0.0,
+    "models": [
+      {
+        "file": "DBS-BSRNN-DnR/model.safetensors",
+        "folder": "dbs",
+        "url": "https://huggingface.co/JusperLee/DBS-BSRNN-DnR/resolve/5af343f57f106fbb95efe8a60f1a3999eeb0aef8/model.safetensors",
+        "sizeGb": 0.02
+      },
+      {
+        "file": "DBS-BSRNN-DnR/config.json",
+        "folder": "dbs",
+        "url": "https://huggingface.co/JusperLee/DBS-BSRNN-DnR/resolve/5af343f57f106fbb95efe8a60f1a3999eeb0aef8/config.json",
+        "sizeGb": 0
+      },
+      {
+        "file": "DBS-TIGER-DnR/model.safetensors",
+        "folder": "dbs",
+        "url": "https://huggingface.co/JusperLee/DBS-TIGER-DnR/resolve/22da7d4cd3ea63f9365181008bff1c0d2ab6fb2b/model.safetensors",
+        "sizeGb": 0.004
+      },
+      {
+        "file": "DBS-TIGER-DnR/config.json",
+        "folder": "dbs",
+        "url": "https://huggingface.co/JusperLee/DBS-TIGER-DnR/resolve/22da7d4cd3ea63f9365181008bff1c0d2ab6fb2b/config.json",
+        "sizeGb": 0
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-DBS",
+        "repo": "https://github.com/hiroki-abe-58/ComfyUI-DBS/tree/f656e53434b5485c148a2866fbd6ddc6b6152ed6"
+      },
+      {
+        "name": "ComfyUI-QwenASR",
+        "repo": "https://github.com/1038lab/ComfyUI-QwenASR"
+      }
+    ],
+    "autoDownloads": [
+      "AILab_Qwen3ASRSubtitle downloads Qwen/Qwen3-ASR-1.7B-hf (4.08 GB; 0.6B: 1.56 GB) and Qwen/Qwen3-ForcedAligner-0.6B-hf (1.84 GB) into models/Qwen3-ASR on first run"
+    ]
+  },
+  "licence": "DBS weights Apache-2.0 (trained on DnR v2, CC BY 4.0); Qwen3-ASR / ForcedAligner Apache-2.0; ComfyUI-QwenASR GPL-3.0; ComfyUI-DBS MIT",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/dub-prepare-dbs-transcribe.json)",
+  "notes": "Dubbing step 1 with DBS: the voice split runs on a CPU (23 MB of weights) and the background keeps the music and the sound effects, singing included. Qwen3-ASR still needs the 8 GB listing on a GPU. audio = an audio file or a video (LoadAudio reads a video's soundtrack without decoding frames). DBSLoader model DBS-BSRNN-DnR (fast, the CPU default) or DBS-TIGER-DnR (best, the CUDA default); DBSSeparate in mono at the input's rate. Outputs in order: voice stem (speech), background stem = the original minus the speech (AudioMerge subtract: it keeps the stereo image), cue lines (\"start-end: text\", seconds), plain transcript, detected language (PreviewAny, folded into the text outputs' meta). Both stems are FLAC, so voice + background add up to the source. The provider splits a file with more than 2 channels with its background from music + effects (node 4 rewired to AudioMerge add): ComfyUI saves mono or stereo only. ASR runs on the separated speech.",
+  "bind": {
+    "audio": [
+      [
+        "1",
+        "audio"
+      ]
+    ],
+    "separationModel": [
+      [
+        "2",
+        "model"
+      ]
+    ],
+    "sourceLanguage": [
+      [
+        "7",
+        "language"
+      ]
+    ],
+    "asrModel": [
+      [
+        "7",
+        "model"
+      ]
+    ],
+    "hints": [
+      [
+        "7",
+        "hints"
+      ]
+    ],
+    "maxChars": [
+      [
+        "7",
+        "max_chars"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "5",
+        "filename_prefix"
+      ],
+      [
+        "6",
+        "filename_prefix"
+      ],
+      [
+        "8",
+        "filename_prefix"
+      ],
+      [
+        "9",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "maxChars": 40,
+    "separationModel": "DBS-BSRNN-DnR",
+    "sourceLanguage": "auto",
+    "asrModel": "Qwen/Qwen3-ASR-1.7B-hf"
+  },
+  "limits": {}
+}

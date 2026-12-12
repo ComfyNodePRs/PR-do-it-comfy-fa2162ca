@@ -1,0 +1,203 @@
+{
+  "id": "image-to-mesh-idol",
+  "title": "Image to a rough vertex-coloured 3D mesh (Idol splat -> core Extract Mesh from Splat, GLB, no textures) + an orbit video",
+  "does": "image-to-3d",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "cutout": {
+      "type": "boolean",
+      "description": "Sets switch on Switch: Mask Source (ComfySwitchNode).",
+      "default": true
+    },
+    "numGaussians": {
+      "type": "integer",
+      "description": "Sets num_gaussians on TripoSplat Decode (VAEDecodeTripoSplat).",
+      "default": 262144
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 50
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 4
+    },
+    "sampler": {
+      "type": "string",
+      "description": "Sets sampler_name on KSampler.",
+      "default": "euler"
+    },
+    "photoCrop": {
+      "type": "boolean",
+      "description": "Sets switch on Switch: Photo crop (ComfySwitchNode).",
+      "default": false
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "orbitFrames": {
+      "type": "integer",
+      "description": "Sets frames on Render Splat (RenderSplat).",
+      "default": 75
+    },
+    "meshResolution": {
+      "type": "integer",
+      "description": "Sets resolution on Extract Mesh from Splat (SplatToMesh).",
+      "default": 384
+    }
+  },
+  "required": [
+    "image"
+  ],
+  "outputs": [
+    {
+      "node": "51",
+      "kind": "model3d"
+    },
+    {
+      "node": "42",
+      "kind": "video",
+      "role": "turntable"
+    }
+  ],
+  "needs": {
+    "vramGb": 8,
+    "diskGb": 3.8,
+    "models": [
+      {
+        "file": "dino_v3_vit_h.safetensors",
+        "folder": "clip_vision",
+        "url": "https://huggingface.co/VAST-AI/TripoSplat/resolve/main/clip_vision/dino_v3_vit_h.safetensors",
+        "sizeGb": 1.68
+      },
+      {
+        "file": "flux2-vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors",
+        "sizeGb": 0.34
+      },
+      {
+        "file": "idol_decoder_fp16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/nynxz/Idol/resolve/c718f2b1b95b353edd07d17e845719fc10880a44/vae/idol_decoder_fp16.safetensors",
+        "sizeGb": 0.58
+      },
+      {
+        "file": "idol_fp16.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/nynxz/Idol/resolve/c718f2b1b95b353edd07d17e845719fc10880a44/diffusion_models/idol_fp16.safetensors",
+        "sizeGb": 0.74
+      },
+      {
+        "file": "birefnet.safetensors",
+        "folder": "background_removal",
+        "url": "https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors",
+        "sizeGb": 0.44
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (speridlabs/idol weights; the ComfyUI files are nynxz/Idol's conversion, Apache-2.0); Idol is VAST-AI-Research's TripoSplat architecture (MIT, code and weights); the dino_v3_vit_h image encoder is under the DINOv3 License (royalty-free, commercial use allowed, trade-control limits; the app must show a \"Built with DINOv3\" notice); FLUX.2 VAE Apache-2.0; BiRefNet MIT",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/image-to-mesh-idol.json)",
+  "notes": "Idol 3D quick mesh: image-to-splat-idol (same node ids, Best settings: 50 Euler steps, cfg 4, 262,144 Gaussians; photoCrop the looser photo crop) with the splat file replaced by core SplatToMesh 93 (\"Extract Mesh from Splat\", comfy_extras/nodes_gaussian_splat.py): a density grid of meshResolution along the longest axis (384 by default, 64-768 in steps of 16; memory and time grow with its cube), kernel 5, no smoothing, level 0.4, components under 500 vertices dropped, and Gaussians under min_opacity 0.02 ignored, which leaves out the near-transparent haze. SaveGLB 51 writes one self-contained binary GLB (the model output, no role): vertex colours (COLOR_0) under an unlit material (KHR_materials_unlit), no UVs, no textures, no PBR. The 75-frame orbit video (role turntable) is the splat's, thresholded at 0.05; after the job the Fuobe server finishes the GLB like every image-to-3D route (web GLB, pivot at the bottom) and, when Chromium and ffmpeg are there, replaces that video with a turntable of the mesh itself. Mesh quality from Idol splats is unmeasured: a rough mesh to rig or to refine, not a finished asset. Same weights as image-to-splat-idol (1.32 GB of Idol files plus the shared 2.46 GB). VRAM: vendor peak 7.2 GB in the SDK for the splat; SplatToMesh's own peak at 384 unmeasured.",
+  "bind": {
+    "image": [
+      [
+        "99",
+        "image"
+      ]
+    ],
+    "cutout": [
+      [
+        "88:35",
+        "switch"
+      ]
+    ],
+    "numGaussians": [
+      [
+        "88:55",
+        "num_gaussians"
+      ]
+    ],
+    "steps": [
+      [
+        "88:6",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "88:6",
+        "cfg"
+      ]
+    ],
+    "sampler": [
+      [
+        "88:6",
+        "sampler_name"
+      ]
+    ],
+    "photoCrop": [
+      [
+        "88:104",
+        "switch"
+      ]
+    ],
+    "seed": [
+      [
+        "88:6",
+        "seed"
+      ],
+      [
+        "88:55",
+        "seed"
+      ]
+    ],
+    "orbitFrames": [
+      [
+        "75",
+        "frames"
+      ]
+    ],
+    "meshResolution": [
+      [
+        "93",
+        "resolution"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "51",
+        "filename_prefix"
+      ],
+      [
+        "42",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 50,
+    "cfg": 4,
+    "numGaussians": 262144,
+    "orbitFrames": 75,
+    "cutout": true,
+    "photoCrop": false
+  },
+  "limits": {}
+}

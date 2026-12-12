@@ -1,0 +1,264 @@
+{
+  "id": "video-reframe-wan22-fun-vace",
+  "title": "Wan 2.2 Fun VACE Video Reframe / Outpaint",
+  "does": "reframe",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "The same scene continues naturally beyond the frame edges, with the same light, perspective and motion."
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走"
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1136,
+      "maximum": 1280,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 640,
+      "maximum": 1280,
+      "multipleOf": 16
+    },
+    "frames": {
+      "type": "integer",
+      "description": "Number of frames. Prefer duration (seconds).",
+      "default": 81,
+      "maximum": 121
+    },
+    "fps": {
+      "type": "integer",
+      "description": "Frames per second.",
+      "default": 16
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 4
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 1
+    },
+    "shift": {
+      "type": "integer",
+      "description": "Sampling shift (flow models).",
+      "default": 5
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    },
+    "duration": {
+      "type": "number",
+      "description": "Length in seconds. Sets frames for you.",
+      "exclusiveMinimum": 0
+    }
+  },
+  "required": [
+    "prompt",
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "24",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 44.2,
+    "models": [
+      {
+        "file": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "sizeGb": 6.74
+      },
+      {
+        "file": "wan_2.1_vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "wan2.2_fun_vace_high_noise_14B_fp8_scaled.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_fun_vace_high_noise_14B_fp8_scaled.safetensors",
+        "sizeGb": 17.35
+      },
+      {
+        "file": "wan2.2_fun_vace_low_noise_14B_fp8_scaled.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_fun_vace_low_noise_14B_fp8_scaled.safetensors",
+        "sizeGb": 17.35
+      },
+      {
+        "file": "wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/loras/wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors",
+        "sizeGb": 1.23
+      },
+      {
+        "file": "wan2.2_t2v_lightx2v_4steps_lora_v1.1_low_noise.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/loras/wan2.2_t2v_lightx2v_4steps_lora_v1.1_low_noise.safetensors",
+        "sizeGb": 1.23
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-KJNodes",
+        "repo": "https://github.com/kijai/ComfyUI-KJNodes"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (Wan 2.2 Fun VACE, Wan 2.2 lightx2v LoRAs)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-reframe-wan22-fun-vace.json)",
+  "notes": "Changes the aspect ratio of a clip and fills the new area. width/height = TARGET size (from aspectRatio); KJNodes ImageResizeKJv2 (keep_proportion=pad, center, divisible_by 16) fits the source inside it, pads with 0.5 gray and outputs mask 1 on the padding, 0 on the source (per frame) -> WanVaceToVideo control_video/control_masks (pattern of template video_wan_vace_outpainting, re-targeted to Wan 2.2 Fun VACE). frames must be <= the source frame count (4n+1): WanVaceToVideo trims the control video to frames, and pads a shorter one with gray + mask 1 (= invents frames). Only call it when the aspect ratio actually changes (no padding -> ImageResizeKJv2 returns a 64x64 placeholder mask and the whole clip would be regenerated). Clips longer than ~5-7 s: run windows and reuse the previous window's last frames (see video-extend). Source audio is dropped. 4 steps split 2/2, cfg 1, shift 5.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "prompt": [
+      [
+        "9",
+        "text"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "10",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "3",
+        "width"
+      ],
+      [
+        "12",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "3",
+        "height"
+      ],
+      [
+        "12",
+        "height"
+      ]
+    ],
+    "frames": [
+      [
+        "12",
+        "length"
+      ]
+    ],
+    "fps": [
+      [
+        "23",
+        "fps"
+      ]
+    ],
+    "seed": [
+      [
+        "19",
+        "noise_seed"
+      ],
+      [
+        "20",
+        "noise_seed"
+      ]
+    ],
+    "steps": [
+      [
+        "19",
+        "steps"
+      ],
+      [
+        "20",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "19",
+        "cfg"
+      ],
+      [
+        "20",
+        "cfg"
+      ]
+    ],
+    "shift": [
+      [
+        "17",
+        "shift"
+      ],
+      [
+        "18",
+        "shift"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "24",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1136,
+    "height": 640,
+    "frames": 81,
+    "fps": 16,
+    "steps": 4,
+    "cfg": 1,
+    "shift": 5,
+    "frameStep": 4
+  },
+  "limits": {
+    "maxWidth": 1280,
+    "maxHeight": 1280,
+    "maxFrames": 121,
+    "dimensionMultiple": 16
+  }
+}

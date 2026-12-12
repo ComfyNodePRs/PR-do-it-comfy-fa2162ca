@@ -1,0 +1,255 @@
+{
+  "id": "mixed-media-zimage-frames",
+  "title": "Mixed Media: per-frame stylisation at 4-24 fps (Z-Image Turbo img2img + Fun Union ControlNet canny)",
+  "does": "v2v",
+  "status": "needs-glue",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "fps": {
+      "type": "string",
+      "media": "video",
+      "description": "Frames per second."
+    },
+    "frames": {
+      "type": "string",
+      "media": "video",
+      "description": "Number of frames. Prefer duration (seconds).",
+      "maximum": 240
+    },
+    "startFrame": {
+      "type": "string",
+      "media": "video",
+      "description": "Sets skip_first_frames on VHS_LoadVideo (VHS_LoadVideoFFmpeg)."
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 768,
+      "maximum": 1536,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1344,
+      "maximum": 1536,
+      "multipleOf": 16
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "hand-drawn textured pencil sketch, cross-hatching, paper grain, mixed media collage"
+      ]
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 8
+    },
+    "denoise": {
+      "type": "number",
+      "description": "How much to change the input (0 keeps it, 1 redraws it).",
+      "default": 0.7
+    },
+    "controlStrength": {
+      "type": "number",
+      "description": "Sets strength on QwenImageDiffsynthControlnet.",
+      "default": 0.8
+    },
+    "framesPerBatch": {
+      "type": "integer",
+      "description": "Sets frames_per_batch on VHS_BatchManager.",
+      "default": 8
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    },
+    "duration": {
+      "type": "number",
+      "description": "Length in seconds. Sets frames for you.",
+      "exclusiveMinimum": 0
+    }
+  },
+  "required": [
+    "fps",
+    "frames",
+    "prompt",
+    "startFrame",
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "22",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 16,
+    "diskGb": 23.8,
+    "models": [
+      {
+        "file": "z_image_turbo_bf16.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_bf16.safetensors",
+        "sizeGb": 12.31
+      },
+      {
+        "file": "qwen_3_4b.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors",
+        "sizeGb": 8.04
+      },
+      {
+        "file": "ae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors",
+        "sizeGb": 0.34
+      },
+      {
+        "file": "Z-Image-Turbo-Fun-Controlnet-Union.safetensors",
+        "folder": "model_patches",
+        "url": "https://huggingface.co/alibaba-pai/Z-Image-Turbo-Fun-Controlnet-Union/resolve/main/Z-Image-Turbo-Fun-Controlnet-Union.safetensors",
+        "sizeGb": 3.1
+      },
+      {
+        "file": "z_image_turbo_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_int8_convrot.safetensors",
+        "sizeGb": 6.2,
+        "optional": true
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (Z-Image Turbo, Z-Image-Turbo-Fun-Controlnet-Union)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/mixed-media-zimage-frames.json)",
+  "notes": "The parity studio's Mixed Media: frames sampled at 4/8/10/12/24 fps (force_rate), each frame restyled with the preset prompt, re-assembled at the same fps with the source audio. VHS_BatchManager re-queues the prompt every framesPerBatch frames so VRAM stays flat: the provider follows the re-queued prompts (same filename prefix) and collects the final video. Fixed batch noise = less flicker. denoise 0.55-0.8 trades fidelity for style; canny keeps outlines.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "video"
+      ]
+    ],
+    "fps": [
+      [
+        "1",
+        "force_rate"
+      ],
+      [
+        "22",
+        "frame_rate"
+      ]
+    ],
+    "frames": [
+      [
+        "1",
+        "frame_load_cap"
+      ]
+    ],
+    "startFrame": [
+      [
+        "1",
+        "skip_first_frames"
+      ]
+    ],
+    "width": [
+      [
+        "3",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "3",
+        "height"
+      ]
+    ],
+    "prompt": [
+      [
+        "16",
+        "text"
+      ]
+    ],
+    "seed": [
+      [
+        "20",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "20",
+        "steps"
+      ]
+    ],
+    "denoise": [
+      [
+        "20",
+        "denoise"
+      ]
+    ],
+    "controlStrength": [
+      [
+        "14",
+        "strength"
+      ]
+    ],
+    "framesPerBatch": [
+      [
+        "2",
+        "frames_per_batch"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "22",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 768,
+    "height": 1344,
+    "frames": 80,
+    "fps": 8,
+    "steps": 8,
+    "denoise": 0.7,
+    "startFrame": 0,
+    "controlStrength": 0.8,
+    "framesPerBatch": 8,
+    "frameStep": 1
+  },
+  "limits": {
+    "maxWidth": 1536,
+    "maxHeight": 1536,
+    "dimensionMultiple": 16,
+    "maxFrames": 240
+  }
+}

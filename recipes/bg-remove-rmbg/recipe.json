@@ -1,0 +1,63 @@
+{
+  "id": "bg-remove-rmbg",
+  "title": "Remove Background (ComfyUI-RMBG, BEN2)",
+  "does": "bg-remove",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    }
+  },
+  "required": [
+    "image"
+  ],
+  "outputs": [
+    {
+      "node": "3",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 4,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-RMBG",
+        "repo": "https://github.com/1038lab/ComfyUI-RMBG"
+      }
+    ],
+    "autoDownloads": [
+      "ComfyUI-RMBG downloads the selected model (BEN2 -> models/RMBG/BEN2) from Hugging Face on first run"
+    ]
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/bg-remove-rmbg.json)",
+  "notes": "Custom pack alternative to bg-remove-birefnet. Model choices on node 2: RMBG-2.0 (best, but CC BY-NC 4.0 non-commercial), INSPYRENET, BEN, BEN2 (default). Output RGBA PNG.",
+  "bind": {
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "3",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {
+    "maxWidth": 4096,
+    "maxHeight": 4096
+  }
+}

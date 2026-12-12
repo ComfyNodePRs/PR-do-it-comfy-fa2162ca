@@ -1,0 +1,177 @@
+{
+  "id": "krea2-edit-general",
+  "title": "Krea 2 Edit: Krea 2 Turbo + the General Edit V2 LoRA, instruction edits with an optional second photo",
+  "does": "edit",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "Change her outfit to a red raincoat."
+      ]
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "image2": {
+      "type": "string",
+      "media": "image",
+      "description": "A second picture."
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 2048,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 2048,
+      "multipleOf": 16
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 8
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "image",
+    "image2",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "29",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 20,
+    "diskGb": 20.5,
+    "models": [
+      {
+        "file": "krea2_turbo_fp8_scaled.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_turbo_fp8_scaled.safetensors",
+        "sizeGb": 13.14
+      },
+      {
+        "file": "qwen3vl_4b_fp8_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/text_encoders/qwen3vl_4b_fp8_scaled.safetensors",
+        "sizeGb": 5.24
+      },
+      {
+        "file": "qwen_image_vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "krea2_general_edit_v2.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/conradlocke/krea2-identity-edit/resolve/main/krea2_general_edit_v2.safetensors",
+        "sizeGb": 1.83
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "comfyui-krea2edit",
+        "repo": "https://github.com/lbouaraba/comfyui-krea2edit"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "Krea 2 Community License (free under US$1M yearly revenue; enterprise terms above it); the Krea 2 General Edit V2 LoRA is NON-COMMERCIAL (commercial use needs a licence from its author)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/krea2-edit-general.json)",
+  "notes": "The comfyui-krea2edit pack's \"Krea2 Image Edit\" graph with the pack's V2 LoRA krea2_general_edit_v2 at 1.0 → Krea2EditModelPatch (the photo VAE-encoded as source_latent, the pixel path vae + source_image, target_latent = the KSampler's latent, fit_mode fit, ref_boost 4, ref_boost_a 1, both references aligned) → Krea2EditGroundedEncode with the instruction (grounding_px 768) as the positive and an empty one on the same photo as the negative; EmptySD3LatentImage; KSampler 8 steps (the V2 card; the v1.2 graph used 10), cfg 1, euler, simple. image2 is the person for \"put this person in the scene\" (a group the pack's graph ships bypassed): its loader goes when no second photo is given. The output follows image 1 (\"auto\") or the shape asked for; 1 MP is the sweet spot. Removals need the Raw model at cfg 3 (pack README): Turbo at cfg 1 tends to re-render the subject.",
+  "bind": {
+    "prompt": [
+      [
+        "84",
+        "prompt"
+      ]
+    ],
+    "image": [
+      [
+        "72",
+        "image"
+      ]
+    ],
+    "image2": [
+      [
+        "90",
+        "image"
+      ]
+    ],
+    "width": [
+      [
+        "82",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "82",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "53",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "53",
+        "steps"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "29",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 8
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048,
+    "dimensionMultiple": 16
+  },
+  "sizes": {
+    "minSide": 1024,
+    "maxSide": 2048
+  }
+}

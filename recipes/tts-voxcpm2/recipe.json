@@ -1,0 +1,98 @@
+{
+  "id": "tts-voxcpm2",
+  "title": "VoxCPM2 TTS with voice design (48 kHz, 30 languages)",
+  "does": "voice-design",
+  "status": "untested",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "Hello! This is the voice you described, saying its first line."
+      ]
+    },
+    "voiceDescription": {
+      "type": "string",
+      "description": "Sets voice_description on VoxCPM2 TTS (voice design) (VoxCPM2_TTS).",
+      "default": "A warm, gravelly male narrator in his sixties, unhurried."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "device": {
+      "type": "string",
+      "description": "Sets device on VoxCPM2 TTS (voice design) (VoxCPM2_TTS).",
+      "default": "cuda"
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "2",
+      "kind": "audio"
+    }
+  ],
+  "needs": {
+    "vramGb": 8,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-VoxCPM2",
+        "repo": "https://github.com/Saganaki22/ComfyUI-VoxCPM2/tree/0e52a6cd006769e030d0e1ae907ffebbbfac4f5f"
+      }
+    ],
+    "autoDownloads": [
+      "ComfyUI-VoxCPM2 downloads openbmb/VoxCPM2 (whole repository; 32279effe8c19989596f05d353d1447f51d9e915 when this was written: model.safetensors 4.58 GB, audiovae.pth 0.38 GB) into models/tts/VoxCPM/VoxCPM2 on first run"
+    ]
+  },
+  "licence": "VoxCPM2 weights Apache-2.0 (OpenBMB); ComfyUI-VoxCPM2 code Apache-2.0",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": false
+  },
+  "source": "hand-built (scripts/comfy/hand-built/tts-voxcpm2.json)",
+  "notes": "VoxCPM2_TTS(voice_description = the voice in words, wrapped in parentheses before the text by the node; text = the line; model VoxCPM2, lora None, cfg 2.0, 10 timesteps, max_tokens 4096, normalize_text true, dtype auto, device cuda). device is a combo of what the GPU has (cuda, mps, cpu): bound to the server's first torch device (/system_stats), cuda when it can't say. 48 kHz output, 30 languages. The pack also trains LoRAs (VoxCPM_LoraTrainer) and loads them (lora_name): not wired yet. Install the pack with its requirements.txt (voxcpm, funasr, modelscope).",
+  "bind": {
+    "prompt": [
+      [
+        "1",
+        "text"
+      ]
+    ],
+    "voiceDescription": [
+      [
+        "1",
+        "voice_description"
+      ]
+    ],
+    "seed": [
+      [
+        "1",
+        "seed"
+      ]
+    ],
+    "device": [
+      [
+        "1",
+        "device"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "2",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {
+    "maxDurationSec": 300
+  },
+  "validationError": "HTTP 400: missing_node_type: Node 'VoxCPM2 TTS (voice design)' not found. The custom node may not be installed. (Node ID '#1')"
+}

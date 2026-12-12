@@ -1,0 +1,206 @@
+{
+  "id": "wan22-s2v-14b",
+  "title": "Wan 2.2 S2V 14B Talking Video (image + audio)",
+  "does": "lipsync",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "A person is talking to the camera."
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走"
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "audio": {
+      "type": "string",
+      "media": "audio",
+      "description": "The input sound."
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 640,
+      "maximum": 1024,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 640,
+      "maximum": 1024,
+      "multipleOf": 16
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 4
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 1
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "audio",
+    "image",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "113",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 25.2,
+    "models": [
+      {
+        "file": "wan2.2_s2v_14B_fp8_scaled.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_s2v_14B_fp8_scaled.safetensors",
+        "sizeGb": 16.39
+      },
+      {
+        "file": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "sizeGb": 6.74
+      },
+      {
+        "file": "wan_2.1_vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "wav2vec2_large_english_fp16.safetensors",
+        "folder": "audio_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/audio_encoders/wav2vec2_large_english_fp16.safetensors",
+        "sizeGb": 0.63
+      },
+      {
+        "file": "wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/loras/wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors",
+        "sizeGb": 1.23
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template video_wan2_2_14B_s2v from comfyui-workflow-templates 0.11.86",
+  "notes": "Audio-driven speaking/singing video with body motion. Fixed length: 1 base chunk + 2 extend subgraphs of 77 frames @16 fps (~14 s); shorter audio is padded, longer audio is cut. Output muxes the input audio. Uses the lightx2v 4-step LoRA by default (steps 4, cfg 1; without it use 20 / 6.0).",
+  "bind": {
+    "prompt": [
+      [
+        "6",
+        "text"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "7",
+        "text"
+      ]
+    ],
+    "image": [
+      [
+        "52",
+        "image"
+      ]
+    ],
+    "audio": [
+      [
+        "58",
+        "audio"
+      ]
+    ],
+    "width": [
+      [
+        "93",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "93",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "3",
+        "seed"
+      ],
+      [
+        "79:77",
+        "seed"
+      ],
+      [
+        "85:183",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "103",
+        "value"
+      ]
+    ],
+    "cfg": [
+      [
+        "105",
+        "value"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "113",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 640,
+    "height": 640,
+    "steps": 4,
+    "cfg": 1
+  },
+  "limits": {
+    "maxWidth": 1024,
+    "maxHeight": 1024,
+    "dimensionMultiple": 16,
+    "maxDurationSec": 14
+  }
+}

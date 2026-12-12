@@ -1,0 +1,94 @@
+{
+  "id": "upscale-video-seedvr2",
+  "title": "Video Upscale / Restore (SeedVR2 3B int8)",
+  "does": "upscale-video",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "scale": {
+      "type": "integer",
+      "description": "Scale factor.",
+      "default": 2
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "76",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 16,
+    "diskGb": 4.0,
+    "models": [
+      {
+        "file": "seedvr2_ema_vae_fp16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/vae/seedvr2_ema_vae_fp16.safetensors",
+        "sizeGb": 0.5
+      },
+      {
+        "file": "seedvr2_3b_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/diffusion_models/seedvr2_3b_int8_convrot.safetensors",
+        "sizeGb": 3.46
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template utility_seedvr2_3b_int8_upscale_video from comfyui-workflow-templates 0.11.86",
+  "notes": "Native SeedVR2 (one-step diffusion restoration, temporally consistent). scale = output multiplier (template 2). Keeps source fps + audio. Temporal latent chunking is off (template default); long or 1080p+ clips need more VRAM.",
+  "bind": {
+    "video": [
+      [
+        "73",
+        "file"
+      ]
+    ],
+    "scale": [
+      [
+        "66:57",
+        "resize_type.multiplier"
+      ]
+    ],
+    "seed": [
+      [
+        "66:54",
+        "seed"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "76",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "scale": 2
+  },
+  "limits": {
+    "maxWidth": 3840,
+    "maxHeight": 3840,
+    "maxDurationSec": 20
+  }
+}

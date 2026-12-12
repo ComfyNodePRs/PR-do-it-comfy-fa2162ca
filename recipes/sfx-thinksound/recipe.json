@@ -1,0 +1,141 @@
+{
+  "id": "sfx-thinksound",
+  "title": "Sound effects: ThinkSound light, text to audio with a sound description (isolated worker)",
+  "does": "sfx",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "glass shattering on a tiled floor"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "description": "Sets cot_description on ThinkSoundSampler.",
+      "default": "A single wine glass slips and shatters on hard tiles: a sharp crack, then a spray of small glass fragments skittering, short tail of room reverb."
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Length in seconds.",
+      "default": 8
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 24
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 5
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "4",
+      "kind": "audio"
+    }
+  ],
+  "needs": {
+    "vramGb": 12,
+    "diskGb": 9.2,
+    "models": [
+      {
+        "file": "thinksound_light.ckpt",
+        "folder": "thinksound",
+        "url": "https://huggingface.co/FunAudioLLM/ThinkSound/resolve/main/thinksound_light.ckpt",
+        "sizeGb": 5.73
+      },
+      {
+        "file": "vae.ckpt",
+        "folder": "thinksound",
+        "url": "https://huggingface.co/FunAudioLLM/ThinkSound/resolve/main/vae.ckpt",
+        "sizeGb": 2.52
+      },
+      {
+        "file": "synchformer_state_dict.pth",
+        "folder": "thinksound",
+        "url": "https://huggingface.co/FunAudioLLM/ThinkSound/resolve/main/synchformer_state_dict.pth",
+        "sizeGb": 0.95
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-ThinkSound_Wrapper",
+        "repo": "https://github.com/ShmuelRonen/ComfyUI-ThinkSound_Wrapper"
+      }
+    ],
+    "autoDownloads": [
+      "ThinkSoundFeatureUtilsLoader fetches google/t5-v1_1-xl and facebook/metaclip-h14 into the Hugging Face cache on first run"
+    ]
+  },
+  "licence": "Apache-2.0 (ThinkSound weights, FunAudioLLM); wrapper code has no LICENSE file",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/sfx-thinksound.json)",
+  "notes": "The only permissive SFX model found. prompt = short caption, description = the chain-of-thought sound description ThinkSound was trained with (the provider uses the prompt when none is given). Max 30 s. ISOLATED WORKER: the wrapper is stale and its requirements pin old versions that would downgrade the shared venv; run it on a separate ComfyUI (scripts/comfy/README.md).",
+  "bind": {
+    "prompt": [
+      [
+        "3",
+        "caption"
+      ]
+    ],
+    "description": [
+      [
+        "3",
+        "cot_description"
+      ]
+    ],
+    "duration": [
+      [
+        "3",
+        "duration"
+      ]
+    ],
+    "seed": [
+      [
+        "3",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "3",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "3",
+        "cfg_scale"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "4",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 24,
+    "cfg": 5,
+    "duration": 8
+  },
+  "limits": {},
+  "worker": "isolated"
+}

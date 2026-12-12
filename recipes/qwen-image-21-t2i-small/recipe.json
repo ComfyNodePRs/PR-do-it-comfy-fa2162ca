@@ -1,0 +1,255 @@
+{
+  "id": "qwen-image-21-t2i-small",
+  "title": "Qwen-Image 2.1 Text to Image on a 16 GB GPU (Zen Image Edit: Qwen3.5-0.8B encoder + fusion adapter)",
+  "does": "t2i",
+  "status": "untested",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "default": ""
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 2752,
+      "multipleOf": 32
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 2752,
+      "multipleOf": 32
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 30
+    },
+    "vae": {
+      "type": "string",
+      "description": "Sets vae_name on Load VAE (VAELoader).",
+      "default": "qwen_image_2.1_vae_bf16.safetensors"
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "90",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 16,
+    "diskGb": 8.6,
+    "models": [
+      {
+        "file": "qwen_image_2.1_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_int8_convrot.safetensors",
+        "sizeGb": 7.26
+      },
+      {
+        "file": "qwen_image_2.1_vae_bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors",
+        "sizeGb": 0.68
+      },
+      {
+        "file": "adapter_v12.safetensors",
+        "folder": "text_encoders",
+        "url": "https://github.com/recoilme/zen-image-edit-comfyui/releases/download/v2/adapter_v12.safetensors",
+        "sizeGb": 0.64
+      },
+      {
+        "file": "texture_fix_vae_for_qwen_image_2.1_bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/madebyollin/texture-fix-vae-for-qwen-image-2.1/resolve/9a10df811f183323e4e94d255c18add1924ce340/texture_fix_vae_for_qwen_image_2.1_bf16.safetensors",
+        "sizeGb": 0.68,
+        "optional": true
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "zen-image-edit-comfyui",
+        "repo": "https://github.com/recoilme/zen-image-edit-comfyui/tree/7a29e58c973b84798df926e3251727884fdacc2d"
+      }
+    ],
+    "autoDownloads": [
+      "Qwen3.5-0.8B (1.7 GB, Apache-2.0), the text encoder: Fuobe uses the pinned copy in models/text_encoders/qwen3.5_0.8b when it is there (hf download Qwen/Qwen3.5-0.8B --revision 2fc06364715b967f1860aea9cf38778875588b17 --local-dir models/text_encoders/qwen3.5_0.8b); otherwise the loader downloads it from Hugging Face on first run"
+    ]
+  },
+  "licence": "Qwen Research License Agreement (Qwen-Image 2.1): NON-COMMERCIAL, research and evaluation only; Zen Image Edit fusion adapter adapter_v12 (AiArtLab / recoilme, release v2 of zen-image-edit-comfyui, sha256 85578cd0): Qwen Research License; Qwen3.5-0.8B (Qwen @ 2fc06364): Apache-2.0; zen-image-edit-comfyui nodes @ 7a29e58c: Apache-2.0; Texture-Fix VAE (madebyollin @ 9a10df81, optional: Options → Decoder Clean): Qwen Research License (card: license_name qwen-research)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": false
+  },
+  "source": "hand-built (scripts/comfy/hand-built/qwen-image-21-t2i-small.json)",
+  "notes": "The small-GPU route (Options → GPU \"Small\", or Auto on a card under 20 GB when this route is ready there): recoilme/zen-image-edit-comfyui @ 7a29e58c (release v2) as its example graph t2i_api.json, ZenImage21AdapterLoader (adapter_file: adapter_v12.safetensors, a required file in models/text_encoders whose full path Fuobe binds from GET /experiment/models, else models/text_encoders/adapter_v12.safetensors from ComfyUI's folder; text_encoder: the pinned Qwen3.5-0.8B folder models/text_encoders/qwen3.5_0.8b when the server has it, else Qwen/Qwen3.5-0.8B by id; bf16) -> ZenImage21TextEncode (resolution 1024; width / height the canvas) in place of the 17.5 GB Qwen3-VL 8B, the stock Qwen-Image 2.1 DiT (here the int8 file, 7.3 GB, where the example loads bf16) -> ModelSamplingAuraFlow shift 5 (the model author's static shift) -> KSampler 30 steps, cfg 1, euler, simple. Conditioning cosine 0.95 (text) against the native encoder (AiArtLab/zen-image-edit @ 3d571755). English prompts only; numerals on signs can come out wrong. About 17.5 GB resident at 1024 px with the bf16 DiT (card): the int8 DiT is what brings it to 16 GB (the example graphs load bf16). Needs transformers >= 5.17. Options → Decoder \"Clean\" sets vae to the Texture-Fix VAE (madebyollin, a finetuned Qwen-Image 2.1 decoder, Qwen Research License; optional file, which the GPU pre-flight asks for when Clean is picked).",
+  "bind": {
+    "prompt": [
+      [
+        "5",
+        "prompt"
+      ]
+    ],
+    "width": [
+      [
+        "5",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "5",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "6",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "6",
+        "steps"
+      ]
+    ],
+    "vae": [
+      [
+        "3",
+        "vae_name"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "90",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 30
+  },
+  "limits": {
+    "maxWidth": 2752,
+    "maxHeight": 2752,
+    "dimensionMultiple": 32
+  },
+  "sizes": {
+    "tiers": {
+      "1K": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1152,
+          864
+        ],
+        [
+          864,
+          1152
+        ],
+        [
+          1248,
+          832
+        ],
+        [
+          832,
+          1248
+        ],
+        [
+          1376,
+          768
+        ],
+        [
+          768,
+          1376
+        ]
+      ],
+      "1.5K": [
+        [
+          1536,
+          1536
+        ],
+        [
+          1760,
+          1312
+        ],
+        [
+          1312,
+          1760
+        ],
+        [
+          1856,
+          1248
+        ],
+        [
+          1248,
+          1856
+        ],
+        [
+          2048,
+          1152
+        ],
+        [
+          1152,
+          2048
+        ]
+      ],
+      "2K": [
+        [
+          2048,
+          2048
+        ],
+        [
+          2400,
+          1792
+        ],
+        [
+          1792,
+          2400
+        ],
+        [
+          2528,
+          1696
+        ],
+        [
+          1696,
+          2528
+        ],
+        [
+          2752,
+          1536
+        ],
+        [
+          1536,
+          2752
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "id": "sfx-stable-audio-3-small",
+  "title": "Sound effects: Stable Audio 3.0 Small SFX (native, 8 steps)",
+  "does": "sfx",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "Heavy wooden door creaks open slowly, then slams shut in a stone hallway, reverb"
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": ""
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Length in seconds.",
+      "default": 10
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 8
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 1
+    },
+    "checkpoint": {
+      "type": "string",
+      "description": "Sets ckpt_name on Load Checkpoint (CheckpointLoaderSimple).",
+      "default": "stable_audio_3_small_sfx.safetensors"
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "57",
+      "kind": "audio"
+    }
+  ],
+  "needs": {
+    "vramGb": 6,
+    "diskGb": 3.5,
+    "models": [
+      {
+        "file": "stable_audio_3_small_sfx.safetensors",
+        "folder": "checkpoints",
+        "url": "https://huggingface.co/Comfy-Org/stable-audio-3/resolve/main/checkpoints/stable_audio_3_small_sfx.safetensors",
+        "sizeGb": 2.27
+      },
+      {
+        "file": "t5gemma_b_b_ul2.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/stable-audio-3/resolve/main/text_encoders/t5gemma_b_b_ul2.safetensors",
+        "sizeGb": 1.19
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Stability AI Community License (free below US$1M annual revenue)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/sfx-stable-audio-3-small.json)",
+  "notes": "Template audio_stable_audio_3_medium with the Qwen3.5 prompt-expansion branch removed and the checkpoint switched to small_sfx (Fuobe enhances prompts itself). Distilled: lcm, 8 steps, cfg 1. checkpoint can be stable_audio_3_medium.safetensors (9.2 GB, music + SFX, longer) with the same graph. Stereo, duration in seconds (2-20 s for SFX).",
+  "bind": {
+    "prompt": [
+      [
+        "52:31",
+        "value"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "52:7",
+        "text"
+      ]
+    ],
+    "duration": [
+      [
+        "52:36",
+        "value"
+      ]
+    ],
+    "seed": [
+      [
+        "52:3",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "52:3",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "52:3",
+        "cfg"
+      ]
+    ],
+    "checkpoint": [
+      [
+        "52:25",
+        "ckpt_name"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "57",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 8,
+    "cfg": 1,
+    "duration": 10,
+    "checkpoint": "stable_audio_3_small_sfx.safetensors"
+  },
+  "limits": {}
+}

@@ -1,0 +1,156 @@
+{
+  "id": "v2a-mmaudio",
+  "title": "Video to Audio / Foley (MMAudio)",
+  "does": "v2a",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "default": ""
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": ""
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 25
+    },
+    "cfg": {
+      "type": "number",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 4.5
+    }
+  },
+  "required": [
+    "prompt",
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "97",
+      "kind": "video"
+    },
+    {
+      "node": "1701",
+      "kind": "audio"
+    }
+  ],
+  "needs": {
+    "vramGb": 8,
+    "diskGb": 5.1,
+    "models": [
+      {
+        "file": "mmaudio_large_44k_v2_fp16.safetensors",
+        "folder": "mmaudio",
+        "url": "https://huggingface.co/Kijai/MMAudio_safetensors/resolve/main/mmaudio_large_44k_v2_fp16.safetensors",
+        "sizeGb": 2.06
+      },
+      {
+        "file": "mmaudio_vae_44k_fp16.safetensors",
+        "folder": "mmaudio",
+        "url": "https://huggingface.co/Kijai/MMAudio_safetensors/resolve/main/mmaudio_vae_44k_fp16.safetensors",
+        "sizeGb": 0.61
+      },
+      {
+        "file": "mmaudio_synchformer_fp16.safetensors",
+        "folder": "mmaudio",
+        "url": "https://huggingface.co/Kijai/MMAudio_safetensors/resolve/main/mmaudio_synchformer_fp16.safetensors",
+        "sizeGb": 0.47
+      },
+      {
+        "file": "apple_DFN5B-CLIP-ViT-H-14-384_fp16.safetensors",
+        "folder": "mmaudio",
+        "url": "https://huggingface.co/Kijai/MMAudio_safetensors/resolve/main/apple_DFN5B-CLIP-ViT-H-14-384_fp16.safetensors",
+        "sizeGb": 1.97
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-MMAudio",
+        "repo": "https://github.com/kijai/ComfyUI-MMAudio"
+      },
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "custom-node example ComfyUI-MMAudio/example_workflows/mmaudio_test.json @ 8eaeb72 (modified, see notes)",
+  "notes": "kijai ComfyUI-MMAudio example. Audio duration = loaded video duration (VHS_VideoInfo). Two outputs: the input video muxed with generated audio (VHS_VideoCombine -> history .gifs[]) and the FLAC track (SaveAudio -> history .audio[]). MMAudio is trained on 8 s clips; quality drops on long inputs.",
+  "bind": {
+    "video": [
+      [
+        "91",
+        "video"
+      ]
+    ],
+    "prompt": [
+      [
+        "92",
+        "prompt"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "92",
+        "negative_prompt"
+      ]
+    ],
+    "seed": [
+      [
+        "92",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "92",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "92",
+        "cfg"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "97",
+        "filename_prefix"
+      ],
+      [
+        "1701",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 25,
+    "cfg": 4.5
+  },
+  "limits": {
+    "maxDurationSec": 30
+  }
+}

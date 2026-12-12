@@ -1,0 +1,191 @@
+{
+  "id": "sdxl-t2i",
+  "title": "SDXL 1.0 Text to Image",
+  "does": "t2i",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "a giant classical marble statue standing alone in a pure white empty void, soft diffused lighting, subtle shadows, surreal, minimalist, fine art photography, quiet atmosphere, sense of scale"
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": "lowres, blurry, out of focus, deformed, bad anatomy, watermark, text, signature"
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 1536,
+      "multipleOf": 8
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1024,
+      "maximum": 1536,
+      "multipleOf": 8
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 25
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 7
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "7",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 8,
+    "diskGb": 6.9,
+    "models": [
+      {
+        "file": "sd_xl_base_1.0.safetensors",
+        "folder": "checkpoints",
+        "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/main/sd_xl_base_1.0.safetensors?download=true",
+        "sizeGb": 6.94
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template image_sdxl_simple from comfyui-workflow-templates 0.11.86 (modified, see notes)",
+  "notes": "Lightweight baseline (single 6.9 GB checkpoint). Native 1024x1024 class resolutions. Default negative prompt replaced with a generic one.",
+  "bind": {
+    "prompt": [
+      [
+        "10",
+        "text"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "11",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "13",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "13",
+        "height"
+      ]
+    ],
+    "seed": [
+      [
+        "12",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "12",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "12",
+        "cfg"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "7",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 25,
+    "cfg": 7
+  },
+  "limits": {
+    "maxWidth": 1536,
+    "maxHeight": 1536,
+    "dimensionMultiple": 8
+  },
+  "sizes": {
+    "tiers": {
+      "1K": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1152,
+          896
+        ],
+        [
+          896,
+          1152
+        ],
+        [
+          1216,
+          832
+        ],
+        [
+          832,
+          1216
+        ],
+        [
+          1344,
+          768
+        ],
+        [
+          768,
+          1344
+        ],
+        [
+          1536,
+          640
+        ],
+        [
+          640,
+          1536
+        ]
+      ]
+    }
+  }
+}

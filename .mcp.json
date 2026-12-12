@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "comfyui": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/saitec/comfyui-harness", "comfyui-harness"],
+      "env": { "COMFYUI_URL": "${COMFYUI_URL:-http://127.0.0.1:8188}" }
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "id": "wan22-t2v-14b",
+  "title": "Wan 2.2 14B Text to Video",
+  "does": "t2v",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "Beautiful young European woman with honey blonde hair gracefully turning her head back over shoulder, gentle smile, bright eyes looking at camera. Hair flowing in slow motion as she turns. Soft natural lighting, clean background, cinematic slow-motion portrait."
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走，裸露，NSFW"
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 640,
+      "maximum": 1280,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 640,
+      "maximum": 1280,
+      "multipleOf": 16
+    },
+    "frames": {
+      "type": "integer",
+      "description": "Number of frames. Prefer duration (seconds).",
+      "default": 81,
+      "maximum": 121
+    },
+    "fps": {
+      "type": "integer",
+      "description": "Frames per second.",
+      "default": 16
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 20
+    },
+    "cfg": {
+      "type": "number",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 3.5
+    },
+    "shift": {
+      "type": "integer",
+      "description": "Sampling shift (flow models).",
+      "default": 5
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    },
+    "duration": {
+      "type": "number",
+      "description": "Length in seconds. Sets frames for you.",
+      "exclusiveMinimum": 0
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "80",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 35.6,
+    "models": [
+      {
+        "file": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "sizeGb": 6.74
+      },
+      {
+        "file": "wan_2.1_vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "wan2.2_t2v_high_noise_14B_fp8_scaled.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_t2v_high_noise_14B_fp8_scaled.safetensors",
+        "sizeGb": 14.29
+      },
+      {
+        "file": "wan2.2_t2v_low_noise_14B_fp8_scaled.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_t2v_low_noise_14B_fp8_scaled.safetensors",
+        "sizeGb": 14.29
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template video_wan2_2_14B_t2v from comfyui-workflow-templates 0.11.86 (modified, see notes)",
+  "notes": "Two-expert MoE: high-noise model runs the first half of the steps, low-noise model the rest. The high/low split step is a separate primitive (10 of 20); if you change steps, keep it roughly at steps/2 (not exposed as a binding). Default 640x640, 81 frames @16 fps (5 s); 1280x720 works on 24 GB+ with offloading. Template default 20 steps, cfg 3.5.",
+  "bind": {
+    "prompt": [
+      [
+        "128:89",
+        "text"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "128:72",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "128:74",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "128:74",
+        "height"
+      ]
+    ],
+    "frames": [
+      [
+        "128:74",
+        "length"
+      ]
+    ],
+    "fps": [
+      [
+        "128:125",
+        "value"
+      ]
+    ],
+    "seed": [
+      [
+        "128:81",
+        "noise_seed"
+      ],
+      [
+        "128:78",
+        "noise_seed"
+      ]
+    ],
+    "steps": [
+      [
+        "128:114",
+        "value"
+      ]
+    ],
+    "cfg": [
+      [
+        "128:116",
+        "value"
+      ]
+    ],
+    "shift": [
+      [
+        "128:82",
+        "shift"
+      ],
+      [
+        "128:86",
+        "shift"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "80",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 640,
+    "height": 640,
+    "frames": 81,
+    "fps": 16,
+    "steps": 20,
+    "cfg": 3.5,
+    "shift": 5,
+    "frameStep": 4
+  },
+  "limits": {
+    "maxWidth": 1280,
+    "maxHeight": 1280,
+    "maxFrames": 121,
+    "dimensionMultiple": 16
+  }
+}

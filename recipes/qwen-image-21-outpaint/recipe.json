@@ -1,0 +1,206 @@
+{
+  "id": "qwen-image-21-outpaint",
+  "title": "Qwen-Image 2.1 Expand (outpaint-v2 LoRA, Qwen3-VL scene description)",
+  "does": "outpaint",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "default": ""
+    },
+    "image": {
+      "type": "string",
+      "description": "The input picture.",
+      "default": "image.png"
+    },
+    "padLeft": {
+      "type": "integer",
+      "description": "Pixels to add on the left.",
+      "default": 384
+    },
+    "padTop": {
+      "type": "integer",
+      "description": "Pixels to add on top.",
+      "default": 288
+    },
+    "padRight": {
+      "type": "integer",
+      "description": "Pixels to add on the right.",
+      "default": 384
+    },
+    "padBottom": {
+      "type": "integer",
+      "description": "Pixels to add on the bottom.",
+      "default": 288
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 25
+    },
+    "vae": {
+      "type": "string",
+      "description": "Sets vae_name on Load VAE (VAELoader).",
+      "default": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "90",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 20,
+    "diskGb": 17.4,
+    "models": [
+      {
+        "file": "qwen_image_2.1_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_int8_convrot.safetensors",
+        "sizeGb": 7.26
+      },
+      {
+        "file": "qwen3vl_8b_int8_convrot.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+        "sizeGb": 9.35
+      },
+      {
+        "file": "qwen_image_2.1_vae_bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors",
+        "sizeGb": 0.68
+      },
+      {
+        "file": "qwen-image-2.1-outpaint-v2.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/ausboss/Qwen-Image-2.1-Outpaint-LoRA/resolve/main/qwen-image-2.1-outpaint-v2.safetensors",
+        "sizeGb": 0.16
+      },
+      {
+        "file": "texture_fix_vae_for_qwen_image_2.1_bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/madebyollin/texture-fix-vae-for-qwen-image-2.1/resolve/9a10df811f183323e4e94d255c18add1924ce340/texture_fix_vae_for_qwen_image_2.1_bf16.safetensors",
+        "sizeGb": 0.68,
+        "optional": true
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ausboss-nodes",
+        "repo": "https://github.com/ausboss/ComfyUI-AusBoss"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "Qwen Research License Agreement (Qwen-Image 2.1): NON-COMMERCIAL, research and evaluation only; outpaint LoRA by AusBoss under the same licence; AusBoss nodes MIT; Texture-Fix VAE (madebyollin @ 9a10df81, optional: Options → Decoder Clean): Qwen Research License (card: license_name qwen-research)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/qwen-image-21-outpaint.json)",
+  "notes": "The Qwen-Image 2.1 outpaint workflow (v12) as the site's Expand previews run it: Crop + Rotate + Pad puts the photo on a gray (#808080) canvas grown by the pads (feather 12, scaled to 1 MP on the 32 grid) -> outpaint-v2 LoRA at 1 -> Qwen3-VL 8B (the same text encoder, TextGenerate, the workflow's instruction, seed fixed) describes the picture, \"Outpaint the image: ... Scene:\" leads -> TextEncodeQwenImage21 with the canvas as image 1 -> KSampler 25 steps, cfg 1, euler, simple, no noise mask (it drew a box at the seam) -> SplitImageWithAlpha -> Stitch Inpaint (blend in, tone match 1) -> scaled to the full-size padded canvas, and the original photo composited back on top (second pad node, feather 48). Pads are the input photo's pixels (multiples of 8); defaults 384/288/384/288 = a 1.5x zoom-out of a 1536x1152 photo. Grow at most about the photo's own size per side per run. prompt = the optional \"what goes there\" hint (the lead-in \"Also include in the prompt:\" is added); it must not name the subject, which then appears again in the margin. Removed: AusBoss Seed/Text/Compare/RunTimer/ShowText/WorkflowNote and its SaveImage (SaveImage). Options → Decoder \"Clean\" sets vae to the Texture-Fix VAE (madebyollin, a finetuned Qwen-Image 2.1 decoder, Qwen Research License; optional file, which the GPU pre-flight asks for when Clean is picked).",
+  "bind": {
+    "prompt": [
+      [
+        "21",
+        "string"
+      ]
+    ],
+    "image": [
+      [
+        "10",
+        "image"
+      ],
+      [
+        "11",
+        "image"
+      ]
+    ],
+    "padLeft": [
+      [
+        "10",
+        "pad_left"
+      ],
+      [
+        "11",
+        "pad_left"
+      ]
+    ],
+    "padTop": [
+      [
+        "10",
+        "pad_top"
+      ],
+      [
+        "11",
+        "pad_top"
+      ]
+    ],
+    "padRight": [
+      [
+        "10",
+        "pad_right"
+      ],
+      [
+        "11",
+        "pad_right"
+      ]
+    ],
+    "padBottom": [
+      [
+        "10",
+        "pad_bottom"
+      ],
+      [
+        "11",
+        "pad_bottom"
+      ]
+    ],
+    "seed": [
+      [
+        "32",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "32",
+        "steps"
+      ]
+    ],
+    "vae": [
+      [
+        "3",
+        "vae_name"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "90",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 25,
+    "padLeft": 384,
+    "padTop": 288,
+    "padRight": 384,
+    "padBottom": 288
+  },
+  "limits": {
+    "padMultiple": 8
+  }
+}

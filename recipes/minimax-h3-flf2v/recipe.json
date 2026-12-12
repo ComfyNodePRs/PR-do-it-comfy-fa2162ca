@@ -1,0 +1,227 @@
+{
+  "id": "minimax-h3-flf2v",
+  "title": "MiniMax H3 Start + End Frame to Video + Audio (turbo v4, 8 steps)",
+  "does": "flf2v",
+  "status": "needs-glue",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "default": ""
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "endImage": {
+      "type": "string",
+      "media": "image",
+      "description": "The last frame the clip should land on."
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1344,
+      "multipleOf": 32
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 768,
+      "multipleOf": 32
+    },
+    "frames": {
+      "type": "integer",
+      "description": "Number of frames. Prefer duration (seconds).",
+      "default": 124,
+      "maximum": 362
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 8
+    },
+    "loraStrength": {
+      "type": "integer",
+      "description": "Strength of the LoRA the recipe loads.",
+      "default": 1
+    },
+    "vae": {
+      "type": "string",
+      "description": "Sets vae_name on 🟪 H3 VIDEO DECODER (Fast decode: Sol-H3-VAE) (VAELoader).",
+      "default": "minimax_h3_video_vae_int8_convrot.safetensors"
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    },
+    "duration": {
+      "type": "number",
+      "description": "Length in seconds. Sets frames for you.",
+      "exclusiveMinimum": 0
+    }
+  },
+  "required": [
+    "endImage",
+    "image",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "174",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 32,
+    "diskGb": 41.2,
+    "models": [
+      {
+        "file": "minimax_h3_video_vae_int8_convrot.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Kijai/MiniMax-H3-experimental/resolve/f5c3b1d5a63e008a691fca1b6096fd57a5307536/minimax_h3_video_vae_int8_convrot.safetensors",
+        "sizeGb": 3.17
+      },
+      {
+        "file": "minimax_h3_audio_vae_fp32.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/1c41cfca8ebba91d0af792a05c5761fb2c3a7975/vae/minimax_h3_audio_vae_fp32.safetensors",
+        "sizeGb": 0.61
+      },
+      {
+        "file": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/1c41cfca8ebba91d0af792a05c5761fb2c3a7975/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "sizeGb": 20.97
+      },
+      {
+        "file": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/1c41cfca8ebba91d0af792a05c5761fb2c3a7975/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "sizeGb": 15.69
+      },
+      {
+        "file": "minimax_h3_turbo_v4_step600_ema.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora/resolve/43a74557ac3f6539db8e0f2a959d03feb7a81480/minimax_h3_turbo_v4_step600_ema.safetensors",
+        "sizeGb": 0.78
+      },
+      {
+        "file": "minimax_h3_sol_vae_int8_convrot.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/912b6e38b2092ec4d2e86d24183e0d59ea059d48/vae/minimax_h3_sol_vae_int8_convrot.safetensors",
+        "sizeGb": 1.99,
+        "optional": true
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-MiniMax-H3-Turbo",
+        "repo": "https://github.com/Larryvrh/ComfyUI-MiniMax-H3-Turbo/tree/77bfa67575b14e3be6214f1747732e540c68b5dd"
+      },
+      {
+        "name": "plaguekind-nodes",
+        "repo": "https://github.com/PlagueKind/ComfyUI-PlagueKind-Nodes/tree/d58d006a4ea32c25c06499f2ff104f0852a045a6"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "MiniMax H3 Community License (the H3 FL2VA model, its video and audio VAEs, the packaged Qwen3-VL text encoder): territory EXCLUDES the US, the EU, the UK and South Korea; commercial use above US$20M yearly revenue needs MiniMax's written authorization; show \"MiniMax H3\" on the product's interface; no outputs used to improve other AI models · Qwen3-VL-32B base Apache-2.0 · turbo v4 LoRA Apache-2.0 (larryvrh) · ComfyUI-MiniMax-H3-Turbo nodes Apache-2.0 · PlagueKind nodes MIT · Sol-H3-VAE (Efficient-Large-Model; the optional fast decoder): licence unconfirmed, no licence tag on its model page; its card says code Apache-2.0 and weights under the MiniMax H3 Community License",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/minimax-h3-flf2v.json)",
+  "notes": "Start and end frame to video with sound: image = the first frame, endImage = the last (cover-cropped to the canvas), the fl2va pruned int8 model with the turbo v4 LoRA at 1.0, 8 steps, SLA attention (sparsity 0.85; needs Triton) and the AdaLN LoRA fix, CFG 1. The first frame is resized to width x height with no crop, so the canvas should have the still's shape (an \"auto\" aspect ratio sizes it from the still). Canvas: 768 px on the short side, at most 768 x 1344, multiples of 32 (16:9 1344x768, 4:3 1024x768, 1:1 768x768, 9:16 768x1344). frames = length at 24 fps on the 17n+5 grid (73 = 3.04 s, 124 = 5.17 s, 243 = 10.13 s, 362 = 15.08 s; trained on 5-15 s). The prompt reads best in MiniMax's layout: an alignment line for the reference frames, then integrated_multimodal_description, overall_soundscape and non_diegetic_music. The sound is generated with the picture (stereo) and saved with it. Files: fl2va pruned int8 (20.97 GB), the Qwen3-VL 32B NVFP4 text encoder (15.69 GB; native on compute capability 10+), the int8 video VAE (3.17 GB) and the audio VAE (0.61 GB). Fast decode (vae = minimax_h3_sol_vae_int8_convrot, 1.99 GB, optional): Sol-H3-VAE, a 24-layer whole-clip decoder distilled from the H3 VAE (its card: 12.5 s -> 5.0 s for a 5 s 768p clip on an RTX 5090, 45.4 dB PSNR against the stock decoder); the core VAELoader reads it from ComfyUI master 0df1646a (2026-10-28, #17411) on, and its memory grows with the clip (about 24 GiB at 720p for 5 s, the card). With the turbo v4 LoRA (0.78 GB). Tested on an RTX 5090 (32 GB): about 2-3 min for a 124-frame clip at 1024x768. MiniMax H3 Community License: not licensed for use in the US, EU, UK or South Korea.",
+  "bind": {
+    "prompt": [
+      [
+        "131",
+        "prompt"
+      ]
+    ],
+    "image": [
+      [
+        "138",
+        "image"
+      ]
+    ],
+    "endImage": [
+      [
+        "140",
+        "image"
+      ]
+    ],
+    "width": [
+      [
+        "131",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "131",
+        "height"
+      ]
+    ],
+    "frames": [
+      [
+        "131",
+        "length"
+      ]
+    ],
+    "seed": [
+      [
+        "129",
+        "noise_seed"
+      ]
+    ],
+    "steps": [
+      [
+        "124",
+        "steps"
+      ]
+    ],
+    "loraStrength": [
+      [
+        "134",
+        "strength"
+      ]
+    ],
+    "vae": [
+      [
+        "136",
+        "vae_name"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "174",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1344,
+    "height": 768,
+    "frames": 124,
+    "steps": 8,
+    "loraStrength": 1,
+    "fps": 24
+  },
+  "limits": {
+    "maxFrames": 362,
+    "dimensionMultiple": 32
+  }
+}

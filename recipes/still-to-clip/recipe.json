@@ -1,0 +1,118 @@
+{
+  "id": "still-to-clip",
+  "title": "Still or end card to an N-second clip with a silent track (core, no model)",
+  "does": "still-motion",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1280,
+      "maximum": 3840,
+      "multipleOf": 2
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 720,
+      "maximum": 3840,
+      "multipleOf": 2
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Length in seconds.",
+      "default": 3
+    },
+    "fps": {
+      "type": "integer",
+      "description": "Frames per second.",
+      "default": 30
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "image"
+  ],
+  "outputs": [
+    {
+      "node": "9",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "n/a (no model; ComfyUI core)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/still-to-clip.json)",
+  "notes": "The still held for duration seconds at fps, centre-cropped to width x height (ImageScale), with a silent stereo AAC track so joins and players see sound. The app renders an end card (logo on the brand colour) at the clip's size; for a gentle push-in use kenburns-still with zoom 1 -> 1.05. With video-concat-sound1-2 it is the end-card fallback for clips the open engine did not make (see video-append-endcard). Tested on CPU (64x64 PNG -> 2 s 320x180 25 fps, 0.2-1.0 s): 50 identical frames, H.264 + stereo AAC silence, 2.000 s.",
+  "bind": {
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "width": [
+      [
+        "2",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "2",
+        "height"
+      ]
+    ],
+    "duration": [
+      [
+        "3",
+        "value"
+      ]
+    ],
+    "fps": [
+      [
+        "4",
+        "value"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "9",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "duration": 3
+  },
+  "limits": {
+    "maxWidth": 3840,
+    "maxHeight": 3840,
+    "dimensionMultiple": 2
+  }
+}

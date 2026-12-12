@@ -1,0 +1,293 @@
+{
+  "id": "video-swap-wan-vace",
+  "title": "Swap an object or character for a reference image: SAM 3.1 tracking + Wan 2.1 VACE 14B with reference (lightx2v 4-step)",
+  "does": "video-swap",
+  "status": "needs-glue",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "startTime": {
+      "type": "integer",
+      "description": "Where to start in the clip, in seconds.",
+      "default": 0
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Length in seconds.",
+      "default": 0
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 832,
+      "maximum": 1280,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 480,
+      "maximum": 1280,
+      "multipleOf": 16
+    },
+    "maskPrompt": {
+      "type": "string",
+      "description": "What to select, in words.",
+      "default": "the car"
+    },
+    "maskGrow": {
+      "type": "integer",
+      "description": "Grow the mask by this many pixels.",
+      "default": 16
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "The red sports car from the reference drives down the street."
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走"
+    },
+    "checkpoint": {
+      "type": "string",
+      "description": "Sets unet_name on Wan 2.1 VACE 14B (cast to fp8 on load) (UNETLoader).",
+      "default": "wan2.1_vace_14B_fp16.safetensors"
+    },
+    "loraStrength": {
+      "type": "integer",
+      "description": "Strength of the LoRA the recipe loads.",
+      "default": 1
+    },
+    "shift": {
+      "type": "integer",
+      "description": "Sampling shift (flow models).",
+      "default": 5
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 4
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 1
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "image",
+    "prompt",
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "38",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 44.0,
+    "models": [
+      {
+        "file": "sam3.1_multiplex_fp16.safetensors",
+        "folder": "checkpoints",
+        "url": "https://huggingface.co/Comfy-Org/sam3.1/resolve/main/checkpoints/sam3.1_multiplex_fp16.safetensors",
+        "sizeGb": 1.75
+      },
+      {
+        "file": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "sizeGb": 6.74
+      },
+      {
+        "file": "wan_2.1_vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "wan2.1_vace_14B_fp16.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/diffusion_models/wan2.1_vace_14B_fp16.safetensors",
+        "sizeGb": 34.68
+      },
+      {
+        "file": "lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank64_bf16.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/Lightx2v/lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank64_bf16.safetensors",
+        "sizeGb": 0.63
+      },
+      {
+        "file": "wan2.1_vace_14B_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/PxTicks/Wan2.1-VACE-14B-int8-convrot/resolve/main/wan2.1_vace_14B_int8_convrot.safetensors",
+        "sizeGb": 17.59,
+        "optional": true
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-KJNodes",
+        "repo": "https://github.com/kijai/ComfyUI-KJNodes"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (Wan 2.1 VACE 14B, lightx2v T2V LoRA, umT5, Wan VAE); SAM 3.1 under Meta's SAM License (commercial use allowed under its terms); GrowMaskWithBlur from ComfyUI-KJNodes (GPL-3.0 code)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-swap-wan-vace.json)",
+  "notes": "Genjutsu \"Object Swap\" on the open engine. maskPrompt = what to replace (the tracked mask, as video-inpaint-wan-vace); image = the new object, product or character, best cut out on a plain or white background (bg-remove-birefnet); prompt describes the result. The reference goes to WanVaceToVideo.reference_image (one extra latent frame that TrimVideoLatent drops) and the masked area is regenerated following the original motion. One image: with several references the provider sends the first (or a collage). Window rules (startTime / duration in seconds, at most 81 frames; width x height = the work-size budget in the clip's shape), the paste-back into the original frames and the kept sound are as video-inpaint-wan-vace. For a whole person, SCAIL-2 Character Replacement (template video_wan21_scail2_character_replacement) keeps the body motion better.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "image": [
+      [
+        "40",
+        "image"
+      ]
+    ],
+    "startTime": [
+      [
+        "85",
+        "start_time"
+      ]
+    ],
+    "duration": [
+      [
+        "82",
+        "value"
+      ]
+    ],
+    "width": [
+      [
+        "87",
+        "value"
+      ]
+    ],
+    "height": [
+      [
+        "88",
+        "value"
+      ]
+    ],
+    "maskPrompt": [
+      [
+        "8",
+        "text"
+      ]
+    ],
+    "maskGrow": [
+      [
+        "11",
+        "expand"
+      ]
+    ],
+    "prompt": [
+      [
+        "16",
+        "text"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "17",
+        "text"
+      ]
+    ],
+    "checkpoint": [
+      [
+        "20",
+        "unet_name"
+      ]
+    ],
+    "loraStrength": [
+      [
+        "21",
+        "strength_model"
+      ]
+    ],
+    "shift": [
+      [
+        "22",
+        "shift"
+      ]
+    ],
+    "seed": [
+      [
+        "23",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "23",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "23",
+        "cfg"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "38",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 832,
+    "height": 480,
+    "steps": 4,
+    "cfg": 1,
+    "shift": 5,
+    "duration": 0,
+    "loraStrength": 1,
+    "startTime": 0,
+    "maskGrow": 16,
+    "checkpoint": "wan2.1_vace_14B_fp16.safetensors"
+  },
+  "limits": {
+    "maxWidth": 1280,
+    "maxHeight": 1280,
+    "maxFrames": 81,
+    "dimensionMultiple": 16
+  }
+}

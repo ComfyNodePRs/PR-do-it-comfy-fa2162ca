@@ -1,0 +1,90 @@
+{
+  "id": "frame-extract",
+  "title": "Extract a frame: the last frame, or the frame at a time (core Trim Video + Get Image from Batch)",
+  "does": "frame",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "startTime": {
+      "type": "integer",
+      "description": "Where to start in the clip, in seconds.",
+      "default": -1
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Length in seconds.",
+      "default": 0
+    },
+    "frameIndex": {
+      "type": "integer",
+      "description": "Sets batch_index on Frame of the window (-1 = its last, 0 = its first) (ImageFromBatch).",
+      "default": -1
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "5",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "n/a (no model)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/frame-extract.json)",
+  "notes": "Defaults give the LAST frame: Trim Video with start_time -1 (negative = from the end) and duration 0 decodes only the last second, Get Image from Batch takes index -1. Frame at time t: params.startTime = t, params.endTime = t + 0.5 and params.extra.frameIndex = 0 (the first frame of that window); the first frame of the clip is t = 0. Only the window is decoded, so it runs in constant memory on any clip length. The open side of fal-ai/ffmpeg-api/extract-frame (Canvas Extract frame, extend chains, Katana keyframes). Runs on CPU.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "startTime": [
+      [
+        "2",
+        "start_time"
+      ]
+    ],
+    "duration": [
+      [
+        "2",
+        "duration"
+      ]
+    ],
+    "frameIndex": [
+      [
+        "4",
+        "batch_index"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "5",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "duration": 0,
+    "startTime": -1,
+    "frameIndex": -1
+  },
+  "limits": {}
+}

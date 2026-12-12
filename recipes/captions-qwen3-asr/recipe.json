@@ -1,0 +1,114 @@
+{
+  "id": "captions-qwen3-asr",
+  "title": "Transcribe speech into timed caption cues (Qwen3-ASR 0.6B + ForcedAligner)",
+  "does": "transcribe",
+  "status": "ready",
+  "inputs": {
+    "audio": {
+      "type": "string",
+      "media": "audio",
+      "description": "The input sound."
+    },
+    "sourceLanguage": {
+      "type": "string",
+      "description": "Sets language on AILab_Qwen3ASRSubtitle.",
+      "default": "auto"
+    },
+    "asrModel": {
+      "type": "string",
+      "description": "Sets model on AILab_Qwen3ASRSubtitle.",
+      "default": "Qwen/Qwen3-ASR-0.6B-hf"
+    },
+    "maxChars": {
+      "type": "integer",
+      "description": "Sets max_chars on AILab_Qwen3ASRSubtitle.",
+      "default": 32
+    },
+    "hints": {
+      "type": "string",
+      "description": "Sets hints on AILab_Qwen3ASRSubtitle.",
+      "default": ""
+    }
+  },
+  "required": [
+    "audio"
+  ],
+  "outputs": [
+    {
+      "node": "4",
+      "kind": "text",
+      "role": "cues"
+    },
+    {
+      "node": "5",
+      "kind": "text",
+      "role": "language"
+    }
+  ],
+  "needs": {
+    "vramGb": 4,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-QwenASR",
+        "repo": "https://github.com/1038lab/ComfyUI-QwenASR"
+      }
+    ],
+    "autoDownloads": [
+      "AILab_Qwen3ASRSubtitle downloads Qwen/Qwen3-ASR-0.6B-hf (1.56 GB) and Qwen/Qwen3-ForcedAligner-0.6B-hf (1.84 GB) into models/Qwen3-ASR on first run"
+    ]
+  },
+  "licence": "Qwen3-ASR / ForcedAligner Apache-2.0; ComfyUI-QwenASR code GPL-3.0",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/captions-qwen3-asr.json)",
+  "notes": "Default caption source for Faceless / Shorts. Changed from the original graph: LoadAudio instead of LoadVideo + GetVideoComponents (audio or video input). maxChars 32 + split_by_punctuation_or_pause_or_length gives short vertical-video lines. The text output is one \"start-end: text\" line per cue, which Fuobe reads as the captions. output_format none: the node writes no file of its own (concurrent jobs would race on one captions.srt); SaveText returns the cues. Burn the cues in with captions-burnin (chain: transcript text -> prompt).",
+  "bind": {
+    "audio": [
+      [
+        "1",
+        "audio"
+      ]
+    ],
+    "sourceLanguage": [
+      [
+        "3",
+        "language"
+      ]
+    ],
+    "asrModel": [
+      [
+        "3",
+        "model"
+      ]
+    ],
+    "maxChars": [
+      [
+        "3",
+        "max_chars"
+      ]
+    ],
+    "hints": [
+      [
+        "3",
+        "hints"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "4",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "maxChars": 32,
+    "sourceLanguage": "auto",
+    "asrModel": "Qwen/Qwen3-ASR-0.6B-hf"
+  },
+  "limits": {}
+}

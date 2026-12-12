@@ -1,0 +1,281 @@
+{
+  "id": "video-inpaint-wan-vace",
+  "title": "Remove an object from a video by naming it: SAM 3.1 tracking + Wan 2.1 VACE 14B fill (lightx2v 4-step)",
+  "does": "remove-object",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "startTime": {
+      "type": "integer",
+      "description": "Where to start in the clip, in seconds.",
+      "default": 0
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Length in seconds.",
+      "default": 0
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 832,
+      "maximum": 1280,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 480,
+      "maximum": 1280,
+      "multipleOf": 16
+    },
+    "maskPrompt": {
+      "type": "string",
+      "description": "What to select, in words.",
+      "default": "the person walking on the left"
+    },
+    "maskGrow": {
+      "type": "integer",
+      "description": "Grow the mask by this many pixels.",
+      "default": 16
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "An empty street with parked cars and trees, natural daylight."
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走"
+    },
+    "checkpoint": {
+      "type": "string",
+      "description": "Sets unet_name on Wan 2.1 VACE 14B (cast to fp8 on load) (UNETLoader).",
+      "default": "wan2.1_vace_14B_fp16.safetensors"
+    },
+    "loraStrength": {
+      "type": "integer",
+      "description": "Strength of the LoRA the recipe loads.",
+      "default": 1
+    },
+    "shift": {
+      "type": "integer",
+      "description": "Sampling shift (flow models).",
+      "default": 5
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 4
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 1
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "prompt",
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "38",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 44.0,
+    "models": [
+      {
+        "file": "sam3.1_multiplex_fp16.safetensors",
+        "folder": "checkpoints",
+        "url": "https://huggingface.co/Comfy-Org/sam3.1/resolve/main/checkpoints/sam3.1_multiplex_fp16.safetensors",
+        "sizeGb": 1.75
+      },
+      {
+        "file": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "sizeGb": 6.74
+      },
+      {
+        "file": "wan_2.1_vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "wan2.1_vace_14B_fp16.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/diffusion_models/wan2.1_vace_14B_fp16.safetensors",
+        "sizeGb": 34.68
+      },
+      {
+        "file": "lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank64_bf16.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/Lightx2v/lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank64_bf16.safetensors",
+        "sizeGb": 0.63
+      },
+      {
+        "file": "wan2.1_vace_14B_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/PxTicks/Wan2.1-VACE-14B-int8-convrot/resolve/main/wan2.1_vace_14B_int8_convrot.safetensors",
+        "sizeGb": 17.59,
+        "optional": true
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-KJNodes",
+        "repo": "https://github.com/kijai/ComfyUI-KJNodes"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (Wan 2.1 VACE 14B, lightx2v T2V LoRA, umT5, Wan VAE); SAM 3.1 under Meta's SAM License (commercial use allowed under its terms); GrowMaskWithBlur from ComfyUI-KJNodes (GPL-3.0 code)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-inpaint-wan-vace.json)",
+  "notes": "maskPrompt = what to remove (SAM 3.1 text prompt, e.g. \"the man in the red jacket\"; up to 4 matching objects are tracked); prompt = the scene WITHOUT it. One window per job, in SECONDS: startTime and duration (params.startTime and params.endTime - startTime, which the provider already fills). Video Slice decodes only that window, at most 81 frames + half a frame at the clip's own fps (read from a 0.1 s probe slice), so RAM no longer grows with the clip and one window needs no fps app side. The graph keeps the largest 4n+1 frames it decoded (at most 81: 2.7 s at 30 fps, 3.375 s at 24 fps, 5.06 s at 16 fps) and trims the sound to exactly those frames. duration 0 = the longest window; a longer duration is cut at 81 frames. Longer clips: one job per window, startTime = k x 81 / fps and duration = 81 / fps (fps from the clip's header), joined with video-concat-N (check the seams between windows). width x height = the work-size BUDGET (832x480 by default): VACE renders about width x height pixels in the CLIP's own shape (multiples of 16, at most 1280 a side; a 9:16 clip renders at 464x832), scaled, never cropped, so the paste-back lines up whatever aspect ratio the request had. SAM3_VideoTrack follows the object through the window, GrowMask (maskGrow px) covers edges and contact shadows, the control video blanks the masked area (as Comfy-Org's video_wan_vace_inpainting template) and WanVaceToVideo regenerates it. The result is pasted into the ORIGINAL frames at full resolution through a 6 px soft mask (GrowMaskWithBlur): every pixel outside the mask stays the source's own. The window's sound is kept (silent clips work). RAM: the window is held at the source size as float32 in several copies (decoded, cut, scaled back, pasted; ~25 MB per 1080p frame, so about 10 GB for 81 frames at 1080p): downscale 4K sources first. Changed from the original graph: the seconds-based window (the original bound startFrame / frames on the whole decoded clip and centre-cropped to width x height). Speed: the template's CausVid LoRA is CC-BY-NC-4.0, so this uses the Apache-2.0 lightx2v T2V 4-step LoRA (4 steps, cfg 1, euler, shift 5; made for the Wan 2.1 T2V base that VACE is built on); loraStrength 0 + steps 20 + cfg 6 is the slow full-quality path. checkpoint wan2.1_vace_1.3B_fp16.safetensors (4.31 GB) fits 8 GB cards and needs loraStrength 0, steps 20, cfg 6 (no 4-step LoRA for 1.3B). No new download: every default file is already in the library. The window, sound and work-size nodes ran on CPU (the built graph's own nodes, VACE replaced by the work-size frames scaled back): an 8 s 360x640 30 fps clip with sound, startTime 1, duration 0 -> 81 frames, 2.700 s of picture and 2.700 s of sound, rendered at 464x832 and back, matching source frames 30-110 (27.2 dB PSNR at offset 0 vs 19 dB one frame off; the original graph's centre crop gave 16.4 dB at every offset, i.e. misplaced); startTime 2, duration 1 -> 29 frames, 0.967 s of both; startTime and duration 81/30 -> frames 81-161; a silent clip -> 81 frames, no sound track, no error; a 60 s clip, window at 50 s: 0.6 s instead of 2.6 s with the whole-clip decode.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "startTime": [
+      [
+        "85",
+        "start_time"
+      ]
+    ],
+    "duration": [
+      [
+        "82",
+        "value"
+      ]
+    ],
+    "width": [
+      [
+        "87",
+        "value"
+      ]
+    ],
+    "height": [
+      [
+        "88",
+        "value"
+      ]
+    ],
+    "maskPrompt": [
+      [
+        "8",
+        "text"
+      ]
+    ],
+    "maskGrow": [
+      [
+        "11",
+        "expand"
+      ]
+    ],
+    "prompt": [
+      [
+        "16",
+        "text"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "17",
+        "text"
+      ]
+    ],
+    "checkpoint": [
+      [
+        "20",
+        "unet_name"
+      ]
+    ],
+    "loraStrength": [
+      [
+        "21",
+        "strength_model"
+      ]
+    ],
+    "shift": [
+      [
+        "22",
+        "shift"
+      ]
+    ],
+    "seed": [
+      [
+        "23",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "23",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "23",
+        "cfg"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "38",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 832,
+    "height": 480,
+    "steps": 4,
+    "cfg": 1,
+    "shift": 5,
+    "duration": 0,
+    "loraStrength": 1,
+    "startTime": 0,
+    "maskGrow": 16,
+    "checkpoint": "wan2.1_vace_14B_fp16.safetensors"
+  },
+  "limits": {
+    "maxWidth": 1280,
+    "maxHeight": 1280,
+    "maxFrames": 81,
+    "dimensionMultiple": 16
+  }
+}

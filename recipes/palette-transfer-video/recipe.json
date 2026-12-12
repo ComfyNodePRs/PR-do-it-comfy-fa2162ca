@@ -1,0 +1,81 @@
+{
+  "id": "palette-transfer-video",
+  "title": "Palette Lock for Video (ColorTransfer, flicker-free)",
+  "does": "v2v",
+  "status": "needs-glue",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "strength": {
+      "type": "number",
+      "description": "Effect strength.",
+      "default": 0.8
+    }
+  },
+  "required": [
+    "image",
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "6",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "no model (ComfyUI core ColorTransfer)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/palette-transfer-video.json)",
+  "notes": "video = clip to recolor, image = palette swatch PNG. ColorTransfer(source_stats \"uniform\") pools colour statistics over all frames, so the grade does not flicker; mkl_lab, strength 0.8. Output keeps the source fps and audio. Runs on CPU.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "image": [
+      [
+        "3",
+        "image"
+      ]
+    ],
+    "strength": [
+      [
+        "4",
+        "strength"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "6",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "strength": 0.8
+  },
+  "limits": {
+    "maxWidth": 4096,
+    "maxHeight": 4096
+  }
+}

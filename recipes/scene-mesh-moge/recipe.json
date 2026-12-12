@@ -1,0 +1,119 @@
+{
+  "id": "scene-mesh-moge",
+  "title": "Image to a textured 3D mesh of the whole scene + a depth map (MoGe 2 / MoGe 3, core nodes)",
+  "does": "scene-3d",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "checkpoint": {
+      "type": "string",
+      "description": "Sets model_name on MoGe model (checkpoint) (LoadMoGeModel).",
+      "default": "moge_2_vitl_normal_fp16.safetensors"
+    },
+    "resolutionLevel": {
+      "type": "integer",
+      "description": "Sets resolution_level on Point map, depth, camera (resolutionLevel, fovX: 0 = estimate) (MoGeInference).",
+      "default": 9
+    },
+    "fovX": {
+      "type": "integer",
+      "description": "Sets fov_x_degrees on Point map, depth, camera (resolutionLevel, fovX: 0 = estimate) (MoGeInference).",
+      "default": 0
+    },
+    "decimation": {
+      "type": "integer",
+      "description": "Sets decimation on Textured mesh of the whole frame (decimation) (MoGePointMapToMesh).",
+      "default": 1
+    }
+  },
+  "required": [
+    "image"
+  ],
+  "outputs": [
+    {
+      "node": "9",
+      "kind": "model3d",
+      "role": "scene"
+    },
+    {
+      "node": "11",
+      "kind": "image",
+      "role": "depth"
+    }
+  ],
+  "needs": {
+    "vramGb": 4,
+    "diskGb": 0.7,
+    "models": [
+      {
+        "file": "moge_2_vitl_normal_fp16.safetensors",
+        "folder": "geometry_estimation",
+        "url": "https://huggingface.co/Comfy-Org/MoGe/resolve/main/geometry_estimation/moge_2_vitl_normal_fp16.safetensors",
+        "sizeGb": 0.66
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "MIT (microsoft/MoGe 2 and 3, Comfy-Org/MoGe repack)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/scene-mesh-moge.json)",
+  "notes": "Cinema Studio \"Create 3D scene\": photo -> textured GLB of the WHOLE frame (role scene) + a depth PNG (role depth). From the official template 3d_moge_perspective_to_mesh (2026-05-15): normal-map previews dropped, the depth PNG added; images with a longer edge over 2048 px are resized to 2048 first (changed from the original graph, which tested the width only, so tall portraits went through at full size; checked on CPU: 1536x3000 -> 1048x2048, 3000x1536 -> 2048x1048, 1024x768 unchanged). The browser orbits the GLB, captures a view, and qwen-image-edit-2511 re-renders it with the original photo. resolutionLevel 0-9 (detail), fovX = horizontal field of view in degrees (0 = estimate), decimation 2 for phones (about 4x fewer triangles). checkpoint moge_2_vitl_normal_fp16 (0.66 GB) by default; moge_3_vitl_fp16 (0.74 GB) and moge_3_vitg_fp16 (2.50 GB) load through the same node. On a 4-core CPU: a 768x768 living-room photo became a 25.2 MB GLB (556k vertices, 1.08M triangles, one texture, depth 0.35-6.58 m) in 42 s, +1.6 GB RSS. It runs on a CPU too: MoGe 2 ViT-L has ~0.33B parameters. TripoSplat (image-to-splat-triposplat) rebuilds the subject only, not the scene.",
+  "bind": {
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "checkpoint": [
+      [
+        "6",
+        "model_name"
+      ]
+    ],
+    "resolutionLevel": [
+      [
+        "7",
+        "resolution_level"
+      ]
+    ],
+    "fovX": [
+      [
+        "7",
+        "fov_x_degrees"
+      ]
+    ],
+    "decimation": [
+      [
+        "8",
+        "decimation"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "9",
+        "filename_prefix"
+      ],
+      [
+        "11",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "resolutionLevel": 9,
+    "fovX": 0,
+    "decimation": 1,
+    "checkpoint": "moge_2_vitl_normal_fp16.safetensors"
+  },
+  "limits": {}
+}

@@ -1,0 +1,128 @@
+{
+  "id": "music-ace-step-15",
+  "title": "ACE-Step 1.5 Music (tags + lyrics)",
+  "does": "music",
+  "status": "ready",
+  "inputs": {
+    "tags": {
+      "type": "string",
+      "description": "Style tags for the music.",
+      "default": "Neo-Soul: A warm, organic neo-soul track dripping with live instrumentation and effortless groove. A live drummer plays a loose, hip-hop influenced pocket—soft kick drum with lazy swing, snare hits that sit just behind the beat, and brushed hi-hats that breathe and shuffle with human imperfection."
+    },
+    "lyrics": {
+      "type": "string",
+      "description": "Song lyrics.",
+      "default": "[Instrumental]"
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Length in seconds.",
+      "default": 60,
+      "maximum": 240
+    },
+    "bpm": {
+      "type": "integer",
+      "description": "Sets bpm on TextEncodeAceStepAudio1.5.",
+      "default": 120
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 8
+    }
+  },
+  "required": [],
+  "outputs": [
+    {
+      "node": "106",
+      "kind": "audio"
+    }
+  ],
+  "needs": {
+    "vramGb": 8,
+    "diskGb": 10.0,
+    "models": [
+      {
+        "file": "ace_step_1.5_turbo_aio.safetensors",
+        "folder": "checkpoints",
+        "url": "https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/resolve/main/checkpoints/ace_step_1.5_turbo_aio.safetensors",
+        "sizeGb": 10.03
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template audio_ace_step_1_5_checkpoint from comfyui-workflow-templates 0.11.86 (modified, see notes)",
+  "notes": "Turbo AIO checkpoint (8 steps). tags = style description, lyrics with [Verse]/[Chorus] markers; \"[Instrumental]\" when there are no words (in place of the template sample lyrics). Output MP3 V0 (changed from FLAC). Defaults changed to 60 s / 120 bpm. Language/keyscale/timesignature stay at template values (en, E minor, 4).",
+  "bind": {
+    "tags": [
+      [
+        "94",
+        "tags"
+      ]
+    ],
+    "lyrics": [
+      [
+        "94",
+        "lyrics"
+      ]
+    ],
+    "duration": [
+      [
+        "94",
+        "duration"
+      ],
+      [
+        "98",
+        "seconds"
+      ]
+    ],
+    "bpm": [
+      [
+        "94",
+        "bpm"
+      ]
+    ],
+    "seed": [
+      [
+        "3",
+        "seed"
+      ],
+      [
+        "94",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "3",
+        "steps"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "106",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 8,
+    "duration": 60,
+    "bpm": 120
+  },
+  "limits": {
+    "maxDurationSec": 240
+  }
+}

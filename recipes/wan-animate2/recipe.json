@@ -1,0 +1,185 @@
+{
+  "id": "wan-animate2",
+  "title": "Wan Animate 2 Motion Transfer (character + driving video)",
+  "does": "motion-transfer",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "Character Description: The person from the reference picture, with their own face, hair, body and complete outfit.\nBackground description: The setting, background and light of the reference picture."
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走"
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 482,
+      "maximum": 1280,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 854,
+      "maximum": 1280,
+      "multipleOf": 16
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 6
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "image",
+    "prompt",
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "246",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 25.6,
+    "models": [
+      {
+        "file": "wan_animate_2_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Wan-Animate-2/resolve/main/diffusion_models/wan_animate_2_int8_convrot.safetensors",
+        "sizeGb": 16.65
+      },
+      {
+        "file": "lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/Comfy-Org/Wan-Animate-2/resolve/main/loras/lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors",
+        "sizeGb": 0.74
+      },
+      {
+        "file": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Wan-Animate-2/resolve/main/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "sizeGb": 6.74
+      },
+      {
+        "file": "clip_vision_h.safetensors",
+        "folder": "clip_vision",
+        "url": "https://huggingface.co/Comfy-Org/Wan-Animate-2/resolve/main/clip_vision/clip_vision_h.safetensors",
+        "sizeGb": 1.26
+      },
+      {
+        "file": "Wan2_1_VAE_bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Wan-Animate-2/resolve/main/vae/Wan2_1_VAE_bf16.safetensors",
+        "sizeGb": 0.25
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template video_wan_animate2 from comfyui-workflow-templates 0.11.86 (modified, see notes)",
+  "notes": "image = character reference, video = driving video (raw frames; no pose extraction needed). Processes the whole driving video in 81-frame fragments via native loop nodes; output keeps the driving video fps + audio. prompt = character/background description (node 672:582); the separate pose prompt (672:585) is set to a generic motion description. The side-by-side comparison output of the template was removed.",
+  "bind": {
+    "prompt": [
+      [
+        "672:582",
+        "text"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "672:581",
+        "text"
+      ]
+    ],
+    "image": [
+      [
+        "189",
+        "image"
+      ]
+    ],
+    "video": [
+      [
+        "240",
+        "file"
+      ]
+    ],
+    "width": [
+      [
+        "672:600",
+        "resize_type.width"
+      ]
+    ],
+    "height": [
+      [
+        "672:600",
+        "resize_type.height"
+      ]
+    ],
+    "seed": [
+      [
+        "672:597",
+        "noise_seed"
+      ]
+    ],
+    "steps": [
+      [
+        "672:591",
+        "steps"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "246",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 482,
+    "height": 854,
+    "steps": 6
+  },
+  "limits": {
+    "maxWidth": 1280,
+    "maxHeight": 1280,
+    "dimensionMultiple": 16
+  }
+}

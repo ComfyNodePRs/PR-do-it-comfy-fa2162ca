@@ -1,0 +1,126 @@
+{
+  "id": "video-concat-2",
+  "title": "Join 2 Shots (multi-shot concat)",
+  "does": "concat",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "video2": {
+      "type": "string",
+      "media": "video",
+      "description": "A second clip."
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 640,
+      "maximum": 1920,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 640,
+      "maximum": 1920,
+      "multipleOf": 16
+    },
+    "fps": {
+      "type": "integer",
+      "description": "Frames per second.",
+      "default": 16
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "video",
+    "video2"
+  ],
+  "outputs": [
+    {
+      "node": "22",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "no model (ComfyUI core nodes)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-concat-2.json)",
+  "notes": "Hard-cut concatenation of 2 clips (video, video2) in order: LoadVideo -> ImageScale (lanczos, center crop to width x height) -> BatchImagesNode -> CreateVideo(fps). Multi-shot recipe: storyboard panels (storyboard-qwen-edit-2509-next-scene) -> one wan22-i2v-14b-lightx2v job per shot (or wan22-flf2v-14b between panels N and N+1 for match cuts) -> this graph; add sound afterwards (v2a-mmaudio / music). All clips should share one fps (frames are concatenated, not retimed); audio tracks are dropped. Runs on CPU; RAM grows with total frame count. LTX-2.5 native multishot (ltx25-t2v/i2v with a shot-list prompt) is the one-pass alternative.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "video2": [
+      [
+        "4",
+        "file"
+      ]
+    ],
+    "width": [
+      [
+        "3",
+        "width"
+      ],
+      [
+        "6",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "3",
+        "height"
+      ],
+      [
+        "6",
+        "height"
+      ]
+    ],
+    "fps": [
+      [
+        "21",
+        "fps"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "22",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 640,
+    "height": 640,
+    "fps": 16
+  },
+  "limits": {
+    "maxWidth": 1920,
+    "maxHeight": 1920,
+    "dimensionMultiple": 16
+  }
+}

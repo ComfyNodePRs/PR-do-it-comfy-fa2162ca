@@ -1,0 +1,318 @@
+{
+  "id": "video-blockout-wan22-fun-vace",
+  "title": "Blockout to film: Wan 2.2 Fun VACE driven by the blockout's own depth + a first frame drawn from the references",
+  "does": "v2v",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "A woman walks slowly down a narrow corridor holding a torch; the door at the end swings open. Cinematic, photographic, natural motion."
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走"
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 832,
+      "maximum": 1280,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 480,
+      "maximum": 1280,
+      "multipleOf": 16
+    },
+    "frames": {
+      "type": "integer",
+      "description": "Number of frames. Prefer duration (seconds).",
+      "default": 81,
+      "maximum": 81
+    },
+    "fps": {
+      "type": "integer",
+      "description": "Frames per second.",
+      "default": 16
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 4
+    },
+    "cfg": {
+      "type": "integer",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 1
+    },
+    "shift": {
+      "type": "integer",
+      "description": "Sampling shift (flow models).",
+      "default": 5
+    },
+    "controlStrength": {
+      "type": "integer",
+      "description": "Sets strength on WanVaceToVideo.",
+      "default": 1
+    },
+    "invertDepth": {
+      "type": "boolean",
+      "description": "Sets value on near is dark (a Blender mist pass): invert the depth (PrimitiveBoolean).",
+      "default": false
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    },
+    "duration": {
+      "type": "number",
+      "description": "Length in seconds. Sets frames for you.",
+      "exclusiveMinimum": 0
+    }
+  },
+  "required": [
+    "image",
+    "prompt",
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "27",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 44.2,
+    "models": [
+      {
+        "file": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "sizeGb": 6.74
+      },
+      {
+        "file": "wan_2.1_vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "wan2.2_fun_vace_high_noise_14B_fp8_scaled.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_fun_vace_high_noise_14B_fp8_scaled.safetensors",
+        "sizeGb": 17.35
+      },
+      {
+        "file": "wan2.2_fun_vace_low_noise_14B_fp8_scaled.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_fun_vace_low_noise_14B_fp8_scaled.safetensors",
+        "sizeGb": 17.35
+      },
+      {
+        "file": "wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/loras/wan2.2_t2v_lightx2v_4steps_lora_v1.1_high_noise.safetensors",
+        "sizeGb": 1.23
+      },
+      {
+        "file": "wan2.2_t2v_lightx2v_4steps_lora_v1.1_low_noise.safetensors",
+        "folder": "loras",
+        "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/loras/wan2.2_t2v_lightx2v_4steps_lora_v1.1_low_noise.safetensors",
+        "sizeGb": 1.23
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (Wan 2.2 Fun VACE, lightx2v)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-blockout-wan22-fun-vace.json)",
+  "notes": "Cinema's Blockout on your GPU: the browser renders the grey box and its depth (near = bright, as Depth Anything draws it) at 16 fps; video-segment-resample cuts the depth into 81-frame windows that overlap by one frame; qwen-image-edit-2511 draws the first frame from the grey box's first frame and up to two references; each window runs this graph with the first frame (window 1) or the last frame of the window before (frame-extract), then video-concat-encoded joins them. The same graph as video-restyle-wan22-fun-vace without Depth Anything 3: control frame 0 = the first frame (kept), frames 1..N-1 = the depth video, near = bright (invertDepth: true runs it through ImageInvert first, for a near = dark pass such as Blender's mist; ComfySwitchNode picks); the first frame is also the VACE reference. Lightx2v 4 steps. Silent (no audio input): sound comes afterwards (Sound for video). A blockout uploaded without a depth pass runs video-restyle-wan22-fun-vace instead (Depth Anything 3 on the grey box).",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "image": [
+      [
+        "4",
+        "image"
+      ]
+    ],
+    "prompt": [
+      [
+        "12",
+        "text"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "13",
+        "text"
+      ]
+    ],
+    "width": [
+      [
+        "3",
+        "width"
+      ],
+      [
+        "5",
+        "width"
+      ],
+      [
+        "34",
+        "width"
+      ],
+      [
+        "35",
+        "width"
+      ],
+      [
+        "15",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "3",
+        "height"
+      ],
+      [
+        "5",
+        "height"
+      ],
+      [
+        "34",
+        "height"
+      ],
+      [
+        "35",
+        "height"
+      ],
+      [
+        "15",
+        "height"
+      ]
+    ],
+    "frames": [
+      [
+        "30",
+        "value"
+      ]
+    ],
+    "fps": [
+      [
+        "26",
+        "fps"
+      ]
+    ],
+    "seed": [
+      [
+        "22",
+        "noise_seed"
+      ],
+      [
+        "23",
+        "noise_seed"
+      ]
+    ],
+    "steps": [
+      [
+        "22",
+        "steps"
+      ],
+      [
+        "23",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "22",
+        "cfg"
+      ],
+      [
+        "23",
+        "cfg"
+      ]
+    ],
+    "shift": [
+      [
+        "20",
+        "shift"
+      ],
+      [
+        "21",
+        "shift"
+      ]
+    ],
+    "controlStrength": [
+      [
+        "15",
+        "strength"
+      ]
+    ],
+    "invertDepth": [
+      [
+        "41",
+        "value"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "27",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 832,
+    "height": 480,
+    "frames": 81,
+    "fps": 16,
+    "steps": 4,
+    "cfg": 1,
+    "shift": 5,
+    "controlStrength": 1,
+    "frameStep": 4
+  },
+  "limits": {
+    "maxWidth": 1280,
+    "maxHeight": 1280,
+    "dimensionMultiple": 16,
+    "maxFrames": 81
+  }
+}

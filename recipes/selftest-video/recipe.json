@@ -1,0 +1,53 @@
+{
+  "id": "selftest-video",
+  "title": "Self-test: image to flicker video",
+  "does": "i2v",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    }
+  },
+  "required": [
+    "image"
+  ],
+  "outputs": [
+    {
+      "node": "6",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (Fuobe self-test, no model weights)",
+  "notes": "Runs on any ComfyUI (CPU is fine). Exercises the SaveVideo output path. Validated by actually running it end to end through Fuobe on ComfyUI 0.41 (CPU).",
+  "bind": {
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "6",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {}
+}

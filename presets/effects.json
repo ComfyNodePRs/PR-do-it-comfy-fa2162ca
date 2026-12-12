@@ -1,0 +1,5937 @@
+[
+ {
+  "id": "effect-disintegration",
+  "name": "Disintegration",
+  "category": "Destruction",
+  "description": "The subject disintegrates into thousands of particles of dust that blow away in the wind",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject disintegrates into thousands of particles of dust that blow away in the wind",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-building-explosion",
+  "name": "Building Explosion",
+  "category": "Destruction",
+  "description": "The building behind the subject explodes in a massive fireball with debris flying, the subject stays calm",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The building behind the subject explodes in a massive fireball with debris flying, the subject stays calm",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-head-explosion",
+  "name": "Head Explosion",
+  "category": "Destruction",
+  "description": "The subject's head bursts into a colorful cloud of confetti and smoke, surreal and playful",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject's head bursts into a colorful cloud of confetti and smoke, surreal and playful",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-car-explosion",
+  "name": "Car Explosion",
+  "category": "Destruction",
+  "description": "A car near the subject bursts into a huge fireball, flames and debris flying outward as the shockwave ripples through the scene",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A car near the subject bursts into a huge fireball, flames and debris flying outward as the shockwave ripples through the scene",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-powder-explosion",
+  "name": "Powder Explosion",
+  "category": "Destruction",
+  "description": "A burst of vivid colored powder erupts around the subject and fills the frame in billowing slow-motion clouds",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A burst of vivid colored powder erupts around the subject and fills the frame in billowing slow-motion clouds",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-lens-crack",
+  "name": "Lens Crack",
+  "category": "Destruction",
+  "description": "Something strikes the camera and the lens cracks, spidering fractures spreading across the frame and distorting the light",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Something strikes the camera and the lens cracks, spidering fractures spreading across the frame and distorting the light",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-head-off",
+  "name": "Head Off",
+  "category": "Destruction",
+  "description": "The subject's head gently detaches and floats upward while the body keeps standing calmly, surreal and eerie",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject's head gently detaches and floats upward while the body keeps standing calmly, surreal and eerie",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-set-on-fire",
+  "name": "Set On Fire",
+  "category": "Elements",
+  "description": "Flames ignite and engulf the subject, realistic fire and embers",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Flames ignite and engulf the subject, realistic fire and embers",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-fire-breath",
+  "name": "Fire Breath",
+  "category": "Elements",
+  "description": "The subject breathes out a powerful stream of fire",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject breathes out a powerful stream of fire",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-freezing",
+  "name": "Freezing",
+  "category": "Elements",
+  "description": "Frost spreads across the subject until they are frozen solid in ice",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Frost spreads across the subject until they are frozen solid in ice",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-thunder-god",
+  "name": "Thunder God",
+  "category": "Elements",
+  "description": "Lightning crackles around the subject, their eyes glow, electric energy surges",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Lightning crackles around the subject, their eyes glow, electric energy surges",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-water-splash",
+  "name": "Water Splash",
+  "category": "Elements",
+  "description": "A huge wave of water crashes over the subject in slow motion",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A huge wave of water crashes over the subject in slow motion",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-flood",
+  "name": "Flood",
+  "category": "Elements",
+  "description": "Water pours in and rises rapidly around the subject, flooding the whole space as objects float and the light ripples",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Water pours in and rises rapidly around the subject, flooding the whole space as objects float and the light ripples",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-sand-storm",
+  "name": "Sand Storm",
+  "category": "Elements",
+  "description": "A powerful wall of sand sweeps through the scene, swirling dust engulfing the subject as visibility drops",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A powerful wall of sand sweeps through the scene, swirling dust engulfing the subject as visibility drops",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-wind-to-face",
+  "name": "Wind to Face",
+  "category": "Elements",
+  "description": "A violent gust of wind blasts the subject head-on, hair whipping back, clothes thrashing and the body leaning into the force",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A violent gust of wind blasts the subject head-on, hair whipping back, clothes thrashing and the body leaning into the force",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-fire-element",
+  "name": "Fire Element",
+  "category": "Elements",
+  "description": "The subject summons fire: flames swirl up from their hands and spiral around their body like a fire elemental",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject summons fire: flames swirl up from their hands and spiral around their body like a fire elemental",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-flame-on",
+  "name": "Flame On",
+  "category": "Elements",
+  "description": "The subject's body ignites from head to toe into a living being of flame, like a superhero powering up",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject's body ignites from head to toe into a living being of flame, like a superhero powering up",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-firelava",
+  "name": "Firelava",
+  "category": "Elements",
+  "description": "Cracks of glowing molten lava spread across the subject's skin until they become a being of fire and magma",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Cracks of glowing molten lava spread across the subject's skin until they become a being of fire and magma",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-earth-element",
+  "name": "Earth Element",
+  "category": "Elements",
+  "description": "Rocks and soil rise from the ground and orbit the subject before forming stone armor around their body",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Rocks and soil rise from the ground and orbit the subject before forming stone armor around their body",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-earth-wave",
+  "name": "Earth Wave",
+  "category": "Elements",
+  "description": "The subject stomps and a shockwave ripples through the ground, lifting the earth in a rolling wave of rock and dust",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject stomps and a shockwave ripples through the ground, lifting the earth in a rolling wave of rock and dust",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-water-element",
+  "name": "Water Element",
+  "category": "Elements",
+  "description": "The subject's body turns into flowing, transparent water that ripples and splashes while keeping their shape",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject's body turns into flowing, transparent water that ripples and splashes while keeping their shape",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-water-bending",
+  "name": "Water Bending",
+  "category": "Elements",
+  "description": "The subject raises their hands and bends a ribbon of water through the air, twisting it around them in graceful arcs",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject raises their hands and bends a ribbon of water through the air, twisting it around them in graceful arcs",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-air-bending",
+  "name": "Air Bending",
+  "category": "Elements",
+  "description": "The subject sweeps their arms and a visible whirlwind spirals around them, lifting leaves and dust in a swirling vortex",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject sweeps their arms and a visible whirlwind spirals around them, lifting leaves and dust in a swirling vortex",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-ice-rose",
+  "name": "Ice Rose",
+  "category": "Elements",
+  "description": "Delicate ice crystals grow from the subject's hands and bloom into a glittering frozen rose",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Delicate ice crystals grow from the subject's hands and bloom into a glittering frozen rose",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-levitation",
+  "name": "Levitation",
+  "category": "Magic",
+  "description": "The subject slowly levitates off the ground, floating weightlessly",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject slowly levitates off the ground, floating weightlessly",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-clone-explosion",
+  "name": "Clone Explosion",
+  "category": "Magic",
+  "description": "Clones of the subject burst outward in all directions",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Clones of the subject burst outward in all directions",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-duplicate",
+  "name": "Duplicate",
+  "category": "Magic",
+  "description": "The subject splits into several identical copies that step out side by side in sequence",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject splits into several identical copies that step out side by side in sequence",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-portal",
+  "name": "Portal",
+  "category": "Magic",
+  "description": "A glowing portal opens behind the subject and pulls them in",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A glowing portal opens behind the subject and pulls them in",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-angel-wings",
+  "name": "Angel Wings",
+  "category": "Magic",
+  "description": "Huge feathered angel wings unfold from the subject's back",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Huge feathered angel wings unfold from the subject's back",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-super-saiyan",
+  "name": "Super Saiyan",
+  "category": "Magic",
+  "description": "The subject powers up with a golden glowing aura and spiky glowing hair",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject powers up with a golden glowing aura and spiky glowing hair",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-glowshift",
+  "name": "Glowshift",
+  "category": "Magic",
+  "description": "A soft magical light wraps around the subject and their form gently shifts into a different person as the glow fades",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A soft magical light wraps around the subject and their form gently shifts into a different person as the glow fades",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-innerlight",
+  "name": "Innerlight",
+  "category": "Magic",
+  "description": "A radiant glow builds inside the subject, shining through their skin and eyes until they are luminous",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A radiant glow builds inside the subject, shining through their skin and eyes until they are luminous",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-invisible",
+  "name": "Invisible",
+  "category": "Magic",
+  "description": "The subject fades away completely, body and clothes vanishing, leaving only displaced air and their footsteps behind",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject fades away completely, body and clothes vanishing, leaving only displaced air and their footsteps behind",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-soul-jump",
+  "name": "Soul Jump",
+  "category": "Magic",
+  "description": "A translucent glowing copy of the subject, their soul, leaps out of their body and floats upward while the body stands still",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A translucent glowing copy of the subject, their soul, leaps out of their body and floats upward while the body stands still",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-luminous-gaze",
+  "name": "Luminous Gaze",
+  "category": "Magic",
+  "description": "The subject looks into the lens as their eyes ignite with a brilliant glowing light that beams outward",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject looks into the lens as their eyes ignite with a brilliant glowing light that beams outward",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-hero-flight",
+  "name": "Hero Flight",
+  "category": "Magic",
+  "description": "The subject crouches and launches into the sky like a superhero, flying upward with a burst of wind and dust",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject crouches and launches into the sky like a superhero, flying upward with a burst of wind and dust",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-i-can-fly",
+  "name": "I Can Fly",
+  "category": "Magic",
+  "description": "The subject spreads their arms, lifts off the ground and soars joyfully over the landscape, the camera flying with them",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject spreads their arms, lifts off the ground and soars joyfully over the landscape, the camera flying with them",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-objects-around",
+  "name": "Objects Around",
+  "category": "Magic",
+  "description": "Everyday objects around the subject lift off and slowly orbit them in mid-air as if gravity has switched off",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Everyday objects around the subject lift off and slowly orbit them in mid-air as if gravity has switched off",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-shadow-smoke",
+  "name": "Shadow Smoke",
+  "category": "Magic",
+  "description": "Dark wisps of shadow smoke swirl up around the subject and they dissolve into black smoke, then reform",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Dark wisps of shadow smoke swirl up around the subject and they dissolve into black smoke, then reform",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-turning-metal",
+  "name": "Turning Metal",
+  "category": "Transform",
+  "description": "The subject's skin turns into polished liquid chrome metal",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject's skin turns into polished liquid chrome metal",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-morphskin",
+  "name": "Morphskin",
+  "category": "Transform",
+  "description": "The subject's skin morphs and shifts texture surreally",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject's skin morphs and shifts texture surreally",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-turn-into-statue",
+  "name": "Turn Into Statue",
+  "category": "Transform",
+  "description": "The subject turns into a white marble statue",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject turns into a white marble statue",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-melting",
+  "name": "Melting",
+  "category": "Transform",
+  "description": "The subject melts like wax into a puddle",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject melts like wax into a puddle",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-medusa-gorgona",
+  "name": "Medusa Gorgona",
+  "category": "Transform",
+  "description": "The subject's skin slowly hardens and cracks into cold gray stone, freezing in place like a living statue",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject's skin slowly hardens and cracks into cold gray stone, freezing in place like a living statue",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-diamond",
+  "name": "Diamond",
+  "category": "Transform",
+  "description": "The subject's body crystallizes into sparkling faceted diamond, refracting rainbow light",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject's body crystallizes into sparkling faceted diamond, refracting rainbow light",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-agent-reveal",
+  "name": "Agent Reveal",
+  "category": "Transform",
+  "description": "The subject jerks their head as their face and body glitch and morph into a sharp-suited secret agent in dark sunglasses",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject jerks their head as their face and body glitch and morph into a sharp-suited secret agent in dark sunglasses",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-werewolf",
+  "name": "Werewolf",
+  "category": "Transform",
+  "description": "Under the moonlight the subject hunches as fur sprouts, their face stretches into a snout and they transform into a werewolf",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Under the moonlight the subject hunches as fur sprouts, their face stretches into a snout and they transform into a werewolf",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-animalization",
+  "name": "Animalization",
+  "category": "Transform",
+  "description": "The subject smoothly morphs into an animal that matches their personality, keeping their pose and outfit colors",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject smoothly morphs into an animal that matches their personality, keeping their pose and outfit colors",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-gorilla-transfer",
+  "name": "Gorilla Transfer",
+  "category": "Transform",
+  "description": "The subject transforms into a huge gorilla in the same outfit and pose, beating its chest",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject transforms into a huge gorilla in the same outfit and pose, beating its chest",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-cyborg",
+  "name": "Cyborg",
+  "category": "Transform",
+  "description": "Panels of the subject's skin slide open to reveal glowing circuits and chrome mechanics as they become a cyborg",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Panels of the subject's skin slide open to reveal glowing circuits and chrome mechanics as they become a cyborg",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-polygon",
+  "name": "Polygon",
+  "category": "Transform",
+  "description": "The subject breaks down into a low-poly 3D model of flat colored triangles that shift and reassemble",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject breaks down into a low-poly 3D model of flat colored triangles that shift and reassemble",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-wireframe",
+  "name": "Wireframe",
+  "category": "Transform",
+  "description": "The subject and scene turn into a glowing green 3D wireframe mesh that rotates and pulses",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject and scene turn into a glowing green 3D wireframe mesh that rotates and pulses",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-point-cloud",
+  "name": "Point Cloud",
+  "category": "Transform",
+  "description": "The subject dissolves into a shimmering 3D point cloud of glowing dots, like a lidar scan",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject dissolves into a shimmering 3D point cloud of glowing dots, like a lidar scan",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-gas-transformation",
+  "name": "Gas Transformation",
+  "category": "Transform",
+  "description": "The subject's body dissolves into a cloud of colored gas that swirls and drifts while keeping their silhouette",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject's body dissolves into a cloud of colored gas that swirls and drifts while keeping their silhouette",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-bloom-mouth",
+  "name": "Bloom Mouth",
+  "category": "Nature",
+  "description": "The subject opens their mouth and petals and blooming flowers spill out in place of their tongue",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject opens their mouth and petals and blooming flowers spill out in place of their tongue",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-floral-eyes",
+  "name": "Floral Eyes",
+  "category": "Nature",
+  "description": "Vibrant flowers blossom out of the subject's eyes and spread across their face",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Vibrant flowers blossom out of the subject's eyes and spread across their face",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-garden-bloom",
+  "name": "Garden Bloom",
+  "category": "Nature",
+  "description": "Flowers and greenery sprout and bloom all over the subject's body until they are covered in a living garden",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Flowers and greenery sprout and bloom all over the subject's body until they are covered in a living garden",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-nature-bloom",
+  "name": "Nature Bloom",
+  "category": "Nature",
+  "description": "Plants, vines and flowers burst into bloom across the whole scene around the subject in a fast growth timelapse",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Plants, vines and flowers burst into bloom across the whole scene around the subject in a fast growth timelapse",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-sakura-petals",
+  "name": "Sakura Petals",
+  "category": "Nature",
+  "description": "A gust of wind fills the air with pink cherry blossom petals swirling around the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A gust of wind fills the air with pink cherry blossom petals swirling around the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-floating-fish",
+  "name": "Floating Fish",
+  "category": "Nature",
+  "description": "Light blue fish swim in from outside the frame and drift gracefully around the subject as if through invisible water",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Light blue fish swim in from outside the frame and drift gracefully around the subject as if through invisible water",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-glowing-fish",
+  "name": "Glowing Fish",
+  "category": "Nature",
+  "description": "Bioluminescent fish glide around the subject, casting soft radiant light",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Bioluminescent fish glide around the subject, casting soft radiant light",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-jelly-drift",
+  "name": "Jelly Drift",
+  "category": "Nature",
+  "description": "Translucent glowing jellyfish float into the frame and drift around the subject, who reaches out to touch them gently",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Translucent glowing jellyfish float into the frame and drift around the subject, who reaches out to touch them gently",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-black-tears",
+  "name": "Black Tears",
+  "category": "Horror",
+  "description": "Thick black liquid streams slowly from the subject's eyes down their cheeks",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Thick black liquid streams slowly from the subject's eyes down their cheeks",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-tentacles",
+  "name": "Tentacles",
+  "category": "Horror",
+  "description": "Slimy tentacles emerge from the subject's eyes, twisting and writhing as if alive",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Slimy tentacles emerge from the subject's eyes, twisting and writhing as if alive",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-skin-surge",
+  "name": "Skin Surge",
+  "category": "Horror",
+  "description": "Hands and strange organic shapes push out from under the subject's skin as if breaking through a living surface",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Hands and strange organic shapes push out from under the subject's skin as if breaking through a living surface",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-spiders-from-mouth",
+  "name": "Spiders from Mouth",
+  "category": "Horror",
+  "description": "The subject opens their mouth and a swarm of spiders crawls out and over their face",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject opens their mouth and a swarm of spiders crawls out and over their face",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-horror-face",
+  "name": "Horror Face",
+  "category": "Horror",
+  "description": "The subject's face suddenly contorts into a terrifying demonic grimace with hollow eyes as the lights flicker",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject's face suddenly contorts into a terrifying demonic grimace with hollow eyes as the lights flicker",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-paint-splash",
+  "name": "Paint Splash",
+  "category": "Stylize",
+  "description": "Bright paint splashes onto the subject from all sides in slow motion",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Bright paint splashes onto the subject from all sides in slow motion",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-datamosh",
+  "name": "Datamosh",
+  "category": "Stylize",
+  "description": "Glitchy datamosh effect: pixels smear and bleed between frames",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Glitchy datamosh effect: pixels smear and bleed between frames",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-lens-flare",
+  "name": "Lens Flare",
+  "category": "Stylize",
+  "description": "A cinematic anamorphic lens flare sweeps across the frame",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A cinematic anamorphic lens flare sweeps across the frame",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-glitch",
+  "name": "Glitch",
+  "category": "Stylize",
+  "description": "Digital glitch distortion with RGB split and scanlines",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Digital glitch distortion with RGB split and scanlines",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-dirty-lens",
+  "name": "Dirty Lens",
+  "category": "Stylize",
+  "description": "Smudges, dust and water drops on the lens catch the light as the camera drifts, raw and gritty",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Smudges, dust and water drops on the lens catch the light as the camera drifts, raw and gritty",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-paparazzi",
+  "name": "Paparazzi",
+  "category": "Stylize",
+  "description": "A barrage of camera flashes fires around the subject as unseen paparazzi crowd in, red-carpet chaos",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A barrage of camera flashes fires around the subject as unseen paparazzi crowd in, red-carpet chaos",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-x-ray",
+  "name": "X-Ray",
+  "category": "Stylize",
+  "description": "An X-ray scan sweeps across the subject, revealing their glowing skeleton beneath translucent skin",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. An X-ray scan sweeps across the subject, revealing their glowing skeleton beneath translucent skin",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-pixelated-face",
+  "name": "Pixelated Face",
+  "category": "Stylize",
+  "description": "The subject's face becomes a blocky pixel mosaic that shifts and reshuffles as they move",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject's face becomes a blocky pixel mosaic that shifts and reshuffles as they move",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-censorship",
+  "name": "Censorship",
+  "category": "Stylize",
+  "description": "Black censor bars and blur boxes pop onto the subject comically as they move, tabloid TV style",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Black censor bars and blur boxes pop onto the subject comically as they move, tabloid TV style",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-glow-trace",
+  "name": "Glow Trace",
+  "category": "Stylize",
+  "description": "Neon light trails trace the subject's outline and follow every movement in glowing streaks",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Neon light trails trace the subject's outline and follow every movement in glowing streaks",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-visor-x",
+  "name": "Visor X",
+  "category": "Stylize",
+  "description": "A futuristic holographic visor materializes over the subject's eyes, projecting a sci-fi HUD around them",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A futuristic holographic visor materializes over the subject's eyes, projecting a sci-fi HUD around them",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-squish",
+  "name": "Squish",
+  "category": "Playful",
+  "description": "Hands squish the subject like a soft, squishy toy",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Hands squish the subject like a soft, squishy toy",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-inflate",
+  "name": "Inflate",
+  "category": "Playful",
+  "description": "The subject inflates like a balloon and floats up",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject inflates like a balloon and floats up",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-deflate",
+  "name": "Deflate",
+  "category": "Playful",
+  "description": "The subject deflates like a balloon and shrinks",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject deflates like a balloon and shrinks",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-cakeify",
+  "name": "Cakeify",
+  "category": "Playful",
+  "description": "A knife cuts into the subject revealing it is a cake inside",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A knife cuts into the subject revealing it is a cake inside",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-crush",
+  "name": "Crush",
+  "category": "Playful",
+  "description": "A hydraulic press crushes the subject flat",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A hydraulic press crushes the subject flat",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-muscle-up",
+  "name": "Muscle Up",
+  "category": "Playful",
+  "description": "The subject flexes as their muscles grow huge",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject flexes as their muscles grow huge",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-push-to-glass",
+  "name": "Push To Glass",
+  "category": "Playful",
+  "description": "The subject is pushed forward against an invisible glass pane, their face and hands squashing comically flat against it",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject is pushed forward against an invisible glass pane, their face and hands squashing comically flat against it",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-super-fast-run",
+  "name": "Super Fast Run",
+  "category": "Playful",
+  "description": "The subject takes off running at superhuman speed, leaving a blur of afterimages and a gust of wind behind",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject takes off running at superhuman speed, leaving a blur of afterimages and a gust of wind behind",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-starship-troopers",
+  "name": "Starship Troopers",
+  "category": "Playful",
+  "description": "The subject suits up in sci-fi trooper armor and charges forward with a squad as dropships streak across the sky",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject suits up in sci-fi trooper armor and charges forward with a squad as dropships streak across the sky",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-wonderland",
+  "name": "Wonderland",
+  "category": "Playful",
+  "description": "The world around the subject warps into a whimsical wonderland of giant mushrooms, floating teacups and swirling colors",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The world around the subject warps into a whimsical wonderland of giant mushrooms, floating teacups and swirling colors",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-earth-zoom-out",
+  "name": "Earth Zoom Out",
+  "category": "Scale",
+  "description": "The camera zooms out from the subject all the way to space, revealing the planet",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera zooms out from the subject all the way to space, revealing the planet",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-tiny-planet",
+  "name": "Tiny Planet",
+  "category": "Scale",
+  "description": "The scene curls into a tiny planet around the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The scene curls into a tiny planet around the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-giant",
+  "name": "Giant",
+  "category": "Scale",
+  "description": "The subject grows into a giant towering over the city",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject grows into a giant towering over the city",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-giant-people",
+  "name": "Giant People",
+  "category": "Scale",
+  "description": "Colossal people as tall as skyscrapers walk through the city behind the subject, who looks up in awe",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Colossal people as tall as skyscrapers walk through the city behind the subject, who looks up in awe",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-aquarium",
+  "name": "Aquarium",
+  "category": "Viral",
+  "description": "The room fills with water like a giant aquarium, colorful fish and bubbles swirling around the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The room fills with water like a giant aquarium, colorful fish and bubbles swirling around the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-atomic",
+  "name": "Atomic",
+  "category": "Viral",
+  "description": "A blinding flash on the horizon behind the subject blooms into a mushroom cloud as the shockwave blows their hair back",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A blinding flash on the horizon behind the subject blooms into a mushroom cloud as the shockwave blows their hair back",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-attack-of-clones",
+  "name": "Attack of Clones",
+  "category": "Viral",
+  "description": "Dozens of identical clones of the subject march in from every side and surround them",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Dozens of identical clones of the subject march in from every side and surround them",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-beach-ride",
+  "name": "Beach Ride",
+  "category": "Viral",
+  "description": "The subject rides along a sunny beach at the water's edge, wind in their hair, waves sparkling, the camera tracking beside them",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject rides along a sunny beach at the water's edge, wind in their hair, waves sparkling, the camera tracking beside them",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-beast-appearance",
+  "name": "Beast Appearance",
+  "category": "Viral",
+  "description": "A huge fantastical beast emerges from the shadows behind the subject and towers over them",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A huge fantastical beast emerges from the shadows behind the subject and towers over them",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-boiling-point",
+  "name": "Boiling Point",
+  "category": "Viral",
+  "description": "The subject gets angrier and angrier, turning red as steam blasts from their ears like a boiling kettle",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject gets angrier and angrier, turning red as steam blasts from their ears like a boiling kettle",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-buddy",
+  "name": "Buddy",
+  "category": "Viral",
+  "description": "A friendly cute companion creature pops into the frame and snuggles up next to the subject, who laughs and hugs it",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A friendly cute companion creature pops into the frame and snuggles up next to the subject, who laughs and hugs it",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-car-drive",
+  "name": "Car Drive",
+  "category": "Viral",
+  "description": "The subject drives a convertible along a scenic coastal road, hand on the wheel, hair blowing, filmed from the passenger side",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject drives a convertible along a scenic coastal road, hand on the wheel, hair blowing, filmed from the passenger side",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-clothes-rain",
+  "name": "Clothes Rain",
+  "category": "Viral",
+  "description": "Clothes rain down from the sky around the subject, shirts and jackets fluttering and piling up at their feet",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Clothes rain down from the sky around the subject, shirts and jackets fluttering and piling up at their feet",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-color-rain",
+  "name": "Color Rain",
+  "category": "Viral",
+  "description": "Rain of vivid paint colors pours over the subject, streaking their clothes and the scene in rainbow hues",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Rain of vivid paint colors pours over the subject, streaking their clothes and the scene in rainbow hues",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-cotton-cloud",
+  "name": "Cotton Cloud",
+  "category": "Viral",
+  "description": "Soft fluffy cotton-candy clouds drift in and the subject sinks into them, floating in a pastel dreamscape",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Soft fluffy cotton-candy clouds drift in and the subject sinks into them, floating in a pastel dreamscape",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-crying",
+  "name": "Crying",
+  "category": "Viral",
+  "description": "The subject's lip trembles and they burst into dramatic tears, sobbing as tears stream down their cheeks",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject's lip trembles and they burst into dramatic tears, sobbing as tears stream down their cheeks",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-dream-date",
+  "name": "Dream Date",
+  "category": "Viral",
+  "description": "A romantic date unfolds: candles, string lights and a sunset table appear around the subject as a date leans in smiling",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A romantic date unfolds: candles, string lights and a sunset table appear around the subject as a date leans in smiling",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-drunk-master",
+  "name": "Drunk Master",
+  "category": "Viral",
+  "description": "The subject sways and staggers in a comically drunken kung-fu style, then snaps into a flawless martial-arts pose",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject sways and staggers in a comically drunken kung-fu style, then snaps into a flawless martial-arts pose",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-explosion",
+  "name": "Explosion",
+  "category": "Viral",
+  "description": "A huge explosion erupts behind the subject as they walk calmly away from it, eyes fixed straight ahead, action-movie style",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A huge explosion erupts behind the subject as they walk calmly away from it, eyes fixed straight ahead, action-movie style",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-fairies-around",
+  "name": "Fairies Around",
+  "category": "Viral",
+  "description": "Tiny glowing fairies flutter around the subject, leaving trails of sparkling dust",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Tiny glowing fairies flutter around the subject, leaving trails of sparkling dust",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-firework",
+  "name": "Firework",
+  "category": "Viral",
+  "description": "Colorful fireworks burst in the night sky behind the subject, lighting their face in flashes of color",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Colorful fireworks burst in the night sky behind the subject, lighting their face in flashes of color",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-flashback",
+  "name": "Flashback",
+  "category": "Viral",
+  "description": "The frame shifts into a hazy sepia flashback as younger memories of the subject flicker past, then returns to the present",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The frame shifts into a hazy sepia flashback as younger memories of the subject flicker past, then returns to the present",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-giant-grab",
+  "name": "Giant Grab",
+  "category": "Viral",
+  "description": "A gigantic hand reaches down from the sky, grabs the subject and lifts them out of the frame",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A gigantic hand reaches down from the sky, grabs the subject and lifts them out of the frame",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-group-photo",
+  "name": "Group Photo",
+  "category": "Viral",
+  "description": "Friends rush into the frame around the subject and squeeze together for a cheerful group photo as a flash goes off",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Friends rush into the frame around the subject and squeeze together for a cheerful group photo as a flash goes off",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-helicopter-escape",
+  "name": "Helicopter Escape",
+  "category": "Viral",
+  "description": "A helicopter swoops in overhead, a rope ladder drops and the subject grabs it and is lifted away in an action-movie escape",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A helicopter swoops in overhead, a rope ladder drops and the subject grabs it and is lifted away in an action-movie escape",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-live-concert",
+  "name": "Live Concert",
+  "category": "Viral",
+  "description": "The subject performs on a huge concert stage with blazing lights, smoke and a massive crowd cheering",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject performs on a huge concert stage with blazing lights, smoke and a massive crowd cheering",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-look-boom",
+  "name": "Look, Boom!",
+  "category": "Viral",
+  "description": "The subject points at something off-screen, everyone looks, and a comic boom explosion goes off right where they pointed",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject points at something off-screen, everyone looks, and a comic boom explosion goes off right where they pointed",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-money-rain",
+  "name": "Money Rain",
+  "category": "Viral",
+  "description": "Banknotes rain down from above and swirl around the subject, who catches them and throws them in the air",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Banknotes rain down from above and swirl around the subject, who catches them and throws them in the air",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-monstrosity",
+  "name": "Monstrosity",
+  "category": "Viral",
+  "description": "The subject slowly mutates into a grotesque monster, limbs stretching and skin twisting",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject slowly mutates into a grotesque monster, limbs stretching and skin twisting",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-mystification",
+  "name": "Mystification",
+  "category": "Viral",
+  "description": "Mystical runes and glowing symbols appear in the air around the subject, swirling as an arcane fog rises",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Mystical runes and glowing symbols appear in the air around the subject, swirling as an arcane fog rises",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-northern-lights",
+  "name": "Northern Lights",
+  "category": "Viral",
+  "description": "Shimmering green and purple aurora ripples across the night sky above the subject as the camera tilts up",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Shimmering green and purple aurora ripples across the night sky above the subject as the camera tilts up",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-oni-mask",
+  "name": "Oni Mask",
+  "category": "Viral",
+  "description": "A red Japanese oni demon mask materializes over the subject's face in a swirl of smoke as their eyes glow",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A red Japanese oni demon mask materializes over the subject's face in a swirl of smoke as their eyes glow",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-outfit-switch",
+  "name": "Outfit Switch",
+  "category": "Viral",
+  "description": "The subject spins and their outfit instantly switches to a completely different look with a flash of light",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject spins and their outfit instantly switches to a completely different look with a flash of light",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-pizza-fall",
+  "name": "Pizza Fall",
+  "category": "Viral",
+  "description": "Pizza slices rain down from the sky onto the subject, who tries to catch them in their mouth",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Pizza slices rain down from the sky onto the subject, who tries to catch them in their mouth",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-plasma-explosion",
+  "name": "Plasma Explosion",
+  "category": "Viral",
+  "description": "A sphere of glowing blue plasma charges in the subject's hands and explodes outward in a crackling shockwave",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A sphere of glowing blue plasma charges in the subject's hands and explodes outward in a crackling shockwave",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-pool-jump",
+  "name": "Pool Jump",
+  "category": "Viral",
+  "description": "The subject leaps backward into a sparkling swimming pool in slow motion, a big splash erupting",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject leaps backward into a sparkling swimming pool in slow motion, a big splash erupting",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-raven-transition",
+  "name": "Raven Transition",
+  "category": "Viral",
+  "description": "A flock of black ravens bursts from the subject's body and swirls around the frame, then reforms them",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A flock of black ravens bursts from the subject's body and swirls around the frame, then reforms them",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-red-carpet",
+  "name": "Red Carpet",
+  "category": "Viral",
+  "description": "The subject walks the red carpet at a premiere, posing for the cameras as flashes pop and fans cheer",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject walks the red carpet at a premiere, posing for the cameras as flashes pop and fans cheer",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-seamless-transition",
+  "name": "Seamless Transition",
+  "category": "Viral",
+  "description": "The camera pushes through a detail of the scene and seamlessly emerges into a new location with the subject in the same pose",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera pushes through a detail of the scene and seamlessly emerges into a new location with the subject in the same pose",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-shocked",
+  "name": "Shocked",
+  "category": "Viral",
+  "description": "The subject's jaw drops and their eyes go wide in exaggerated shock as the camera snap-zooms in",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject's jaw drops and their eyes go wide in exaggerated shock as the camera snap-zooms in",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-spirit-animal",
+  "name": "Spirit Animal",
+  "category": "Viral",
+  "description": "A glowing translucent spirit animal materializes beside the subject and walks around them protectively",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A glowing translucent spirit animal materializes beside the subject and walks around them protectively",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-tattoo-animation",
+  "name": "Tattoo Animation",
+  "category": "Viral",
+  "description": "Ink tattoos appear on the subject's skin and come alive, the drawings crawling and moving across their arms",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Ink tattoos appear on the subject's skin and come alive, the drawings crawling and moving across their arms",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-train-rush",
+  "name": "Train Rush",
+  "category": "Viral",
+  "description": "A high-speed train rushes past right behind the subject, wind whipping their hair and clothes, motion blur streaking",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A high-speed train rushes past right behind the subject, wind whipping their hair and clothes, motion blur streaking",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-turning-monkey",
+  "name": "Turning Monkey",
+  "category": "Viral",
+  "description": "The subject turns their head and, mid-turn, morphs into a monkey with the same outfit and expression",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject turns their head and, mid-turn, morphs into a monkey with the same outfit and expression",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-ballet",
+  "name": "Ballet",
+  "category": "UGC",
+  "description": "The subject performs graceful ballet turns and an arabesque in a bright studio, filmed on a phone",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject performs graceful ballet turns and an arabesque in a bright studio, filmed on a phone",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-eating",
+  "name": "Eating",
+  "category": "UGC",
+  "description": "The subject takes a bite of their food and reacts with delight to the phone camera, casual creator vlog style",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject takes a bite of their food and reacts with delight to the phone camera, casual creator vlog style",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-fix-and-pose",
+  "name": "Fix and Pose",
+  "category": "UGC",
+  "description": "The subject fixes their hair and outfit in front of the phone camera, then snaps into a confident pose",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject fixes their hair and outfit in front of the phone camera, then snaps into a confident pose",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-hair-style",
+  "name": "Hair Style",
+  "category": "UGC",
+  "description": "The subject flips and runs their fingers through their hair, showing off a fresh hairstyle to the phone camera",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject flips and runs their fingers through their hair, showing off a fresh hairstyle to the phone camera",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-handheld-run",
+  "name": "Handheld Run",
+  "category": "UGC",
+  "description": "Shaky phone footage running alongside the subject as they jog and laugh, authentic and energetic",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Shaky phone footage running alongside the subject as they jog and laugh, authentic and energetic",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-happy",
+  "name": "Happy",
+  "category": "UGC",
+  "description": "The subject breaks into a big genuine smile and laughs toward the phone camera",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject breaks into a big genuine smile and laughs toward the phone camera",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-happy-mode",
+  "name": "Happy Mode",
+  "category": "UGC",
+  "description": "The subject bounces with joy, dancing a little and cheering at the phone camera",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject bounces with joy, dancing a little and cheering at the phone camera",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-angry-mode",
+  "name": "Angry Mode",
+  "category": "UGC",
+  "description": "The subject frowns, crosses their arms and rants angrily at the phone camera with exaggerated gestures",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject frowns, crosses their arms and rants angrily at the phone camera with exaggerated gestures",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-morning-routine",
+  "name": "Morning Routine",
+  "category": "UGC",
+  "description": "Morning routine vlog: the subject stretches by a sunny window, sips coffee and smiles at the phone camera",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Morning routine vlog: the subject stretches by a sunny window, sips coffee and smiles at the phone camera",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-motor-ride",
+  "name": "Motor Ride",
+  "category": "UGC",
+  "description": "The subject rides a motorbike down an open road, filmed on a phone from the back seat, wind rushing",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject rides a motorbike down an open road, filmed on a phone from the back seat, wind rushing",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-outfit-check",
+  "name": "Outfit Check",
+  "category": "UGC",
+  "description": "The subject shows off their outfit to a mirror phone camera, turning from side to side and posing",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject shows off their outfit to a mirror phone camera, turning from side to side and posing",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-peak-moment",
+  "name": "Peak Moment",
+  "category": "UGC",
+  "description": "The subject reaches a mountain summit and throws their arms up in triumph as the phone camera pans to the view",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject reaches a mountain summit and throws their arms up in triumph as the phone camera pans to the view",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-plate-check",
+  "name": "Plate Check",
+  "category": "UGC",
+  "description": "The phone camera tilts down to show off a beautiful plate of food, then back up to the subject's excited face",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The phone camera tilts down to show off a beautiful plate of food, then back up to the subject's excited face",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-saint-glow",
+  "name": "Saint Glow",
+  "category": "UGC",
+  "description": "A soft heavenly halo of golden light glows behind the subject's head as warm light rays fill the frame",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A soft heavenly halo of golden light glows behind the subject's head as warm light rays fill the frame",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-sand-cut",
+  "name": "Sand Cut",
+  "category": "UGC",
+  "description": "A sweep of sand blows across the lens and wipes to the subject in a new pose on a sunny beach",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A sweep of sand blows across the lens and wipes to the subject in a new pose on a sunny beach",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-selfie",
+  "name": "Selfie",
+  "category": "UGC",
+  "description": "Front-facing selfie video: the subject holds the phone at arm's length, chatting and smiling naturally",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Front-facing selfie video: the subject holds the phone at arm's length, chatting and smiling naturally",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-selfie-outfit",
+  "name": "Selfie Outfit",
+  "category": "UGC",
+  "description": "Selfie video where the subject tilts the phone down to show off their outfit, then back up to their face",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Selfie video where the subject tilts the phone down to show off their outfit, then back up to their face",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-selfie-posing",
+  "name": "Selfie Posing",
+  "category": "UGC",
+  "description": "The subject strikes a series of quick playful poses in a selfie video, changing angles each beat",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject strikes a series of quick playful poses in a selfie video, changing angles each beat",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-static-posing",
+  "name": "Static Posing",
+  "category": "UGC",
+  "description": "The phone stays on a tripod as the subject cycles through several stylish poses, natural and confident",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The phone stays on a tripod as the subject cycles through several stylish poses, natural and confident",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-sunglasses",
+  "name": "Sunglasses",
+  "category": "UGC",
+  "description": "The subject slides on a pair of sunglasses with a cool smirk at the phone camera",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject slides on a pair of sunglasses with a cool smirk at the phone camera",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-yacht",
+  "name": "Yacht",
+  "category": "UGC",
+  "description": "The subject relaxes on the deck of a luxury yacht cruising turquoise water, phone camera panning across the view",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject relaxes on the deck of a luxury yacht cruising turquoise water, phone camera panning across the view",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-balloon",
+  "name": "Balloon",
+  "category": "Commercial",
+  "description": "Colorful balloons lift the product or subject gently into the air against a clean studio backdrop",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Colorful balloons lift the product or subject gently into the air against a clean studio backdrop",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-exploded-view",
+  "name": "Exploded View",
+  "category": "Commercial",
+  "description": "The product separates into its individual components which float apart in a clean exploded view, then reassemble",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The product separates into its individual components which float apart in a clean exploded view, then reassemble",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-column-wipe",
+  "name": "Column Wipe",
+  "category": "Transitions",
+  "description": "Vertical columns flip one after another across the frame, wiping from the start frame to the end frame",
+  "recipe": "wan22-flf2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Vertical columns flip one after another across the frame, wiping from the start frame to the end frame",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   },
+   {
+    "key": "endImage",
+    "label": "End frame",
+    "accept": "image",
+    "required": true,
+    "hint": "Where the transition lands"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-display-transition",
+  "name": "Display Transition",
+  "category": "Transitions",
+  "description": "The camera pushes into a screen in the start frame, and the display content becomes the end frame as it fills the view",
+  "recipe": "wan22-flf2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera pushes into a screen in the start frame, and the display content becomes the end frame as it fills the view",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   },
+   {
+    "key": "endImage",
+    "label": "End frame",
+    "accept": "image",
+    "required": true,
+    "hint": "Where the transition lands"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-flame-transition",
+  "name": "Flame Transition",
+  "category": "Transitions",
+  "description": "Flames sweep across the frame and burn away the start frame, revealing the end frame beneath",
+  "recipe": "wan22-flf2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Flames sweep across the frame and burn away the start frame, revealing the end frame beneath",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   },
+   {
+    "key": "endImage",
+    "label": "End frame",
+    "accept": "image",
+    "required": true,
+    "hint": "Where the transition lands"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-hand-transition",
+  "name": "Hand Transition",
+  "category": "Transitions",
+  "description": "A hand swipes across the lens, covering the start frame, and pulls away to reveal the end frame",
+  "recipe": "wan22-flf2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A hand swipes across the lens, covering the start frame, and pulls away to reveal the end frame",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   },
+   {
+    "key": "endImage",
+    "label": "End frame",
+    "accept": "image",
+    "required": true,
+    "hint": "Where the transition lands"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-hole-transition",
+  "name": "Hole Transition",
+  "category": "Transitions",
+  "description": "A hole opens in the middle of the start frame and the camera dives through it into the end frame",
+  "recipe": "wan22-flf2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A hole opens in the middle of the start frame and the camera dives through it into the end frame",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   },
+   {
+    "key": "endImage",
+    "label": "End frame",
+    "accept": "image",
+    "required": true,
+    "hint": "Where the transition lands"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-jump-transition",
+  "name": "Jump Transition",
+  "category": "Transitions",
+  "description": "The subject jumps toward the camera and lands in the end frame's location, matched on the action",
+  "recipe": "wan22-flf2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject jumps toward the camera and lands in the end frame's location, matched on the action",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   },
+   {
+    "key": "endImage",
+    "label": "End frame",
+    "accept": "image",
+    "required": true,
+    "hint": "Where the transition lands"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-melt-transition",
+  "name": "Melt Transition",
+  "category": "Transitions",
+  "description": "The start frame melts and drips away like liquid, revealing the end frame underneath",
+  "recipe": "wan22-flf2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The start frame melts and drips away like liquid, revealing the end frame underneath",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   },
+   {
+    "key": "endImage",
+    "label": "End frame",
+    "accept": "image",
+    "required": true,
+    "hint": "Where the transition lands"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-smoke-transition",
+  "name": "Smoke Transition",
+  "category": "Transitions",
+  "description": "Thick smoke billows across the frame, swallowing the start frame, and clears on the end frame",
+  "recipe": "wan22-flf2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Thick smoke billows across the frame, swallowing the start frame, and clears on the end frame",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   },
+   {
+    "key": "endImage",
+    "label": "End frame",
+    "accept": "image",
+    "required": true,
+    "hint": "Where the transition lands"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-splash-transition",
+  "name": "Splash Transition",
+  "category": "Transitions",
+  "description": "A splash of water bursts across the lens, washing the start frame away and settling on the end frame",
+  "recipe": "wan22-flf2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A splash of water bursts across the lens, washing the start frame away and settling on the end frame",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   },
+   {
+    "key": "endImage",
+    "label": "End frame",
+    "accept": "image",
+    "required": true,
+    "hint": "Where the transition lands"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-trucksition",
+  "name": "Trucksition",
+  "category": "Transitions",
+  "description": "A truck drives across the foreground, blocking the view, and when it passes the scene has become the end frame",
+  "recipe": "wan22-flf2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A truck drives across the foreground, blocking the view, and when it passes the scene has become the end frame",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   },
+   {
+    "key": "endImage",
+    "label": "End frame",
+    "accept": "image",
+    "required": true,
+    "hint": "Where the transition lands"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-studio-slide",
+  "name": "Studio Slide",
+  "category": "Blockbuster",
+  "description": "The subject slides sideways across a seamless studio floor in one smooth motion as the camera glides with them, then strikes a pose",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject slides sideways across a seamless studio floor in one smooth motion as the camera glides with them, then strikes a pose",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-wild-ride",
+  "name": "Wild Ride",
+  "category": "Blockbuster",
+  "description": "The subject clings on as whatever they are standing on launches into a wild high-speed ride, the world blurring past",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject clings on as whatever they are standing on launches into a wild high-speed ride, the world blurring past",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-smash-and-grab",
+  "name": "Smash and Grab",
+  "category": "Blockbuster",
+  "description": "Glass shatters in slow motion as the subject smashes through a window, grabs a glowing prize and runs",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Glass shatters in slow motion as the subject smashes through a window, grabs a glowing prize and runs",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-high-flip",
+  "name": "High Flip",
+  "category": "Blockbuster",
+  "description": "The subject launches into a huge backflip high into the air, slow motion at the peak, then lands perfectly",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject launches into a huge backflip high into the air, slow motion at the peak, then lands perfectly",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-street-colossus",
+  "name": "Street Colossus",
+  "category": "Blockbuster",
+  "description": "The subject rises to colossal size in the middle of the street, stepping over cars as people scatter below",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject rises to colossal size in the middle of the street, stepping over cars as people scatter below",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-cutout",
+  "name": "Cutout",
+  "category": "Blockbuster",
+  "description": "The subject peels out of the scene as a flat paper cutout and flutters through the frame before landing back in place",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject peels out of the scene as a flat paper cutout and flutters through the frame before landing back in place",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-selfception",
+  "name": "Selfception",
+  "category": "Blockbuster",
+  "description": "The camera pushes into the subject's phone screen to find the same scene inside, again and again, an infinite recursive loop",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera pushes into the subject's phone screen to find the same scene inside, again and again, an infinite recursive loop",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-act-natural",
+  "name": "Act Natural",
+  "category": "Blockbuster",
+  "description": "Chaos erupts around the subject — things fly and explode — while they stand perfectly still and act completely natural",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Chaos erupts around the subject — things fly and explode — while they stand perfectly still and act completely natural",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-world-morphing",
+  "name": "World Morphing",
+  "category": "Blockbuster",
+  "description": "The environment around the subject morphs fluidly through several different worlds while they stay in place",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The environment around the subject morphs fluidly through several different worlds while they stay in place",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-lacewalker",
+  "name": "Lacewalker",
+  "category": "Blockbuster",
+  "description": "Delicate white lace patterns grow across the subject's body and clothing as they walk forward gracefully",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Delicate white lace patterns grow across the subject's body and clothing as they walk forward gracefully",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-burning-man",
+  "name": "Burning Man",
+  "category": "Blockbuster",
+  "description": "The subject walks calmly toward the camera while fully engulfed in flames, a stunt-performer fire burn",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject walks calmly toward the camera while fully engulfed in flames, a stunt-performer fire burn",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-boarding-pass",
+  "name": "Boarding Pass",
+  "category": "Blockbuster",
+  "description": "A giant boarding pass flies into frame, the subject steps through it and lands in a sunny travel destination",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A giant boarding pass flies into frame, the subject steps through it and lands in a sunny travel destination",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-monster-dab",
+  "name": "Monster Dab",
+  "category": "Blockbuster",
+  "description": "A huge friendly monster appears behind the subject and they both hit a dab at the same time",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A huge friendly monster appears behind the subject and they both hit a dab at the same time",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-floating-fall",
+  "name": "Floating Fall",
+  "category": "Blockbuster",
+  "description": "The subject tips backward and falls slowly, floating weightlessly through the air as if gravity has softened",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject tips backward and falls slowly, floating weightlessly through the air as if gravity has softened",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-lidar-transition",
+  "name": "Lidar Transition",
+  "category": "Blockbuster",
+  "description": "A lidar scanning wave sweeps across the scene, turning it into a glowing point-cloud scan that rebuilds as a new reality",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A lidar scanning wave sweeps across the scene, turning it into a glowing point-cloud scan that rebuilds as a new reality",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-architecture-wave",
+  "name": "Architecture Wave",
+  "category": "Blockbuster",
+  "description": "The buildings behind the subject ripple and fold like a wave, the city bending in a mind-bending Inception-style move",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The buildings behind the subject ripple and fold like a wave, the city bending in a mind-bending Inception-style move",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-clones",
+  "name": "Clones",
+  "category": "Blockbuster",
+  "description": "Several clones of the subject step out from their body, each doing a different action in the same scene",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Several clones of the subject step out from their body, each doing a different action in the same scene",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-infinite-clones",
+  "name": "Infinite Clones",
+  "category": "Blockbuster",
+  "description": "The camera pulls back to reveal endless rows of identical clones of the subject stretching to the horizon",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The camera pulls back to reveal endless rows of identical clones of the subject stretching to the horizon",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-scrapbook-collage",
+  "name": "Scrapbook Collage",
+  "category": "Blockbuster",
+  "description": "The scene breaks into a handmade scrapbook collage of cutout photos, tape and doodles that animates around the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The scene breaks into a handmade scrapbook collage of cutout photos, tape and doodles that animates around the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-stop-world",
+  "name": "Stop World",
+  "category": "Blockbuster",
+  "description": "The subject snaps their fingers and the whole world freezes — people, birds and water hang in mid-air — while they walk through it",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject snaps their fingers and the whole world freezes — people, birds and water hang in mid-air — while they walk through it",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-agamemnon",
+  "name": "Agamemnon",
+  "category": "Blockbuster",
+  "description": "The subject becomes an ancient Greek warrior king in bronze armor and red cape, raising a sword before a vast army on an epic battlefield",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject becomes an ancient Greek warrior king in bronze armor and red cape, raising a sword before a vast army on an epic battlefield",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-fallen-angel",
+  "name": "Fallen Angel",
+  "category": "Blockbuster",
+  "description": "Dark ragged wings burst from the subject's back as they fall from the sky and land in a crouch amid scattering black feathers",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Dark ragged wings burst from the subject's back as they fall from the sky and land in a crouch amid scattering black feathers",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-cyclope",
+  "name": "Cyclope",
+  "category": "Blockbuster",
+  "description": "The subject's two eyes merge into a single large cyclops eye in the middle of their face, which blinks at the camera",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject's two eyes merge into a single large cyclops eye in the middle of their face, which blinks at the camera",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-frozen-in-motion",
+  "name": "Frozen in Motion",
+  "category": "Blockbuster",
+  "description": "Mid-action the subject freezes, droplets and debris suspended around them, as the camera drifts slowly through the frozen moment",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Mid-action the subject freezes, droplets and debris suspended around them, as the camera drifts slowly through the frozen moment",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-vanish",
+  "name": "Vanish",
+  "category": "Blockbuster",
+  "description": "With a flick of the wrist, the subject vanishes in a puff of glittering smoke, leaving the scene empty",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. With a flick of the wrist, the subject vanishes in a puff of glittering smoke, leaving the scene empty",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-mighty-fighter",
+  "name": "Mighty Fighter",
+  "category": "Blockbuster",
+  "description": "The subject unleashes a flurry of martial-arts strikes with anime-style impact bursts and speed lines",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject unleashes a flurry of martial-arts strikes with anime-style impact bursts and speed lines",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-pigeons",
+  "name": "Pigeons",
+  "category": "Blockbuster",
+  "description": "A huge flock of pigeons bursts up around the subject and swirls through the frame in slow motion",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A huge flock of pigeons bursts up around the subject and swirls through the frame in slow motion",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-fairytale-castle",
+  "name": "Fairytale Castle",
+  "category": "Blockbuster",
+  "description": "A magical fairytale castle rises in the distance behind the subject as sparkles swirl and fireworks burst above it",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A magical fairytale castle rises in the distance behind the subject as sparkles swirl and fireworks burst above it",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-superstar",
+  "name": "Superstar",
+  "category": "Blockbuster",
+  "description": "Stage lights snap on and the subject is revealed as a superstar on a glittering stage, confetti falling and crowd roaring",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Stage lights snap on and the subject is revealed as a superstar on a glittering stage, confetti falling and crowd roaring",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-pearl-earring",
+  "name": "Pearl Earring",
+  "category": "Blockbuster",
+  "description": "The subject becomes a living Dutch Golden Age painting in a blue and gold head wrap with a pearl earring, glancing over their shoulder",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject becomes a living Dutch Golden Age painting in a blue and gold head wrap with a pearl earring, glancing over their shoulder",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-skatedog",
+  "name": "Skatedog",
+  "category": "Blockbuster",
+  "description": "A dog on a skateboard rolls into the frame beside the subject and they cruise down the street together",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A dog on a skateboard rolls into the frame beside the subject and they cruise down the street together",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-blue-depth",
+  "name": "Blue Depth",
+  "category": "Blockbuster",
+  "description": "The scene sinks into the deep blue ocean, light rays shimmering down as the subject floats weightlessly underwater",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The scene sinks into the deep blue ocean, light rays shimmering down as the subject floats weightlessly underwater",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-moonwalk",
+  "name": "Moonwalk",
+  "category": "Blockbuster",
+  "description": "The subject performs a flawless moonwalk, gliding backward smoothly under a single spotlight",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject performs a flawless moonwalk, gliding backward smoothly under a single spotlight",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-dolphin-ride",
+  "name": "Dolphin Ride",
+  "category": "Blockbuster",
+  "description": "The subject rides on the back of a leaping dolphin across sparkling ocean waves",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject rides on the back of a leaping dolphin across sparkling ocean waves",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-monet-muse",
+  "name": "Monet Muse",
+  "category": "Blockbuster",
+  "description": "The scene dissolves into a living impressionist Monet painting with soft dabs of light and water lilies, the subject gently moving within it",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The scene dissolves into a living impressionist Monet painting with soft dabs of light and water lilies, the subject gently moving within it",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-acid",
+  "name": "Neon Melt",
+  "category": "Mixed Media",
+  "description": "Neon colours bleed and warp around the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Acid-trip restyle: neon colors bleed and warp, outlines vibrate and the image pulses with psychedelic distortion",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-akrill",
+  "name": "Acrylic",
+  "category": "Mixed Media",
+  "description": "Thick acrylic brushwork ripples across the scene",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Thick acrylic paint restyle: bold impasto brushstrokes ripple across the moving scene",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-broken-mirror",
+  "name": "Broken Mirror",
+  "category": "Mixed Media",
+  "description": "The image fractures into shards of a broken mirror, each piece reflecting the subject from a slightly different angle as they move",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The image fractures into shards of a broken mirror, each piece reflecting the subject from a slightly different angle as they move",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-bubbles",
+  "name": "Bubbles",
+  "category": "Mixed Media",
+  "description": "Iridescent soap bubbles float through the frame, each one reflecting and refracting the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Iridescent soap bubbles float through the frame, each one reflecting and refracting the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-cannabis",
+  "name": "Smoke Haze",
+  "category": "Mixed Media",
+  "description": "A soft green haze and drifting smoke around the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Hazy green-tinted restyle with drifting leaf silhouettes and soft smoky glow around the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-canvas",
+  "name": "Canvas",
+  "category": "Mixed Media",
+  "description": "The moving scene is painted onto textured canvas, brushstrokes and canvas weave visible as the subject moves",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The moving scene is painted onto textured canvas, brushstrokes and canvas weave visible as the subject moves",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-cold-vision",
+  "name": "Cold Vision",
+  "category": "Mixed Media",
+  "description": "The subject glows in false-color heat signature against a cold blue background",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Thermal camera restyle: the subject glows in false-color heat signature against a cold blue background",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-comic",
+  "name": "Comic",
+  "category": "Mixed Media",
+  "description": "Bold ink outlines, halftone dots and flat colors, with action lines as the subject moves",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Comic book restyle: bold ink outlines, halftone dots and flat colors, with action lines as the subject moves",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-flash-comic",
+  "name": "Flash Comic",
+  "category": "Mixed Media",
+  "description": "Rapid comic panels flash in sync with the motion, the subject popping between inked halftone frames",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Rapid comic panels flash in sync with the motion, the subject popping between inked halftone frames",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-fragments",
+  "name": "Fragments",
+  "category": "Mixed Media",
+  "description": "The image breaks into floating geometric fragments that drift and reassemble around the moving subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The image breaks into floating geometric fragments that drift and reassemble around the moving subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-hand-paint",
+  "name": "Hand Paint",
+  "category": "Mixed Media",
+  "description": "Every frame looks freshly painted with loose, wobbling brushstrokes",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Hand-painted animation restyle: every frame looks freshly painted with loose, wobbling brushstrokes",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-lsd",
+  "name": "Kaleido",
+  "category": "Mixed Media",
+  "description": "Colours cycle through the rainbow and trail every move",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Kaleidoscopic psychedelic restyle: colors cycle through rainbow hues, patterns breathe and trails follow every movement",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-lava",
+  "name": "Lava",
+  "category": "Mixed Media",
+  "description": "The scene glows orange and black, the subject's outline flowing like magma",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Molten lava restyle: the scene glows orange and black, the subject's outline flowing like magma",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-layer-mixed-media",
+  "name": "Layer Mixed Media",
+  "category": "Mixed Media",
+  "description": "Layered mixed-media collage: paper textures, paint strokes, sketch lines and photo cutouts stack and shift over the moving subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Layered mixed-media collage: paper textures, paint strokes, sketch lines and photo cutouts stack and shift over the moving subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-magazine",
+  "name": "Magazine",
+  "category": "Mixed Media",
+  "description": "The frame becomes a printed editorial spread with halftone print texture and typography blocks around the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Glossy magazine restyle: the frame becomes a printed editorial spread with halftone print texture and typography blocks around the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-marble",
+  "name": "Marble",
+  "category": "Mixed Media",
+  "description": "The subject and scene appear carved from veined white marble that moves like a living sculpture",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Marble restyle: the subject and scene appear carved from veined white marble that moves like a living sculpture",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-modern",
+  "name": "Modern",
+  "category": "Mixed Media",
+  "description": "Flat bold color fields and clean geometric shapes reinterpret the scene as it moves",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Modern-art restyle: flat bold color fields and clean geometric shapes reinterpret the scene as it moves",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-multiverse",
+  "name": "Multiverse",
+  "category": "Mixed Media",
+  "description": "The frame splits into versions of the subject from parallel universes in different art styles, all moving in sync",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The frame splits into versions of the subject from parallel universes in different art styles, all moving in sync",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-noir",
+  "name": "Noir",
+  "category": "Mixed Media",
+  "description": "High-contrast black and white, venetian-blind shadows and smoky atmosphere",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Film noir restyle: high-contrast black and white, venetian-blind shadows and smoky atmosphere",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-ocean",
+  "name": "Ocean",
+  "category": "Mixed Media",
+  "description": "Caustic underwater light ripples over the scene in deep blue tones as bubbles rise",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Ocean restyle: caustic underwater light ripples over the scene in deep blue tones as bubbles rise",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-origami",
+  "name": "Origami",
+  "category": "Mixed Media",
+  "description": "The subject and scene are made of folded paper, creases flexing as they move",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Origami restyle: the subject and scene are made of folded paper, creases flexing as they move",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-overexposed",
+  "name": "Overexposed",
+  "category": "Mixed Media",
+  "description": "Blown-out highlights, bloom and washed pastel tones around the moving subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Overexposed dreamy restyle: blown-out highlights, bloom and washed pastel tones around the moving subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-palette",
+  "name": "Palette",
+  "category": "Mixed Media",
+  "description": "The scene is repainted live in a restricted bold color palette, flat posterized color blocks shifting with the motion",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The scene is repainted live in a restricted bold color palette, flat posterized color blocks shifting with the motion",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-paper",
+  "name": "Paper",
+  "category": "Mixed Media",
+  "description": "Layered construction-paper shapes with visible texture and shadows",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Paper cut-out stop-motion restyle: layered construction-paper shapes with visible texture and shadows",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-particles",
+  "name": "Particles",
+  "category": "Mixed Media",
+  "description": "The subject is rendered as streams of glowing particles that scatter and reform with every movement",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The subject is rendered as streams of glowing particles that scatter and reform with every movement",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-random-glow",
+  "name": "Random Glow",
+  "category": "Mixed Media",
+  "description": "Random patches of colored glow flicker and bloom across the scene and the subject in rhythm",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Random patches of colored glow flicker and bloom across the scene and the subject in rhythm",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-sketch",
+  "name": "Sketch",
+  "category": "Mixed Media",
+  "description": "The moving scene is drawn in graphite lines on white paper, lines redrawn every frame",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Pencil sketch restyle: the moving scene is drawn in graphite lines on white paper, lines redrawn every frame",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-toxic",
+  "name": "Neon Slime",
+  "category": "Mixed Media",
+  "description": "Neon-green glow, glossy slime and drifting fumes",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Toxic restyle: sickly neon-green glow, dripping slime textures and hazy fumes around the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-tracking",
+  "name": "Tracking",
+  "category": "Mixed Media",
+  "description": "Tracking boxes, crosshairs and data labels lock onto the subject and follow every move",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Motion-tracking HUD restyle: tracking boxes, crosshairs and data labels lock onto the subject and follow every move",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-two-color",
+  "name": "Two Color",
+  "category": "Mixed Media",
+  "description": "The scene is reduced to two bold ink colors like a screen print",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Duotone restyle: the scene is reduced to two bold ink colors like a screen print",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-ultraviolet",
+  "name": "Ultraviolet",
+  "category": "Mixed Media",
+  "description": "Deep purple darkness with fluorescent highlights glowing on the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Ultraviolet blacklight restyle: deep purple darkness with fluorescent highlights glowing on the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-vintage",
+  "name": "Vintage",
+  "category": "Mixed Media",
+  "description": "Faded warm colors, gate weave, dust, scratches and light flicker of old 8mm footage",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Vintage film restyle: faded warm colors, gate weave, dust, scratches and light flicker of old 8mm footage",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-windows",
+  "name": "Windows",
+  "category": "Mixed Media",
+  "description": "The moving scene plays inside stacked old computer windows that pop open and drag around the screen",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Retro desktop restyle: the moving scene plays inside stacked old computer windows that pop open and drag around the screen",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-silhouette",
+  "name": "Silhouette",
+  "category": "Relight",
+  "description": "Strong backlight behind the subject turns them into a dark silhouette with a glowing rim, while they move slowly",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Strong backlight behind the subject turns them into a dark silhouette with a glowing rim, while they move slowly",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-practicals",
+  "name": "Practicals",
+  "category": "Relight",
+  "description": "The scene is lit only by practical lamps in the frame, warm pools of light and moody falloff on the subject",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. The scene is lit only by practical lamps in the frame, warm pools of light and moody falloff on the subject",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-window",
+  "name": "Window",
+  "category": "Relight",
+  "description": "Soft natural light streams through a window onto the subject, gentle shadows of the window frame across the scene",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Soft natural light streams through a window onto the subject, gentle shadows of the window frame across the scene",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-overhead-fall",
+  "name": "Overhead Fall",
+  "category": "Relight",
+  "description": "A single hard overhead light falls on the subject from above, deep shadows under the eyes, dramatic and theatrical",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. A single hard overhead light falls on the subject from above, deep shadows under the eyes, dramatic and theatrical",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-contre-jour",
+  "name": "Contre-jour",
+  "category": "Relight",
+  "description": "The sun sits directly behind the subject, flaring into the lens with glowing hair light",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Contre-jour lighting: the sun sits directly behind the subject, flaring into the lens with glowing hair light",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-soft-cross",
+  "name": "Soft Cross",
+  "category": "Relight",
+  "description": "Two soft cross lights from opposite sides model the subject's face evenly with gentle, flattering shadows",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Two soft cross lights from opposite sides model the subject's face evenly with gentle, flattering shadows",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-film-colors",
+  "name": "Film Colors",
+  "category": "Color Grade",
+  "description": "Graded like 35mm motion-picture film: soft contrast, warm highlights, rich color and fine grain",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Graded like 35mm motion-picture film: soft contrast, warm highlights, rich color and fine grain",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-black-gloss",
+  "name": "Black Gloss",
+  "category": "Color Grade",
+  "description": "Deep inky blacks, crisp specular highlights and a sleek luxury look",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Glossy black grade: deep inky blacks, crisp specular highlights and a sleek luxury look",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-candy-pink",
+  "name": "Candy Pink",
+  "category": "Color Grade",
+  "description": "Soft pastel pinks wash through the highlights and shadows, playful and sweet",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Candy-pink grade: soft pastel pinks wash through the highlights and shadows, playful and sweet",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-lime-jam",
+  "name": "Lime Jam",
+  "category": "Color Grade",
+  "description": "Zesty acid-green tint through the mids with punchy contrast",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Lime grade: zesty acid-green tint through the mids with punchy contrast",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-nostalgic-blue",
+  "name": "Nostalgic Blue",
+  "category": "Color Grade",
+  "description": "Faded cyan-blue tones, lifted blacks and soft film haze",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Nostalgic blue grade: faded cyan-blue tones, lifted blacks and soft film haze",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-soft-palette",
+  "name": "Soft Palette",
+  "category": "Color Grade",
+  "description": "Muted, gentle low-contrast pastels with creamy skin tones",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Soft palette grade: muted, gentle low-contrast pastels with creamy skin tones",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-overtime",
+  "name": "Overtime",
+  "category": "Color Grade",
+  "description": "Late-night office light: a fluorescent green cast and muted tones",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Late-night office grade: greenish fluorescent cast, desaturated tones and tired contrast",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-crimson-vigil",
+  "name": "Crimson Vigil",
+  "category": "Color Grade",
+  "description": "Deep reds bleed into the shadows, ominous and intense",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Crimson grade: deep reds bleed into the shadows, ominous and intense",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-bleach-bypass",
+  "name": "Bleach Bypass",
+  "category": "Color Grade",
+  "description": "Desaturated colors, harsh contrast and silvery highlights",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Bleach bypass grade: desaturated colors, harsh contrast and silvery highlights",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-bleached-warm",
+  "name": "Bleached Warm",
+  "category": "Color Grade",
+  "description": "Sun-washed, slightly desaturated golden tones like a hot afternoon",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Bleached warm grade: sun-washed, slightly desaturated golden tones like a hot afternoon",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-classic-bw",
+  "name": "Classic BW",
+  "category": "Color Grade",
+  "description": "Classic black and white grade with rich midtones, deep blacks and fine grain",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Classic black and white grade with rich midtones, deep blacks and fine grain",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-cold-steel",
+  "name": "Cold Steel",
+  "category": "Color Grade",
+  "description": "Steel-blue shadows, icy highlights and clinical contrast",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Cold steel grade: steel-blue shadows, icy highlights and clinical contrast",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-hyper-neon",
+  "name": "Hyper Neon",
+  "category": "Color Grade",
+  "description": "Saturated magenta and cyan glow with deep night shadows",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Hyper neon grade: saturated magenta and cyan glow with deep night shadows",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-naturalistic-clean",
+  "name": "Naturalistic Clean",
+  "category": "Color Grade",
+  "description": "True-to-life colors, balanced contrast and accurate skin tones",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Naturalistic clean grade: true-to-life colors, balanced contrast and accurate skin tones",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-sodium-decay",
+  "name": "Sodium Decay",
+  "category": "Color Grade",
+  "description": "Orange streetlight cast, murky greens and gritty urban decay",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Sodium-vapor grade: orange streetlight cast, murky greens and gritty urban decay",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ },
+ {
+  "id": "effect-teal-orange-epic",
+  "name": "Teal Orange Epic",
+  "category": "Color Grade",
+  "description": "Warm skin tones against cool teal shadows, epic and cinematic",
+  "recipe": "wan22-i2v-14b",
+  "ready": true,
+  "prompt": "{prompt}. Teal and orange blockbuster grade: warm skin tones against cool teal shadows, epic and cinematic",
+  "userPrompt": "optional",
+  "inputs": [
+   {
+    "key": "image",
+    "label": "Start frame",
+    "accept": "image",
+    "required": true,
+    "hint": "The shot to animate"
+   }
+  ],
+  "settings": {
+   "duration": 5,
+   "resolution": "480p"
+  }
+ }
+]

@@ -1,0 +1,99 @@
+{
+  "id": "speech-tts-auk",
+  "title": "Tencent AuK text to speech (clone a voice sample, or a voice from its description)",
+  "does": "tts",
+  "status": "needs-glue",
+  "inputs": {
+    "audio": {
+      "type": "string",
+      "media": "audio",
+      "description": "The input sound."
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "Say the following with the same voice: \"Hello, welcome to Fuobe.\""
+      ]
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "device": {
+      "type": "string",
+      "description": "Sets device on AuK Model Loader (AuK-Flash) (AuKModelLoader).",
+      "default": "cuda:0"
+    }
+  },
+  "required": [
+    "audio",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "4",
+      "kind": "audio"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-AuK",
+        "repo": "https://github.com/Tencent-Hunyuan/AuK/tree/0d40366b1039e37c6cad008ab4713f6ad6d954b7/comfyui/ComfyUI-AuK"
+      }
+    ],
+    "autoDownloads": [
+      "install-comfyui.sh with AUK=1 AUK_WEIGHTS=1 downloads into the AuK checkout's ckpts/ (relative paths resolve there, not in a ComfyUI models folder): tencent/AuK-Flash at 575b92f0895f75180bf2cbd35f2e176c5732b8ed (auk_flash.safetensors 6.12 GB, vae.safetensors 0.64 GB, config.yaml) and Qwen/Qwen2.5-Omni-3B at f75b40e3da2003cdd6e1829b1f420ca70797c34e (3 safetensors shards, 11.97 GB, plus config and tokenizer files); AUK_BASE=1 adds tencent/AuK at 790742b71a4430120daf2b2099192abae449eb9f (auk_base.safetensors 6.12 GB) for the Best setting"
+    ]
+  },
+  "licence": "AuK code and weights MIT (Tencent); its Qwen2.5-Omni-3B encoder Qwen Research License (NON-COMMERCIAL)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": false
+  },
+  "source": "hand-built (scripts/comfy/hand-built/speech-tts-auk.json)",
+  "notes": "Zero-shot TTS: the voice sample (audio) and the line as AuK's instruction (Say the following with the same voice: \"…\"), written by Fuobe; without a sample the loader is removed and AuK is asked for instruct TTS (Generate speech based on the following description: \"…\". The content to speak is: \"…\".) with params.voiceDescription. generation_seconds is the line's length at a speaking rate (the Prompt Enhancer that would estimate it is off). The sample plus the line fit in 30 s. AuK-Flash, 4 steps, CFG 0. Get consent for cloned voices. Saves FLAC.",
+  "bind": {
+    "audio": [
+      [
+        "1",
+        "audio"
+      ]
+    ],
+    "prompt": [
+      [
+        "3",
+        "instruction"
+      ]
+    ],
+    "seed": [
+      [
+        "3",
+        "seed"
+      ]
+    ],
+    "device": [
+      [
+        "2",
+        "device"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "4",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {
+    "maxDurationSec": 30
+  },
+  "validationError": "HTTP 400: missing_node_type: Node 'AuK Model Loader (AuK-Flash)' not found. The custom node may not be installed. (Node ID '#2')"
+}

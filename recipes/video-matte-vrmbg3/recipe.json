@@ -1,0 +1,117 @@
+{
+  "id": "video-matte-vrmbg3",
+  "title": "Video Background Removal (Bria VRMBG 3.0, temporal, transparent WebM) (ComfyUI-RMBG 3.3.0)",
+  "does": "bg-remove-video",
+  "status": "untested",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "format": {
+      "type": "string",
+      "description": "Sets format on Cut-out: transparent WebM (yuva420p), or ProRes 4444 with alpha (format video/ProRes, profile 4444) (VHS_VideoCombine).",
+      "default": "video/webm"
+    },
+    "profile": {
+      "type": "string",
+      "description": "Sets profile on Cut-out: transparent WebM (yuva420p), or ProRes 4444 with alpha (format video/ProRes, profile 4444) (VHS_VideoCombine).",
+      "default": "4444"
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "4",
+      "kind": "video",
+      "role": "cutout"
+    },
+    {
+      "node": "6",
+      "kind": "video",
+      "role": "matte"
+    },
+    {
+      "node": "7",
+      "kind": "image",
+      "role": "frames"
+    }
+  ],
+  "needs": {
+    "vramGb": 6,
+    "diskGb": 0.9,
+    "models": [
+      {
+        "file": "VRMBG-3.0/model.safetensors",
+        "folder": "RMBG",
+        "url": "https://huggingface.co/briaai/VRMBG-3.0/resolve/59716e19a6cc97f91311edea190938219c097b76/model.safetensors",
+        "sizeGb": 0.88
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-RMBG",
+        "repo": "https://github.com/1038lab/ComfyUI-RMBG"
+      },
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "Bria VRMBG-3.0 licence: NON-COMMERCIAL (the card: non-commercial use only, commercial use needs an agreement with Bria AI; gated, Bria approves access by hand); ComfyUI-RMBG code GPL-3.0",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": false
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-matte-vrmbg3.json)",
+  "notes": "AILab_VRMBG (ComfyUI-RMBG 3.3.0, 2026-10-20): Bria's VRMBG 3.0, the model behind fal's bria/video/background-removal/v3, so the open matte is the cloud's model once Bria grants access. Each frame is read at 1024x1024 paired with the previous frame's RGB times its alpha (reset_state true: the clip starts clean), and the alpha is scaled back to the frame. Output 0 is the straight RGBA cut-out -> VHS_VideoCombine (video/webm yuva420p, crf 20, the source's fps and sound; params.format prores_4444 switches it to video/ProRes profile 4444, yuva444p10le with alpha): role cutout; output 2 (the matte as an image) -> CreateVideo -> SaveVideo: role matte; node 7 writes the RGBA as half-float OpenEXR frames (input sRGB -> scene-linear): role frames, kept only for params.format exr (zipped onto the cut-out). params.matteOutput keeps one of cutout / matte (the provider drops the other save node). The whole clip is decoded at once (GetVideoComponents): RAM grows with the length. The weights are gated: request access at huggingface.co/briaai/VRMBG-3.0, then put config.json, model.safetensors, model.py and vrmbg3_config.py (revision 59716e19) in models/RMBG/VRMBG-3.0/. model.py is Bria's own model code, loaded by the node. The class is recorded from ComfyUI-RMBG's source at the pinned commit.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "format": [
+      [
+        "4",
+        "format"
+      ]
+    ],
+    "profile": [
+      [
+        "4",
+        "profile"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "4",
+        "filename_prefix"
+      ],
+      [
+        "6",
+        "filename_prefix"
+      ],
+      [
+        "7",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "format": "video/webm",
+    "profile": "4444"
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048
+  },
+  "validationError": "HTTP 400: missing_node_type: Node 'VRMBG 3.0: each frame conditioned on the one before' not found. The custom node may not be installed. (Node ID '#3')"
+}

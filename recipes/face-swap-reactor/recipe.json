@@ -1,0 +1,89 @@
+{
+  "id": "face-swap-reactor",
+  "title": "Face Swap (ReActor)",
+  "does": "face-swap",
+  "status": "needs-glue",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "image2": {
+      "type": "string",
+      "media": "image",
+      "description": "A second picture."
+    }
+  },
+  "required": [
+    "image",
+    "image2"
+  ],
+  "outputs": [
+    {
+      "node": "4",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 4,
+    "diskGb": 0.9,
+    "models": [
+      {
+        "file": "inswapper_128.onnx",
+        "folder": "insightface",
+        "url": "https://huggingface.co/datasets/Gourieff/ReActor/resolve/main/models/inswapper_128.onnx",
+        "sizeGb": 0.55
+      },
+      {
+        "file": "GFPGANv1.4.pth",
+        "folder": "facerestore_models",
+        "url": "https://huggingface.co/datasets/Gourieff/ReActor/resolve/main/models/facerestore_models/GFPGANv1.4.pth",
+        "sizeGb": 0.35
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-ReActor",
+        "repo": "https://github.com/Gourieff/ComfyUI-ReActor"
+      }
+    ],
+    "autoDownloads": [
+      "insightface buffalo_l face analysis models -> models/insightface/models/buffalo_l (downloaded by ReActor on first run)",
+      "retinaface_resnet50 detector -> models/facedetection (downloaded on first run)"
+    ]
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/face-swap-reactor.json)",
+  "notes": "image = target photo (faces get replaced), image2 = source face. inswapper_128 is research/non-commercial licensed; ReActor applies an NSFW detector by default. Requires the insightface Python package (insightface 2.1 installs from pip on Python 3.13).",
+  "bind": {
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "image2": [
+      [
+        "2",
+        "image"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "4",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {
+    "maxWidth": 4096,
+    "maxHeight": 4096
+  }
+}

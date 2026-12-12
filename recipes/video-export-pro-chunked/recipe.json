@@ -1,0 +1,95 @@
+{
+  "id": "video-export-pro-chunked",
+  "title": "Pro codec export in passes (ProRes 422 HQ / 4444, H.265 10-bit, FFV1, H.264): memory stays flat (VHS meta-batch)",
+  "does": "export-video",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "framesPerBatch": {
+      "type": "integer",
+      "description": "Sets frames_per_batch on Meta batch: re-queue every framesPerBatch frames (memory stays flat) (VHS_BatchManager).",
+      "default": 64
+    },
+    "format": {
+      "type": "string",
+      "description": "Sets format on Pro codec, encoded as the passes come (format: video/ProRes | video/h265-mp4 | video/ffv1-mkv | video/h264-mp4; profile for ProRes) (VHS_VideoCombine).",
+      "default": "video/ProRes"
+    },
+    "profile": {
+      "type": "string",
+      "description": "Sets profile on Pro codec, encoded as the passes come (format: video/ProRes | video/h265-mp4 | video/ffv1-mkv | video/h264-mp4; profile for ProRes) (VHS_VideoCombine).",
+      "default": "hq"
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "4",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "n/a (no model; VideoHelperSuite GPL-3.0 code and the system ffmpeg's prores_ks / libx265 / ffv1 / libx264 encoders)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-export-pro-chunked.json)",
+  "notes": "video-export-pro with VHS_LoadVideoFFmpeg decoding framesPerBatch frames per pass (64 by default) into one VHS_VideoCombine encode that stays open across passes, at the source frame rate, with the source's sound: the export Fuobe's Export mode runs (video-export-pro decodes the whole clip). Same params.format mapping (prores_422_hq -> video/ProRes + hq, prores_4444 -> + 4444, h265_10bit -> video/h265-mp4 (yuv420p10le), ffv1 -> video/ffv1-mkv, h264 -> video/h264-mp4; exr -> video-export-exr). VHS lists only <prefix>_00001-audio.<ext> when the clip has sound, <prefix>_00001.<ext> otherwise, on the last pass. Caveat: VHS's ProRes \"hq\" profile leaves the pixel format to prores_ks, which picks yuv444p10le for the RGB frames, so \"ProRes 422 HQ\" is the HQ profile (apch) carrying 4:4:4 10-bit samples (FFmpeg decodes it; a strict 4:2:2 file needs a VHS format with -pix_fmt yuv422p10le, which would be a change to the node pack). The same holds for video-export-pro. Tested on CPU (3 s 320x180 25 fps clip with sound): ProRes apch / yuv444p10le / PCM and H.265 Main 10 yuv420p10le with AAC; on a silent 2 s 24 fps clip FFV1 gbrap16le .mkv, 48 of 48 frames; each ffprobe-checked.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "video"
+      ]
+    ],
+    "framesPerBatch": [
+      [
+        "2",
+        "frames_per_batch"
+      ]
+    ],
+    "format": [
+      [
+        "4",
+        "format"
+      ]
+    ],
+    "profile": [
+      [
+        "4",
+        "profile"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "4",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "framesPerBatch": 64,
+    "format": "video/ProRes",
+    "profile": "hq"
+  },
+  "limits": {}
+}

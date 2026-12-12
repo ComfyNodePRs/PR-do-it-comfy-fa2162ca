@@ -1,0 +1,147 @@
+{
+  "id": "layers-qwen-image-layered",
+  "title": "Layers: split an image into RGBA layers (Qwen-Image-Layered)",
+  "does": "layers",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "default": ""
+    },
+    "numLayers": {
+      "type": "integer",
+      "description": "Sets layers on Empty Qwen Image Layered Latent (EmptyQwenImageLayeredLatentImage).",
+      "default": 4
+    },
+    "maxSize": {
+      "type": "integer",
+      "description": "Sets largest_size on Scale Image to Max Dimension (ImageScaleToMaxDimension).",
+      "default": 640
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 20
+    },
+    "cfg": {
+      "type": "number",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 2.5
+    }
+  },
+  "required": [
+    "image",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "60",
+      "kind": "image",
+      "role": "layers"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 30.2,
+    "models": [
+      {
+        "file": "qwen_image_layered_fp8mixed.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-Layered_ComfyUI/resolve/main/split_files/diffusion_models/qwen_image_layered_fp8mixed.safetensors",
+        "sizeGb": 20.53
+      },
+      {
+        "file": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "sizeGb": 9.38
+      },
+      {
+        "file": "qwen_image_layered_vae.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-Layered_ComfyUI/resolve/main/split_files/vae/qwen_image_layered_vae.safetensors",
+        "sizeGb": 0.25
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (Qwen-Image-Layered weights and the Comfy-Org repack)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/layers-qwen-image-layered.json)",
+  "notes": "Template image_qwen_image_layered with the fp8mixed weights (bf16 is 40.9 GB). The input is scaled so its longest side = maxSize (640 is the trained bucket; 1024 works, slower). numLayers = how many RGBA layers come out (1-10, default 4 like the model card; the latent holds numLayers+1 slices and slice 0, the reconstructed composite, is cut off by LatentCut). prompt = optional caption of the whole image. SaveImage writes one full-canvas RGBA PNG per layer, back to front: the provider reports them in that order with meta {name, z, bbox} (bbox from the alpha channel). \"Separate layer\" = run again on one layer.",
+  "bind": {
+    "image": [
+      [
+        "74",
+        "image"
+      ]
+    ],
+    "prompt": [
+      [
+        "116",
+        "value"
+      ]
+    ],
+    "numLayers": [
+      [
+        "83:118",
+        "layers"
+      ]
+    ],
+    "maxSize": [
+      [
+        "82",
+        "largest_size"
+      ]
+    ],
+    "seed": [
+      [
+        "83:3",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "83:3",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "83:3",
+        "cfg"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "60",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 20,
+    "cfg": 2.5,
+    "numLayers": 4,
+    "maxSize": 640
+  },
+  "limits": {
+    "maxLayers": 10
+  }
+}

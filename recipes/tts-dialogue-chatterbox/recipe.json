@@ -1,0 +1,136 @@
+{
+  "id": "tts-dialogue-chatterbox",
+  "title": "Chatterbox Dialogue (2 speakers, voice clone)",
+  "does": "dialogue",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "SPEAKER A: Did you see the new trailer?\nSPEAKER B: I did, the lighting was unreal."
+      ]
+    },
+    "audio": {
+      "type": "string",
+      "media": "audio",
+      "description": "The input sound."
+    },
+    "audio2": {
+      "type": "string",
+      "media": "audio",
+      "description": "Audio number 2."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "exaggeration": {
+      "type": "number",
+      "description": "Sets exaggeration on Chatterbox Dialog TTS (FL_ChatterboxDialogTTS).",
+      "default": 0.5
+    },
+    "cfg": {
+      "type": "number",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 0.5
+    },
+    "temperature": {
+      "type": "number",
+      "description": "Sets temperature on Chatterbox Dialog TTS (FL_ChatterboxDialogTTS).",
+      "default": 0.8
+    }
+  },
+  "required": [
+    "audio",
+    "audio2",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "4",
+      "kind": "audio"
+    }
+  ],
+  "needs": {
+    "vramGb": 6,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI_Fill-ChatterBox",
+        "repo": "https://github.com/filliptm/ComfyUI_Fill-ChatterBox"
+      }
+    ],
+    "autoDownloads": [
+      "FL_ChatterboxDialogTTS downloads ResembleAI/chatterbox English model (t3_cfg.safetensors 2.13 GB, s3gen.safetensors 1.06 GB, ve.safetensors, tokenizer.json, conds.pt) into models/chatterbox/chatterbox on first run"
+    ]
+  },
+  "licence": "Chatterbox weights MIT (ResembleAI); pack repo has no LICENSE file",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/tts-dialogue-chatterbox.json)",
+  "notes": "Template audio-chatterbox_tts_dialog. prompt = script, one line per turn starting with \"SPEAKER A:\" or \"SPEAKER B:\" (parsed with startswith). audio = speaker A reference, audio2 = speaker B reference. English model only. The node also outputs per-speaker stems (outputs 1-4, not saved here) that suit multi-person lipsync; speakers C/D need optional inputs speaker_C_Audio/speaker_D_Audio (not wired). cfg = cfg_weight (0.2-1), exaggeration 0.25-2, temperature 0.05-5. seed is folded to 32 bits in the graph (node 11). Output MP3 V0 of the mixed dialogue.",
+  "bind": {
+    "prompt": [
+      [
+        "3",
+        "dialog_text"
+      ]
+    ],
+    "audio": [
+      [
+        "1",
+        "audio"
+      ]
+    ],
+    "audio2": [
+      [
+        "2",
+        "audio"
+      ]
+    ],
+    "seed": [
+      [
+        "10",
+        "value"
+      ]
+    ],
+    "exaggeration": [
+      [
+        "3",
+        "exaggeration"
+      ]
+    ],
+    "cfg": [
+      [
+        "3",
+        "cfg_weight"
+      ]
+    ],
+    "temperature": [
+      [
+        "3",
+        "temperature"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "4",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "cfg": 0.5,
+    "exaggeration": 0.5,
+    "temperature": 0.8
+  },
+  "limits": {
+    "maxDurationSec": 300
+  }
+}

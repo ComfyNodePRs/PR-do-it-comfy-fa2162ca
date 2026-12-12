@@ -1,0 +1,127 @@
+{
+  "id": "sfx-stable-audio-open",
+  "title": "Sound effects: Stable Audio Open 1.0 (native, up to 47 s)",
+  "does": "sfx",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "heaven church electronic dance music"
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": ""
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Length in seconds.",
+      "default": 10
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 50
+    },
+    "cfg": {
+      "type": "number",
+      "description": "Prompt strength (classifier-free guidance).",
+      "default": 4.98
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "20",
+      "kind": "audio"
+    }
+  ],
+  "needs": {
+    "vramGb": 6,
+    "diskGb": 5.7,
+    "models": [
+      {
+        "file": "stable-audio-open-1.0.safetensors",
+        "folder": "checkpoints",
+        "url": "https://huggingface.co/Comfy-Org/stable-audio-open-1.0_repackaged/resolve/main/stable-audio-open-1.0.safetensors",
+        "sizeGb": 4.85
+      },
+      {
+        "file": "t5-base.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/ComfyUI-Wiki/t5-base/resolve/main/t5-base.safetensors",
+        "sizeGb": 0.89
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Stability AI Community License (free below US$1M annual revenue; enterprise licence above)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/sfx-stable-audio-open.json)",
+  "notes": "Template audio_stable_audio_example; SaveAudioAdvanced switched from flac to mp3 V0. 44.1 kHz stereo, max 47.6 s. dpmpp_3m_sde_gpu / exponential, 50 steps, cfg ~5.",
+  "bind": {
+    "prompt": [
+      [
+        "6",
+        "text"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "7",
+        "text"
+      ]
+    ],
+    "duration": [
+      [
+        "11",
+        "seconds"
+      ]
+    ],
+    "seed": [
+      [
+        "3",
+        "seed"
+      ]
+    ],
+    "steps": [
+      [
+        "3",
+        "steps"
+      ]
+    ],
+    "cfg": [
+      [
+        "3",
+        "cfg"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "20",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 50,
+    "cfg": 4.98,
+    "duration": 10
+  },
+  "limits": {}
+}

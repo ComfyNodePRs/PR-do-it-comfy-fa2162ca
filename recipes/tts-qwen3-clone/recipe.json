@@ -1,0 +1,99 @@
+{
+  "id": "tts-qwen3-clone",
+  "title": "Qwen3-TTS 1.7B voice clone (a short sample, optionally its transcript)",
+  "does": "tts",
+  "status": "untested",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "Hello! This voice was cloned from a short reference clip."
+      ]
+    },
+    "audio": {
+      "type": "string",
+      "media": "audio",
+      "description": "The input sound."
+    },
+    "voiceTranscript": {
+      "type": "string",
+      "description": "Sets reference_text on Qwen3-TTS voice clone (AILab_Qwen3TTSVoiceClone_Advanced).",
+      "default": ""
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "audio",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "3",
+      "kind": "audio"
+    }
+  ],
+  "needs": {
+    "vramGb": 8,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-QwenTTS",
+        "repo": "https://github.com/1038lab/ComfyUI-QwenTTS/tree/d8122a8ba835b65fd65c113d2b273b1ad1579293"
+      }
+    ],
+    "autoDownloads": [
+      "ComfyUI-QwenTTS downloads Qwen/Qwen3-TTS-12Hz-1.7B-Base (whole repository at its current revision; fd4b254389122332181a7c3db7f27e918eec64e3 when this was written: model.safetensors 3.86 GB + speech_tokenizer 0.68 GB) into models/tts/Qwen3-TTS/Qwen3-TTS-12Hz-1.7B-Base on first run (models/TTS/Qwen3-TTS when no tts folder is registered: ComfyUI-VoxCPM2 registers models/tts)"
+    ]
+  },
+  "licence": "Qwen3-TTS weights Apache-2.0 (Qwen); ComfyUI-QwenTTS code GPL-3.0",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": false
+  },
+  "source": "hand-built (scripts/comfy/hand-built/tts-qwen3-clone.json)",
+  "notes": "AILab_Qwen3TTSVoiceClone_Advanced(target_text = the line, reference_audio = the voice sample, reference_text = what the sample says (a closer clone), x_vector_only false with a transcript; the pack refuses an empty reference_text otherwise, so without one the provider turns x_vector_only on (a timbre-only clone), model_size 1.7B, do_sample true, the same sampling as the design graph). A saved voice from Design a voice passes its take and the take's line. Output MP3 V0. Get consent for cloned voices.",
+  "bind": {
+    "prompt": [
+      [
+        "2",
+        "target_text"
+      ]
+    ],
+    "audio": [
+      [
+        "1",
+        "audio"
+      ]
+    ],
+    "voiceTranscript": [
+      [
+        "2",
+        "reference_text"
+      ]
+    ],
+    "seed": [
+      [
+        "2",
+        "seed"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "3",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {
+    "maxDurationSec": 300
+  },
+  "validationError": "HTTP 400: missing_node_type: Node 'Qwen3-TTS voice clone' not found. The custom node may not be installed. (Node ID '#2')"
+}

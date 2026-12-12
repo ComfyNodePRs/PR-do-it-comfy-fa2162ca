@@ -1,0 +1,91 @@
+{
+  "id": "sdr-to-hdr-rtx",
+  "title": "SDR to HDR on an NVIDIA RTX card: RTX Video HDR to BT.2020 HLG or PQ (HDR10), saved as 10-bit H.264 with matching colour tags (ComfyUI Nvidia VFX Nodes)",
+  "does": "sdr-to-hdr",
+  "status": "untested",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "peakNits": {
+      "type": "integer",
+      "description": "Sets luminance on RTX Video HDR (peak nits; HDR = BT.2020 HLG, HDR PQ = BT.2020 PQ) (RTXTrueHDR).",
+      "default": 650
+    },
+    "colorSpace": {
+      "type": "string",
+      "description": "Sets output_colorspace on RTX Video HDR (peak nits; HDR = BT.2020 HLG, HDR PQ = BT.2020 PQ) (RTXTrueHDR).",
+      "default": "HDR"
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "5",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI_Nvidia_VFX_Nodes",
+        "repo": "https://github.com/Comfy-Org/ComfyUI_Nvidia_VFX_Nodes/tree/38d790ded00650681fa3645362efe28c8560cf40"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "NVIDIA Software License Agreement (2025-05-05) and Product-Specific Terms for NVIDIA AI Products: the nvidia-vfx 0.2.0.0 runtime (RTX Video SDK libraries and their models, bundled in the wheel; free, proprietary, runs only on NVIDIA GPUs, no redistributing or reverse engineering, no published benchmarks without NVIDIA's permission); the wheel also carries the NVIDIA Open Model License (models commercially usable; NVIDIA claims no outputs) · ComfyUI Nvidia VFX Nodes Apache-2.0",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": false
+  },
+  "source": "hand-built (scripts/comfy/hand-built/sdr-to-hdr-rtx.json)",
+  "notes": "The learned alternative to video-sdr-to-hdr's inverse tone map: RTX Video HDR (the SDK's TrueHDR, with its DL-Debander pass) at peakNits (400-2000, 650 by default), contrast 100, saturation 100, middle grey 50. A ComfyUI IMAGE carries no colour metadata, so colorSpace binds both the node's output_colorspace and CreateVideo's color_space to the same value: \"HDR\" = BT.2020 HLG (params.format hlg_10bit), \"HDR PQ\" = BT.2020 PQ, HDR10's transfer (pq_10bit); CreateVideo writes 10 bits and SaveVideo an H.264 High 10 MP4 tagged bt2020nc / bt2020 / arib-std-b67 or smpte2084 (the same encode as video-sdr-to-hdr). The sound is kept. EXR frames stay on video-sdr-to-hdr-exr. Decodes the whole clip: RAM grows with the length. Needs an NVIDIA RTX card and a CUDA PyTorch (cu130 or newer); no CPU path. The node's inputs follow the pack's schema at 38d790d.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "peakNits": [
+      [
+        "3",
+        "luminance"
+      ]
+    ],
+    "colorSpace": [
+      [
+        "3",
+        "output_colorspace"
+      ],
+      [
+        "4",
+        "color_space"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "5",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "peakNits": 650,
+    "colorSpace": "HDR"
+  },
+  "limits": {
+    "minPeakNits": 400,
+    "maxPeakNits": 2000
+  },
+  "validationError": "HTTP 400: missing_node_type: Node 'RTX Video HDR (peak nits; HDR = BT.2020 HLG, HDR PQ = BT.2020 PQ)' not found. The custom node may not be installed. (Node ID '#3')"
+}

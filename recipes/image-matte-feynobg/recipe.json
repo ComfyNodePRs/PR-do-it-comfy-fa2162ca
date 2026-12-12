@@ -1,0 +1,64 @@
+{
+  "id": "image-matte-feynobg",
+  "title": "Fine-hair cut-out (FeyNoBg, ComfyUI-RMBG 3.3.0)",
+  "does": "bg-remove",
+  "status": "untested",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    }
+  },
+  "required": [
+    "image"
+  ],
+  "outputs": [
+    {
+      "node": "3",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 4,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-RMBG",
+        "repo": "https://github.com/1038lab/ComfyUI-RMBG"
+      }
+    ],
+    "autoDownloads": [
+      "AILab_FeyNoBg downloads config.json, FeyNobg.safetensors (1.05 GB) and preprocessor_config.json from 1038lab/FeyNobg into models/RMBG/FeyNoBg/ on first run"
+    ]
+  },
+  "licence": "FeyNoBg weights: unknown (the Hugging Face repo 1038lab/FeyNobg has no card, no licence tag and no LICENSE file, checked 2026-11-02); ComfyUI-RMBG code GPL-3.0",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": false
+  },
+  "source": "hand-built (scripts/comfy/hand-built/image-matte-feynobg.json)",
+  "notes": "AILab_FeyNoBg (ComfyUI-RMBG 3.3.0): a 263M Swin-L matting model for hair, fur, glass and lace, no trimap; refine_foreground on (sub-pixel edge refinement), background Alpha -> RGBA PNG. Needs the nobg Python package (the pack's requirements.txt: nobg>=0.3.1). The class is recorded from ComfyUI-RMBG's source at the pinned commit.",
+  "bind": {
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "3",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {
+    "maxWidth": 4096,
+    "maxHeight": 4096
+  },
+  "validationError": "HTTP 400: missing_node_type: Node 'FeyNoBg fine-hair matte (foreground refine on)' not found. The custom node may not be installed. (Node ID '#2')"
+}

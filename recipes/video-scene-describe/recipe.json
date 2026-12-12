@@ -1,0 +1,86 @@
+{
+  "id": "video-scene-describe",
+  "title": "From picture, what happens: Qwen3-VL 8B describes the part at 2 fps and rewrites it for the approved first frame",
+  "does": "video-describe",
+  "status": "needs-glue",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "startFrame": {
+      "type": "string",
+      "media": "video",
+      "description": "Sets skip_first_frames on 1 · Source video — selected motion clip (VHS_LoadVideoFFmpeg)."
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    }
+  },
+  "required": [
+    "image",
+    "startFrame",
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "79",
+      "kind": "text"
+    }
+  ],
+  "needs": {
+    "vramGb": 12,
+    "diskGb": 9.3,
+    "models": [
+      {
+        "file": "qwen3vl_8b_int8_convrot.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+        "sizeGb": 9.35
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "Qwen3-VL 8B: Apache-2.0",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-scene-describe.json)",
+  "notes": "image = the approved first frame (left out for the clip's own person: pass 1 is then the description). params.extra.openjutsu: seconds, ownPerson. About 15-40 s.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "video"
+      ]
+    ],
+    "startFrame": [
+      [
+        "1",
+        "skip_first_frames"
+      ]
+    ],
+    "image": [
+      [
+        "74",
+        "image"
+      ]
+    ]
+  },
+  "defaults": {
+    "startFrame": 0,
+    "fps": 24
+  },
+  "limits": {}
+}

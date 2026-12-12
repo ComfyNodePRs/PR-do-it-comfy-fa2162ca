@@ -1,0 +1,126 @@
+{
+  "id": "image-to-3d-pixal3d",
+  "title": "Image to textured 3D (Pixal3D, PBR GLB, ~250k triangles)",
+  "does": "image-to-3d",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "textureSize": {
+      "type": "integer",
+      "description": "Sets value on Texture Resolution (PrimitiveInt).",
+      "default": 4096
+    }
+  },
+  "required": [
+    "image"
+  ],
+  "outputs": [
+    {
+      "node": "322",
+      "kind": "model3d"
+    }
+  ],
+  "needs": {
+    "vramGb": 16,
+    "diskGb": 9.9,
+    "models": [
+      {
+        "file": "moge_2_vitl_normal_fp16.safetensors",
+        "folder": "geometry_estimation",
+        "url": "https://huggingface.co/Comfy-Org/MoGe/resolve/main/geometry_estimation/moge_2_vitl_normal_fp16.safetensors",
+        "sizeGb": 0.66
+      },
+      {
+        "file": "dino_v3_L_naf_fp32.safetensors",
+        "folder": "clip_vision",
+        "url": "https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/clip_vision/dino_v3_L_naf_fp32.safetensors",
+        "sizeGb": 1.22
+      },
+      {
+        "file": "pixal3d_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/diffusion_models/pixal3d_int8_convrot.safetensors",
+        "sizeGb": 5.58
+      },
+      {
+        "file": "trellis_2_shape_vae_bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_shape_vae_bf16.safetensors",
+        "sizeGb": 1.1
+      },
+      {
+        "file": "trellis_2_texture_vae_bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_texture_vae_bf16.safetensors",
+        "sizeGb": 0.95
+      },
+      {
+        "file": "birefnet.safetensors",
+        "folder": "background_removal",
+        "url": "https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors",
+        "sizeGb": 0.44
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "MIT (Pixal3D weights by TencentARC, as the multi-view weights; TRELLIS.2 VAEs as repackaged by Comfy-Org, BiRefNet, microsoft/MoGe 2); the dino_v3_L_naf image encoder is DINOv3 ViT-L under the DINOv3 License (royalty-free, commercial use allowed; the app must show a \"Built with DINOv3\" notice)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/image-to-3d-pixal3d.json)",
+  "notes": "Template 3d_pixal3d_trellis2_image_to_model, Pixal3D branch (the default image-to-3D route): MoGe-2 (geometry_estimation/moge_2_vitl_normal_fp16, resolution_level 9) estimates the camera from the cut-out, MoGeGeometryToFOV (horizontal, degrees) -> Pixal3DConditioning (camera_angle_x) with the DINOv3 encoder, UNet pixal3d_int8_convrot; ImageCropToMask pad_factor 1.1 (as the node asks for Pixal3D). BiRefNet cut-out -> ImageCropToMask 1024 -> structure (12 steps) -> shape (20) -> upsample to 1536 (12) -> texture (12) -> RemeshMesh (768, sign_mode solid, fill 20, band 1, smooth 20) -> DecimateMesh (250,000 faces, midpoint) -> smooth normals -> UV unwrap -> base colour / metallic / roughness baked at textureSize, normal map 2048 and AO 1024 baked from the dense remeshed mesh onto the decimated one -> GLB (Save3DAdvanced, history ui \"3d\"). No turntable in the graph: after the job the Fuobe server finishes the GLB (roughness floor by material, pivot at the bottom centre, plus a smaller meshopt + WebP 2048 web GLB; the raw GLB stays the download) and renders a 96-frame 24 fps turntable on the CPU (model-viewer on SwiftShader) when Chromium and ffmpeg are available. Run end to end on an RTX 5090: 114-185 s per object, 25-35 MB raw GLB at ~250k triangles (was 8M triangles / 317 MB before the decimate step), web GLB 1.6-3.6 MB; more faithful to the photo than TRELLIS.2 (209-238 s). The origin is the camera-aligned volume centre, hence the pivot fix. Surfaces can show faint planar facets from the shape decode (no graph setting removes them).",
+  "bind": {
+    "image": [
+      [
+        "122",
+        "image"
+      ]
+    ],
+    "seed": [
+      [
+        "3",
+        "seed"
+      ],
+      [
+        "12",
+        "seed"
+      ],
+      [
+        "18",
+        "seed"
+      ],
+      [
+        "23",
+        "seed"
+      ]
+    ],
+    "textureSize": [
+      [
+        "288",
+        "value"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "322",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "textureSize": 4096
+  },
+  "limits": {}
+}

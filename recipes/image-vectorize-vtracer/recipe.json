@@ -1,0 +1,94 @@
+{
+  "id": "image-vectorize-vtracer",
+  "title": "Image to SVG: VTracer traces the colours into stacked vector shapes (no model)",
+  "does": "vectorize",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "curveMode": {
+      "type": "string",
+      "description": "Sets mode on VTracer: colour image to SVG (stacked shapes, spline curves) (TS_ImageToSVGStringColor_Vtracer).",
+      "default": "spline"
+    },
+    "filterSpeckle": {
+      "type": "integer",
+      "description": "Sets filter_speckle on VTracer: colour image to SVG (stacked shapes, spline curves) (TS_ImageToSVGStringColor_Vtracer).",
+      "default": 4
+    },
+    "colorPrecision": {
+      "type": "integer",
+      "description": "Sets color_precision on VTracer: colour image to SVG (stacked shapes, spline curves) (TS_ImageToSVGStringColor_Vtracer).",
+      "default": 6
+    }
+  },
+  "required": [
+    "image"
+  ],
+  "outputs": [
+    {
+      "node": "4",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-ToSVG",
+        "repo": "https://github.com/Yanick112/ComfyUI-ToSVG"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "MIT (VTracer, ComfyUI-ToSVG); the pack also imports PyMuPDF (AGPL-3.0) for its SVG-to-image node, which this graph doesn't use",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/image-vectorize-vtracer.json)",
+  "notes": "The open side of Recraft Vectorize / fal image2svg (the Vectorize app). ComfyUI-ToSVG's colour VTracer node (stacked layers, spline curves; curveMode polygon gives straight edges) returns the SVG as text, TS_SVGStringToSVGBytesIO wraps it and core SaveSVGNode writes fuobe/<id>_*.svg (reported under \"images\", so the provider collects it as an image output). filterSpeckle drops specks up to that many pixels, colorPrecision (1-8 bits per channel) sets how many colours are kept. Best on logos, icons and flat art; photos give very many paths. Runs on CPU in about a second.",
+  "bind": {
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "curveMode": [
+      [
+        "2",
+        "mode"
+      ]
+    ],
+    "filterSpeckle": [
+      [
+        "2",
+        "filter_speckle"
+      ]
+    ],
+    "colorPrecision": [
+      [
+        "2",
+        "color_precision"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "4",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "filterSpeckle": 4,
+    "colorPrecision": 6
+  },
+  "limits": {}
+}

@@ -1,0 +1,175 @@
+{
+  "id": "ltx23-i2v-lora",
+  "title": "LTX-2.3 22B distilled image to video + LoRAs (Fuobe DoP · LTX)",
+  "does": "i2v",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "A slow cinematic camera move through the scene."
+      ]
+    },
+    "negativePrompt": {
+      "type": "string",
+      "description": "What to keep out of the result.",
+      "default": "blurry, out of focus, overexposed, underexposed, low contrast, washed out colors, excessive noise, grainy texture, poor lighting, flickering, motion blur, distorted proportions, unnatural skin tones, deformed facial features, asymmetrical face, missing facial features, extra limbs, disfigured hands, wrong hand count, artifacts around text, unreadable text on shirt or hat, incorrect lettering on cap (“PNTR”), incorrect t-shirt slogan (“JUST DO IT”), missing microphone, misplaced microphone, inconsistent perspective, camera shake, incorrect depth of field, background too sharp, background clutter, distracting reflections, harsh shadows, inconsistent lighting direction, color banding, cartoonish rendering, 3D CGI look, unrealistic materials, uncanny valley effect, incorrect ethnicity, wrong gender, exaggerated expressions, smiling, laughing, exaggerated sadness, wrong gaze direction, eyes looking at camera, mismatched lip sync, silent or muted audio, distorted voice, robotic voice, echo, background noise, off-sync audio, missing sniff sounds, incorrect dialogue, added dialogue, repetitive speech, jittery movement, awkward pauses, incorrect timing, unnatural transitions, inconsistent framing, tilted camera, missing door or shelves, missing shallow depth of field, flat lighting, inconsistent tone, cinematic oversaturation, stylized filters, or AI artifacts."
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1280,
+      "maximum": 1920,
+      "multipleOf": 32
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 704,
+      "maximum": 1920,
+      "multipleOf": 32
+    },
+    "frames": {
+      "type": "integer",
+      "description": "Number of frames. Prefer duration (seconds).",
+      "default": 121,
+      "maximum": 257
+    },
+    "fps": {
+      "type": "integer",
+      "description": "Frames per second.",
+      "default": 24
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    },
+    "duration": {
+      "type": "number",
+      "description": "Length in seconds. Sets frames for you.",
+      "exclusiveMinimum": 0
+    }
+  },
+  "required": [
+    "image",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "68",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 32,
+    "diskGb": 39.0,
+    "models": [
+      {
+        "file": "gemma_3_12B_it_fp4_mixed.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/ltx-2/resolve/main/split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+        "sizeGb": 9.45
+      },
+      {
+        "file": "ltx-2.3-22b-distilled-fp8.safetensors",
+        "folder": "checkpoints",
+        "url": "https://huggingface.co/Lightricks/LTX-2.3-fp8/resolve/main/ltx-2.3-22b-distilled-fp8.safetensors",
+        "sizeGb": 29.53
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "LTX-2 Community License (LTX-2.3 22B: free under US$10M annual revenue); Gemma 3 text encoder (Gemma Terms of Use)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/ltx23-i2v-lora.json)",
+  "notes": "From the official video_ltx2_3_flf2v template (LTX-2.3 22B distilled fp8, one pass of 8 manual sigmas, cfg 1, Euler ancestral) without the end-frame guide: the start frame is a first-frame guide at strength 1 (the template uses 0.7 for both ends), resized and centre-cropped to width x height. A motion's LoRAs (FPV, Wind to Face, the transition LoRA) are injected after the CheckpointLoaderSimple (LoraLoaderModelOnly). Silent like a DoP clip: the audio latent rides through the audio-video sampler but is not decoded. frames = seconds*fps+1 (8n+1), 24 fps.",
+  "bind": {
+    "prompt": [
+      [
+        "128",
+        "text"
+      ]
+    ],
+    "negativePrompt": [
+      [
+        "112",
+        "text"
+      ]
+    ],
+    "image": [
+      [
+        "31",
+        "image"
+      ]
+    ],
+    "width": [
+      [
+        "113",
+        "value"
+      ]
+    ],
+    "height": [
+      [
+        "98",
+        "value"
+      ]
+    ],
+    "frames": [
+      [
+        "130",
+        "value"
+      ]
+    ],
+    "fps": [
+      [
+        "114",
+        "value"
+      ]
+    ],
+    "seed": [
+      [
+        "100",
+        "noise_seed"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "68",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1280,
+    "height": 704,
+    "frames": 121,
+    "fps": 24,
+    "frameStep": 8
+  },
+  "limits": {
+    "maxWidth": 1920,
+    "maxHeight": 1920,
+    "maxFrames": 257,
+    "dimensionMultiple": 32
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "id": "world-hy-nomas-turn",
+  "title": "World mode: one turn of a Hy-Nomas world (the opening and every turn before it, then this turn in words and a camera move, 1280x704 at 24 fps)",
+  "does": "world-turn",
+  "status": "needs-glue",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "<|Subject1|> stands on a stone path in a luminous forest at dusk. Blue fireflies drift between tall mossy trees, and soft mist hangs over the ground."
+      ]
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1280,
+      "multipleOf": 32
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 704,
+      "multipleOf": 32
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 8
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "12",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 24,
+    "diskGb": 41.3,
+    "models": [
+      {
+        "file": "nomas_dit_distilled_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/nynxz/Hy-Nomas/resolve/e8ddc4bfa664d69213930552493c220c3af56f41/nomas_dit_distilled_int8_convrot.safetensors",
+        "sizeGb": 8.97
+      },
+      {
+        "file": "qwen_2.5_vl_7b.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/Qwen-Image/resolve/1f12b17be14c89b026c51a91d67c32f84bb047bc/split_files/text_encoders/qwen_2.5_vl_7b.safetensors",
+        "sizeGb": 16.58
+      },
+      {
+        "file": "nomas_pixelumm_vae_bf16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/nynxz/Hy-Nomas/resolve/e8ddc4bfa664d69213930552493c220c3af56f41/nomas_pixelumm_vae_bf16.safetensors",
+        "sizeGb": 15.78
+      },
+      {
+        "file": "nomas_dit_distilled_bf16.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/nynxz/Hy-Nomas/resolve/e8ddc4bfa664d69213930552493c220c3af56f41/nomas_dit_distilled_bf16.safetensors",
+        "sizeGb": 17.11,
+        "optional": true
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-HyNomas",
+        "repo": "https://github.com/Nynxz/ComfyUI-HyNomas/tree/a89e0515619924da71093aa3fe52dbb7104cb06e"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (Hy-Nomas DiT, Tencent Hunyuan; the ComfyUI files are nynxz/Hy-Nomas's conversion); PixelUMM decoder (nomas_pixelumm_vae_bf16, Tencent's fine-tune of NVIDIA PixelUMM): NVIDIA One-Way Noncommercial License (NON-COMMERCIAL research and evaluation only, per the converted weights' card); Qwen2.5-VL 7B text encoder Apache-2.0; ComfyUI-HyNomas nodes Apache-2.0",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": false
+  },
+  "source": "hand-built (scripts/comfy/hand-built/world-hy-nomas-turn.json)",
+  "notes": "Nynxz's ComfyUI-HyNomas (pinned at a89e0515) on core loaders: UNETLoader (the distilled DiT, int8 ConvRot, 8.97 GB), CLIPLoader qwen_image (qwen_2.5_vl_7b, 16.6 GB, shared with Qwen-Image), VAELoader (the PixelUMM decoder, 15.8 GB): about 25 GB of files beside the shared text encoder. The template is the pack's nomas_world example: Nomas World Prompt (perspective, style, subject, scene, action, seconds) -> Nomas World (seed, 1280x704, 8 Euler steps, window history) with a Nomas Camera Path, then Nomas World Continue for a turn (change, action, camera, seconds). Fuobe rebuilds it per run: the opening and one Continue per turn up to the one asked for, each with a key script that flies along the turn's camera move (or no camera for a still turn), then TrimVideoLatent drops the earlier turns' latents so VAE Decode -> CreateVideo 24 fps -> SaveVideo writes this turn alone. The port keeps a world in ComfyUI's memory (NOMAS_WORLD plus an int8 key/value cache in temp/nomas_history), and ComfyUI reuses the outputs of the last prompt it ran: the turns before this one have the same inputs and node ids every time, so only the new turn is generated; after another job or a restart they are generated again from the same seed. No sound (Hy-Nomas makes none). No image input: Hy-Nomas starts every world from words. Speed and VRAM are the port author's: about 21 s per 3 s turn plus about 4 s of decode per 10-latent window on an RTX 5090 at 1280x704 int8; Tencent's single-4090 configuration uses an int8 DiT and cache, an FP8 decoder and CPU offload; plan on a 24 GB card. The pack patches the core loaders' model detection (Load Diffusion Model, Load VAE) to recognise the Nomas files.",
+  "bind": {
+    "prompt": [
+      [
+        "4",
+        "scene"
+      ]
+    ],
+    "seed": [
+      [
+        "6",
+        "seed"
+      ]
+    ],
+    "width": [
+      [
+        "6",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "6",
+        "height"
+      ]
+    ],
+    "steps": [
+      [
+        "6",
+        "steps"
+      ],
+      [
+        "8",
+        "steps"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "12",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1280,
+    "height": 704,
+    "steps": 8,
+    "fps": 24
+  },
+  "limits": {
+    "maxDurationSec": 12,
+    "dimensionMultiple": 32
+  }
+}

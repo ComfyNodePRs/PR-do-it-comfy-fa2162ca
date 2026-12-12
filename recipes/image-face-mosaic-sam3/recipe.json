@@ -1,0 +1,114 @@
+{
+  "id": "image-face-mosaic-sam3",
+  "title": "Pixelate faces (SAM 3.1 face mask + mosaic, core nodes)",
+  "does": "face-mosaic",
+  "status": "ready",
+  "inputs": {
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "face"
+      ]
+    },
+    "threshold": {
+      "type": "number",
+      "description": "Sets threshold on SAM 3.1: every face, one mask (SAM3_Detect).",
+      "default": 0.4
+    },
+    "maskGrow": {
+      "type": "integer",
+      "description": "Grow the mask by this many pixels.",
+      "default": 12
+    },
+    "mosaicScale": {
+      "type": "number",
+      "description": "Sets scale_by on Down to blocks (each block averages its pixels) (ImageScaleBy).",
+      "default": 0.04
+    }
+  },
+  "required": [
+    "image",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "10",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 4,
+    "diskGb": 1.8,
+    "models": [
+      {
+        "file": "sam3.1_multiplex_fp16.safetensors",
+        "folder": "checkpoints",
+        "url": "https://huggingface.co/Comfy-Org/sam3.1/resolve/7bb8374780a725b4353ed31f3a9395c9742b5621/checkpoints/sam3.1_multiplex_fp16.safetensors",
+        "sizeGb": 1.75
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Meta SAM License (SAM 3.1: royalty-free, commercial use allowed; attribution + acceptable-use terms)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/image-face-mosaic-sam3.json)",
+  "notes": "Fuobe Soul's PixeletedFace look: SAM3_Detect with the words (prompt, \"face\" by default: every face, one merged mask, threshold 0.4), GrowMask 12 px so the hair line and jaw are covered, then the picture shrunk by mosaicScale with area averaging (0.04: blocks of 25 px) and blown back up with nearest-exact to its own size, composited only under the mask (ImageCompositeMasked). No face found: the picture comes back unchanged. Core nodes and the SAM 3.1 checkpoint only.",
+  "bind": {
+    "image": [
+      [
+        "1",
+        "image"
+      ]
+    ],
+    "prompt": [
+      [
+        "3",
+        "text"
+      ]
+    ],
+    "threshold": [
+      [
+        "4",
+        "threshold"
+      ]
+    ],
+    "maskGrow": [
+      [
+        "5",
+        "expand"
+      ]
+    ],
+    "mosaicScale": [
+      [
+        "7",
+        "scale_by"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "10",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "maskGrow": 12,
+    "threshold": 0.4,
+    "mosaicScale": 0.04
+  },
+  "limits": {
+    "maxWidth": 4096,
+    "maxHeight": 4096
+  }
+}

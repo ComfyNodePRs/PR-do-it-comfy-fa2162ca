@@ -1,0 +1,163 @@
+{
+  "id": "reference-brief-gemma4",
+  "title": "Reference video to a style brief: Gemma 4 E4B reads the frames and the sound (core TextGenerate)",
+  "does": "write",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "frames": {
+      "type": "string",
+      "media": "video",
+      "description": "Number of frames. Prefer duration (seconds).",
+      "maximum": 720
+    },
+    "startFrame": {
+      "type": "string",
+      "media": "video",
+      "description": "Sets skip_first_frames on Reference clip at 24 fps (video; frames = frame cap, startFrame, frameWidth px wide) (VHS_LoadVideoFFmpeg)."
+    },
+    "frameWidth": {
+      "type": "string",
+      "media": "video",
+      "description": "Sets custom_width on Reference clip at 24 fps (video; frames = frame cap, startFrame, frameWidth px wide) (VHS_LoadVideoFFmpeg)."
+    },
+    "checkpoint": {
+      "type": "string",
+      "description": "Sets clip_name on Gemma 4 E4B (checkpoint) (CLIPLoader).",
+      "default": "gemma4_e4b_it_fp8_scaled.safetensors"
+    },
+    "instruction": {
+      "type": "string",
+      "description": "Sets prompt on Style brief as JSON (instruction, maxTokens) (TextGenerate).",
+      "default": "You are given a short-form reference video (frames at 1 fps plus its soundtrack). Write a reusable style brief for a new faceless video in the same style. Return strict JSON with keys: format (e.g. 'what if' explainer), hook (first 3 s), pacing (average shot length in seconds), shots (list of {seconds, visual, camera, on_screen_text}), visual_style (medium, palette, lighting, texture), animation_style (one of 'Fully animated', 'Frame by frame', 'Scene by scene video', 'Seamless motion video'), narration (voice, tone, words per minute, language), music (genre, energy), captions (style, position), and topic_ideas (5). Describe style only; never copy the reference's people, logos or exact words."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "maxTokens": {
+      "type": "integer",
+      "description": "Sets max_length on Style brief as JSON (instruction, maxTokens) (TextGenerate).",
+      "default": 2048
+    },
+    "duration": {
+      "type": "number",
+      "description": "Length in seconds. Sets frames for you.",
+      "exclusiveMinimum": 0
+    }
+  },
+  "required": [
+    "frameWidth",
+    "frames",
+    "startFrame",
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "4",
+      "kind": "text",
+      "role": "brief"
+    }
+  ],
+  "needs": {
+    "vramGb": 12,
+    "diskGb": 9.1,
+    "models": [
+      {
+        "file": "gemma4_e4b_it_fp8_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/gemma-4/resolve/main/text_encoders/gemma4_e4b_it_fp8_scaled.safetensors",
+        "sizeGb": 9.06
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (Gemma 4); VideoHelperSuite loader GPL-3.0 code",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/reference-brief-gemma4.json)",
+  "notes": "Content Factory \"Use as reference\": the clip's frames AND sound go into one TextGenerate call and come back as a JSON style brief (role brief): format, hook, pacing, shots, visual_style, animation_style, narration, music, captions, topic_ideas (5). The instruction forbids copying the reference's people, logos or exact words. Strip ``` fences before parsing. VHS_LoadVideoFFmpeg resamples to 24 fps (fixed: TextGenerate assumes 24 fps and keeps every 24th frame, i.e. 1 fps, each capped at 70 soft tokens); frames = the frame cap at 24 fps (720 = the first 30 s), startFrame = frames skipped at 24 fps, frameWidth = 384 px wide (about 0.7 GB of frames for 720). In ComfyUI v0.41 only the Gemma 4 and MiniMax text encoders read a video input (the Qwen3.5 encoder ignores it). Same model file as speech-translate-gemma4 (no new download). For a long clip, brief the first 30 s (the default).",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "video"
+      ]
+    ],
+    "frames": [
+      [
+        "1",
+        "frame_load_cap"
+      ]
+    ],
+    "startFrame": [
+      [
+        "1",
+        "skip_first_frames"
+      ]
+    ],
+    "frameWidth": [
+      [
+        "1",
+        "custom_width"
+      ]
+    ],
+    "checkpoint": [
+      [
+        "2",
+        "clip_name"
+      ]
+    ],
+    "instruction": [
+      [
+        "3",
+        "prompt"
+      ]
+    ],
+    "seed": [
+      [
+        "3",
+        "sampling_mode.seed"
+      ]
+    ],
+    "maxTokens": [
+      [
+        "3",
+        "max_length"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "4",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "frames": 720,
+    "startFrame": 0,
+    "maxTokens": 2048,
+    "frameWidth": 384,
+    "frameStep": 1,
+    "fps": 24,
+    "checkpoint": "gemma4_e4b_it_fp8_scaled.safetensors",
+    "instruction": "You are given a short-form reference video (frames at 1 fps plus its soundtrack). Write a reusable style brief for a new faceless video in the same style. Return strict JSON with keys: format (e.g. 'what if' explainer), hook (first 3 s), pacing (average shot length in seconds), shots (list of {seconds, visual, camera, on_screen_text}), visual_style (medium, palette, lighting, texture), animation_style (one of 'Fully animated', 'Frame by frame', 'Scene by scene video', 'Seamless motion video'), narration (voice, tone, words per minute, language), music (genre, energy), captions (style, position), and topic_ideas (5). Describe style only; never copy the reference's people, logos or exact words."
+  },
+  "limits": {
+    "maxFrames": 720
+  }
+}

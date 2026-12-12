@@ -1,0 +1,88 @@
+{
+  "id": "video-depth-vda-small",
+  "title": "Video Depth Map (Video Depth Anything Small, temporally stable)",
+  "does": "depth-video",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "colormap": {
+      "type": "string",
+      "description": "Sets colormap on Colour map (colormap: gray | inferno) (VideoDepthAnythingOutput).",
+      "default": "gray"
+    },
+    "sideBySide": {
+      "type": "boolean",
+      "description": "Sets value on Side by side (sideBySide) (PrimitiveBoolean).",
+      "default": false
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "7",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 4,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-Video-Depth-Anything",
+        "repo": "https://github.com/yuvraj108c/ComfyUI-Video-Depth-Anything"
+      }
+    ],
+    "autoDownloads": [
+      "LoadVideoDepthAnythingModel downloads depth-anything/Video-Depth-Anything-Small video_depth_anything_vits.pth (0.12 GB) into models/videodepthanything on first run"
+    ]
+  },
+  "licence": "Apache-2.0 (Video-Depth-Anything-Small); Base/Large and metric variants are CC-BY-NC-4.0 (non-commercial) - keep the vits model",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-depth-vda-small.json)",
+  "notes": "yuvraj108c/ComfyUI-Video-Depth-Anything: LoadVideoDepthAnythingModel(model video_depth_anything_vits.pth - pass it explicitly, the declared default \".safetensors\" is not in its own option list) -> VideoDepthAnythingProcess(input_size 518, max_res 1280, fp16) -> VideoDepthAnythingOutput(gray) -> CreateVideo (source fps). Designed for long videos with consistent depth across frames. Audio dropped. colormap = gray | inferno (the only two VideoDepthAnythingOutput offers; turbo / magma / viridis would need a LUT step). sideBySide true = the original clip on the left, the depth map scaled to the clip's size on the right (ImageStitch; an even width for the encoder), through a lazy ComfySwitchNode (remove-object package).",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "colormap": [
+      [
+        "5",
+        "colormap"
+      ]
+    ],
+    "sideBySide": [
+      [
+        "9",
+        "value"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "7",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "colormap": "gray",
+    "sideBySide": false
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048
+  }
+}

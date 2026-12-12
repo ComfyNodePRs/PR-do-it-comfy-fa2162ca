@@ -1,0 +1,96 @@
+{
+  "id": "speech-translate-gemma4",
+  "title": "Speech to translated text in one step: Gemma 4 E4B audio input (core TextGenerate)",
+  "does": "translate",
+  "status": "ready",
+  "inputs": {
+    "audio": {
+      "type": "string",
+      "media": "audio",
+      "description": "The input sound."
+    },
+    "instruction": {
+      "type": "string",
+      "description": "Sets prompt on Generate Text (TextGenerate).",
+      "default": "Transcribe the speech in this audio, then translate it into {language}. Output only the {language} translation."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "maxTokens": {
+      "type": "integer",
+      "description": "Sets max_length on Generate Text (TextGenerate).",
+      "default": 2048
+    }
+  },
+  "required": [
+    "audio"
+  ],
+  "outputs": [
+    {
+      "node": "8",
+      "kind": "text"
+    }
+  ],
+  "needs": {
+    "vramGb": 12,
+    "diskGb": 9.1,
+    "models": [
+      {
+        "file": "gemma4_e4b_it_fp8_scaled.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/gemma-4/resolve/main/text_encoders/gemma4_e4b_it_fp8_scaled.safetensors",
+        "sizeGb": 9.06
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "Apache-2.0 (Gemma 4)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/speech-translate-gemma4.json)",
+  "notes": "Gemma 4 E2B/E4B take audio natively. No timestamps: use it for voice-over style dubs (whole-script TTS) or as a cross-check; use dub-prepare-separate-transcribe when the dub must follow cue timings. Keep clips under a few minutes (context). Changed from the original graph: the prompt binding is named instruction ({language} = params.targetLanguage).",
+  "bind": {
+    "audio": [
+      [
+        "5",
+        "audio"
+      ]
+    ],
+    "instruction": [
+      [
+        "1",
+        "prompt"
+      ]
+    ],
+    "seed": [
+      [
+        "1",
+        "sampling_mode.seed"
+      ]
+    ],
+    "maxTokens": [
+      [
+        "1",
+        "max_length"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "8",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "maxTokens": 2048,
+    "instruction": "Transcribe the speech in this audio, then translate it into {language}. Output only the {language} translation."
+  },
+  "limits": {}
+}

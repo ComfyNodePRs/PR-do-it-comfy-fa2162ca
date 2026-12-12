@@ -1,0 +1,164 @@
+{
+  "id": "video-concat-sound1-3",
+  "title": "Join 3 clips at one frame rate, keeping clip 1's sound",
+  "does": "concat",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "video2": {
+      "type": "string",
+      "media": "video",
+      "description": "A second clip."
+    },
+    "video3": {
+      "type": "string",
+      "media": "video",
+      "description": "Video number 3."
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 640,
+      "maximum": 1920,
+      "multipleOf": 16
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 640,
+      "maximum": 1920,
+      "multipleOf": 16
+    },
+    "fps": {
+      "type": "string",
+      "media": "video",
+      "description": "Frames per second."
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "fps",
+    "video",
+    "video2",
+    "video3"
+  ],
+  "outputs": [
+    {
+      "node": "22",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "no model (ComfyUI core nodes + VideoHelperSuite loader)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-concat-sound1-3.json)",
+  "notes": "Hard-cut join of 3 clips in order, each resampled to fps (VHS_LoadVideoFFmpeg force_rate, default 25 = InfiniteTalk's rate) so clips made at 16 fps (Wan) and 25 fps play at their real speed, scaled and centre-cropped to width x height -> BatchImagesNode -> CreateVideo(fps) with a soundtrack: clip 1's own sound from the start (a voiced presenter followed by silent b-roll, or a reference ad followed by a new CTA). The sound clip must have an audio track (VHS fails to extract audio otherwise); the other clips' sound is dropped. Marketing Studio's UGC, Click to Ad and Ad Multiplier joins use it. Runs on CPU (tested with a 16 fps silent hook + a 25 fps voiced clip + 16 fps b-roll: the sound starts at the hook's end). RAM grows with the total frame count at the target fps.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "video"
+      ]
+    ],
+    "video2": [
+      [
+        "4",
+        "video"
+      ]
+    ],
+    "video3": [
+      [
+        "7",
+        "video"
+      ]
+    ],
+    "width": [
+      [
+        "2",
+        "width"
+      ],
+      [
+        "5",
+        "width"
+      ],
+      [
+        "8",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "2",
+        "height"
+      ],
+      [
+        "5",
+        "height"
+      ],
+      [
+        "8",
+        "height"
+      ]
+    ],
+    "fps": [
+      [
+        "1",
+        "force_rate"
+      ],
+      [
+        "4",
+        "force_rate"
+      ],
+      [
+        "7",
+        "force_rate"
+      ],
+      [
+        "21",
+        "fps"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "22",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 640,
+    "height": 640,
+    "fps": 25
+  },
+  "limits": {
+    "maxWidth": 1920,
+    "maxHeight": 1920,
+    "dimensionMultiple": 16
+  }
+}

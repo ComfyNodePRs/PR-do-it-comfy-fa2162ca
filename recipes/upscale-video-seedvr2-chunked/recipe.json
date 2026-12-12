@@ -1,0 +1,110 @@
+{
+  "id": "upscale-video-seedvr2-chunked",
+  "title": "Video Upscale / Restore (SeedVR2 3B int8) in passes of 4n+1 frames: memory stays flat (VHS meta-batch)",
+  "does": "upscale-video",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "framesPerBatch": {
+      "type": "integer",
+      "description": "Sets frames_per_batch on Meta batch: re-queue every framesPerBatch frames (4n+1: SeedVR2 pads a pass to 4n+1 frames) (VHS_BatchManager).",
+      "default": 33
+    },
+    "shortSide": {
+      "type": "integer",
+      "description": "Sets resize_type.shorter_size on To the target size first: the shorter edge becomes shortSide px (ResizeImageMaskNode).",
+      "default": 1080
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "13",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 16,
+    "diskGb": 4.0,
+    "models": [
+      {
+        "file": "seedvr2_ema_vae_fp16.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/vae/seedvr2_ema_vae_fp16.safetensors",
+        "sizeGb": 0.5
+      },
+      {
+        "file": "seedvr2_3b_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/diffusion_models/seedvr2_3b_int8_convrot.safetensors",
+        "sizeGb": 3.46
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "SeedVR2 (Apache-2.0); VideoHelperSuite GPL-3.0 code",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/upscale-video-seedvr2-chunked.json)",
+  "notes": "The native SeedVR2 nodes of upscale-video-seedvr2 (same files, same settings) run on framesPerBatch frames per pass (33 by default; SeedVR2 pads a pass to 4n+1 frames and crops the padding back) and the passes are piped into one H.264 encode with the source's sound, so a long clip no longer needs the whole film in memory (the template is capped at 20 s). The frames are first scaled so the shorter edge is shortSide px. Each pass is restored on its own: there is no temporal context across a pass boundary, so a seam every framesPerBatch frames is possible.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "video"
+      ]
+    ],
+    "framesPerBatch": [
+      [
+        "2",
+        "frames_per_batch"
+      ]
+    ],
+    "shortSide": [
+      [
+        "3",
+        "resize_type.shorter_size"
+      ]
+    ],
+    "seed": [
+      [
+        "9",
+        "seed"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "13",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "framesPerBatch": 33,
+    "shortSide": 1080
+  },
+  "limits": {
+    "maxWidth": 3840,
+    "maxHeight": 3840
+  }
+}

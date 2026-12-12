@@ -1,0 +1,150 @@
+{
+  "id": "dub-prepare-separate-transcribe",
+  "title": "Separate voice and background (MelBand RoFormer) and transcribe the voice with timestamps (Qwen3-ASR 1.7B)",
+  "does": "separate-audio",
+  "status": "ready",
+  "inputs": {
+    "audio": {
+      "type": "string",
+      "media": "audio",
+      "description": "The input sound."
+    },
+    "sourceLanguage": {
+      "type": "string",
+      "description": "Sets language on AILab_Qwen3ASRSubtitle.",
+      "default": "auto"
+    },
+    "asrModel": {
+      "type": "string",
+      "description": "Sets model on AILab_Qwen3ASRSubtitle.",
+      "default": "Qwen/Qwen3-ASR-1.7B-hf"
+    },
+    "hints": {
+      "type": "string",
+      "description": "Sets hints on AILab_Qwen3ASRSubtitle.",
+      "default": ""
+    },
+    "maxChars": {
+      "type": "integer",
+      "description": "Sets max_chars on AILab_Qwen3ASRSubtitle.",
+      "default": 40
+    }
+  },
+  "required": [
+    "audio"
+  ],
+  "outputs": [
+    {
+      "node": "5",
+      "kind": "audio"
+    },
+    {
+      "node": "6",
+      "kind": "audio"
+    },
+    {
+      "node": "8",
+      "kind": "text",
+      "role": "cues"
+    },
+    {
+      "node": "9",
+      "kind": "text",
+      "role": "transcript"
+    },
+    {
+      "node": "10",
+      "kind": "text",
+      "role": "language"
+    }
+  ],
+  "needs": {
+    "vramGb": 8,
+    "diskGb": 0.5,
+    "models": [
+      {
+        "file": "MelBandRoformer_fp16.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Kijai/MelBandRoFormer_comfy/resolve/main/MelBandRoformer_fp16.safetensors",
+        "sizeGb": 0.46
+      }
+    ],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-MelBandRoFormer",
+        "repo": "https://github.com/kijai/ComfyUI-MelBandRoFormer"
+      },
+      {
+        "name": "ComfyUI-QwenASR",
+        "repo": "https://github.com/1038lab/ComfyUI-QwenASR"
+      }
+    ],
+    "autoDownloads": [
+      "AILab_Qwen3ASRSubtitle downloads Qwen/Qwen3-ASR-1.7B-hf (4.08 GB; 0.6B: 1.56 GB) and Qwen/Qwen3-ForcedAligner-0.6B-hf (1.84 GB) into models/Qwen3-ASR on first run"
+    ]
+  },
+  "licence": "MelBand RoFormer weights MIT (KimberleyJSN); Qwen3-ASR / ForcedAligner Apache-2.0; ComfyUI-QwenASR code GPL-3.0 (same as ComfyUI)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/dub-prepare-separate-transcribe.json)",
+  "notes": "Dubbing step 1. Changed from the original graph: LoadAudio replaces LoadVideo + GetVideoComponents (LoadAudio decodes the soundtrack of a video upload too, without decoding frames), so it takes audio or video. Outputs in order: voice stem, background stem (music + effects), cue lines (\"start-end: text\", seconds), plain transcript, detected language (PreviewAny, folded into the text outputs' meta). ASR runs on the separated vocals. 52 languages auto-detected (30 selectable).",
+  "bind": {
+    "audio": [
+      [
+        "1",
+        "audio"
+      ]
+    ],
+    "sourceLanguage": [
+      [
+        "7",
+        "language"
+      ]
+    ],
+    "asrModel": [
+      [
+        "7",
+        "model"
+      ]
+    ],
+    "hints": [
+      [
+        "7",
+        "hints"
+      ]
+    ],
+    "maxChars": [
+      [
+        "7",
+        "max_chars"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "5",
+        "filename_prefix"
+      ],
+      [
+        "6",
+        "filename_prefix"
+      ],
+      [
+        "8",
+        "filename_prefix"
+      ],
+      [
+        "9",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "maxChars": 40,
+    "sourceLanguage": "auto",
+    "asrModel": "Qwen/Qwen3-ASR-1.7B-hf"
+  },
+  "limits": {}
+}

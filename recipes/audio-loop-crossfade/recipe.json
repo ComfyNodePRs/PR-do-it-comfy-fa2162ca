@@ -1,0 +1,110 @@
+{
+  "id": "audio-loop-crossfade",
+  "title": "Music bed of any length: loop a clip with equal-power crossfades and a fade-out (core audio nodes + core loop)",
+  "does": "audio-loop",
+  "status": "ready",
+  "inputs": {
+    "audio": {
+      "type": "string",
+      "media": "audio",
+      "description": "The input sound."
+    },
+    "fadeCurve": {
+      "type": "string",
+      "media": "audio",
+      "description": "Sets audio on Crossfade curve the provider writes: stereo, left = fade-in, right = fade-out, crossfade seconds long (fadeCurve) (LoadAudio)."
+    },
+    "crossfade": {
+      "type": "integer",
+      "description": "Sets value on Crossfade seconds (crossfade; = the curve's length) (PrimitiveFloat).",
+      "default": 1
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Length in seconds.",
+      "default": 20,
+      "maximum": 600
+    },
+    "headroomDb": {
+      "type": "integer",
+      "description": "Sets volume on Headroom so overlapping seams never clip (headroomDb) (AudioAdjustVolume).",
+      "default": -3
+    }
+  },
+  "required": [
+    "audio",
+    "fadeCurve"
+  ],
+  "outputs": [
+    {
+      "node": "29",
+      "kind": "audio"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-VideoHelperSuite",
+        "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite"
+      }
+    ],
+    "autoDownloads": []
+  },
+  "licence": "n/a (no model; ComfyUI core audio nodes; VideoHelperSuite loader, GPL-3.0 code)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/audio-loop-crossfade.json)",
+  "notes": "audio = the clip to loop; duration = the bed's length (params.duration, up to 600 s: ACE-Step's <= 240 s beds become 10-minute beds); crossfade = seconds at each seam (params.crossfade). fadeCurve = the crossfade curve Fuobe writes and uploads, because core has no gain-ramp node: a stereo WAV exactly crossfade seconds long, left channel = sin(pi/2 t) (fade-in), right channel = cos(pi/2 t) (fade-out), at 8 kHz so AudioMerge upsamples the curve and never resamples the music (for loops of near-identical material a linear curve avoids the +3 dB equal-power bump). Repeats = ceil((duration - crossfade) / (clip - crossfade)) from VHS_LoadAudioUpload's duration; each repeat is the body + (tail fading out + head fading in); the last crossfade seconds fade out. The clip must be longer than 2 x crossfade. headroomDb (integer dB, default -3) keeps a summed seam under 1.0, because AudioMerge \"add\" normalises a whole segment that peaks over 1. Each loop pass keeps its output cached, so memory grows as O(repeats^2 x clip): prefer clips >= 60 s (<= 10 repeats). Saves FLAC at the clip's sample rate. Tested on CPU (two tone clips): a 3 s 44.1 kHz stereo clip (440 Hz left, 660 Hz right), crossfade 0.5 s (a 16-bit 8 kHz curve), duration 10 -> FLAC 10.000 s, 44.1 kHz stereo in 1.1-2.5 s; seams at 2.5 / 5 / 7.5 s (+2.1 dB RMS over each seam on the pure tones: the equal-power bump), no clicks (largest sample step 0.035 vs 0.031 in the source), level -3 dB elsewhere (headroomDb) and the last 0.5 s fading to 0.",
+  "bind": {
+    "audio": [
+      [
+        "1",
+        "audio"
+      ]
+    ],
+    "fadeCurve": [
+      [
+        "3",
+        "audio"
+      ]
+    ],
+    "crossfade": [
+      [
+        "5",
+        "value"
+      ]
+    ],
+    "duration": [
+      [
+        "6",
+        "value"
+      ]
+    ],
+    "headroomDb": [
+      [
+        "2",
+        "volume"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "29",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "duration": 20,
+    "crossfade": 1,
+    "headroomDb": -3
+  },
+  "limits": {
+    "maxDurationSec": 600
+  }
+}

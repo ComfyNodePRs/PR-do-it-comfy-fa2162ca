@@ -1,0 +1,139 @@
+{
+  "id": "flux2-dev-edit",
+  "title": "FLUX.2 [dev] Image Edit (1 reference)",
+  "does": "edit",
+  "status": "ready",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "The woman is wearing a small pale yellow knitted beanie, with a white fabric patch on the front right, embroidered with big gray text “FLUX.2 COMFY.” Keep the face"
+      ]
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 20
+    },
+    "guidance": {
+      "type": "integer",
+      "description": "Distilled guidance strength.",
+      "default": 4
+    }
+  },
+  "required": [
+    "image",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "9",
+      "kind": "image"
+    }
+  ],
+  "needs": {
+    "vramGb": 32,
+    "diskGb": 71.3,
+    "models": [
+      {
+        "file": "full_encoder_small_decoder.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/black-forest-labs/FLUX.2-small-decoder/resolve/main/full_encoder_small_decoder.safetensors",
+        "sizeGb": 0.25
+      },
+      {
+        "file": "flux2_dev_fp8mixed.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/diffusion_models/flux2_dev_fp8mixed.safetensors",
+        "sizeGb": 35.46
+      },
+      {
+        "file": "mistral_3_small_flux2_bf16.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/text_encoders/mistral_3_small_flux2_bf16.safetensors",
+        "sizeGb": 35.58
+      },
+      {
+        "file": "flux2-dev-nvfp4-mixed.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/black-forest-labs/FLUX.2-dev-NVFP4/resolve/main/flux2-dev-nvfp4-mixed.safetensors",
+        "sizeGb": 22.77,
+        "optional": true
+      },
+      {
+        "file": "mistral_3_small_flux2_fp8.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/text_encoders/mistral_3_small_flux2_fp8.safetensors",
+        "sizeGb": 18.03,
+        "optional": true
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": null,
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "official template image_flux2 from comfyui-workflow-templates 0.11.86",
+  "notes": "Output size follows the input image rescaled to ~1 megapixel (ImageScaleToTotalPixels node 45, megapixels=1).",
+  "bind": {
+    "prompt": [
+      [
+        "68:6",
+        "text"
+      ]
+    ],
+    "image": [
+      [
+        "46",
+        "image"
+      ]
+    ],
+    "seed": [
+      [
+        "68:25",
+        "noise_seed"
+      ]
+    ],
+    "steps": [
+      [
+        "68:91",
+        "value"
+      ]
+    ],
+    "guidance": [
+      [
+        "68:26",
+        "guidance"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "9",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "steps": 20,
+    "guidance": 4
+  },
+  "limits": {
+    "maxWidth": 2048,
+    "maxHeight": 2048
+  }
+}

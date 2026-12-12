@@ -1,0 +1,378 @@
+{
+  "id": "video-composite-mask",
+  "title": "Put only the swapped character back over the original footage: the 768p swap, then the regenerated one, each through the approved mask (grown, feathered), with the footage's sound (core nodes, no model)",
+  "does": "composite",
+  "status": "ready",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "video2": {
+      "type": "string",
+      "media": "video",
+      "description": "A second clip."
+    },
+    "video3": {
+      "type": "string",
+      "media": "video",
+      "description": "Video number 3."
+    },
+    "mask": {
+      "type": "string",
+      "media": "video",
+      "description": "A black and white mask: white is the area to change."
+    },
+    "startTime": {
+      "type": "integer",
+      "description": "Where to start in the clip, in seconds.",
+      "default": 0
+    },
+    "windowStart": {
+      "type": "integer",
+      "description": "Sets start_time on This window of the regenerate (Video Slice).",
+      "default": 0
+    },
+    "takeStart": {
+      "type": "integer",
+      "description": "Sets start_time on This window of the swap (Video Slice).",
+      "default": 0
+    },
+    "maskStart": {
+      "type": "integer",
+      "description": "Sets start_time on This window of the mask (Video Slice).",
+      "default": 0
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Length in seconds.",
+      "default": 3
+    },
+    "canvasWidth": {
+      "type": "integer",
+      "description": "Sets width on Swap to its place in the footage (ImageScale).",
+      "default": 320
+    },
+    "canvasHeight": {
+      "type": "integer",
+      "description": "Sets height on Swap to its place in the footage (ImageScale).",
+      "default": 180
+    },
+    "takeX": {
+      "type": "integer",
+      "description": "Sets x on Your character from the 768p swap over the footage (fills in where the regenerate's frame doesn't reach) (ImageCompositeMasked).",
+      "default": 0
+    },
+    "takeY": {
+      "type": "integer",
+      "description": "Sets y on Your character from the 768p swap over the footage (fills in where the regenerate's frame doesn't reach) (ImageCompositeMasked).",
+      "default": 0
+    },
+    "regionWidth": {
+      "type": "integer",
+      "description": "Sets width on Mask to the region the regenerate's draft kept (its centre) (ImageScale).",
+      "default": 316
+    },
+    "regionHeight": {
+      "type": "integer",
+      "description": "Sets height on Mask to the region the regenerate's draft kept (its centre) (ImageScale).",
+      "default": 180
+    },
+    "regenWidth": {
+      "type": "integer",
+      "description": "Sets width on Regenerate to its place in the footage (ImageScale).",
+      "default": 316
+    },
+    "regenHeight": {
+      "type": "integer",
+      "description": "Sets height on Regenerate to its place in the footage (ImageScale).",
+      "default": 179
+    },
+    "trimX": {
+      "type": "integer",
+      "description": "Sets x on Mask to the rows the regenerate kept (1080 of 1088, 2160 of 2176) (CropMask).",
+      "default": 0
+    },
+    "trimY": {
+      "type": "integer",
+      "description": "Sets y on Mask to the rows the regenerate kept (1080 of 1088, 2160 of 2176) (CropMask).",
+      "default": 0
+    },
+    "regenX": {
+      "type": "integer",
+      "description": "Sets x on Only your character from the regenerate, over the footage (ImageCompositeMasked).",
+      "default": 2
+    },
+    "regenY": {
+      "type": "integer",
+      "description": "Sets y on Only your character from the regenerate, over the footage (ImageCompositeMasked).",
+      "default": 0
+    },
+    "maskGrow": {
+      "type": "integer",
+      "description": "Grow the mask by this many pixels.",
+      "default": 8
+    },
+    "feather": {
+      "type": "integer",
+      "description": "Sets left on Soft edge (FeatherMask).",
+      "default": 12
+    }
+  },
+  "required": [
+    "mask",
+    "video",
+    "video2",
+    "video3"
+  ],
+  "outputs": [
+    {
+      "node": "save",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "n/a (no model; ComfyUI core)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-composite-mask.json)",
+  "notes": "Character Swap Studio's Sharpen and Genjutsu's Character swap at 1080p / 2K / 4K on your GPU: a swap was redrawn by video-regenerate-h3, and only the character goes back over the footage, so the background and the sound stay as filmed. video = the footage at 24 fps and the film's size (the studio's 24 fps copy, or Genjutsu's part fitted by video-fit-clip), video3 = the 768p swap (H3's canvas), video2 = its regenerate, mask = the approved whole-shot mask from video-mask-h3-relay (H3's canvas, white = the person). Each LoadVideo goes through a Video Slice of the same duration (one composite window of at most 3 s, because every stream is decoded as float32, about 25 MB a frame at 1080p) from its own start (startTime, takeStart, windowStart, maskStart). Two layers, each through the mask scaled to it, grown (maskGrow) and feathered (feather): first the swap stretched back over the region of the footage its canvas covers (canvasWidth x canvasHeight at takeX, takeY), then the regenerate over the centre region its 16:9 / 9:16 draft kept (regionWidth x regionHeight; the mask is centre-cropped to it), less the rows its finish trims at 1080p and 4K (1080 of 1088, 2160 of 2176; the columns for a tall clip): the regenerate is laid over regenWidth x regenHeight at regenX, regenY and the mask cut to the same rows (CropMask at trimX, trimY), so a character reaching past that region keeps the 768p swap there rather than the original person. Fuobe works the regions out from the film's size and H3's canvas. CreateVideo takes the footage's own sound and rate (a silent clip stays silent). Run end to end on ComfyUI 0.41.0 (CPU): a 320x180 24 fps clip with sound, a 224x128 swap, a 384x216 regenerate and a 224x128 box mask, a 1.5 s window from 0.5 s: 36 frames and 1.5 s of AAC, the regenerate only inside the feathered box; the same with a silent clip gives video only.",
+  "bind": {
+    "video": [
+      [
+        "source",
+        "file"
+      ]
+    ],
+    "video2": [
+      [
+        "regen",
+        "file"
+      ]
+    ],
+    "video3": [
+      [
+        "take",
+        "file"
+      ]
+    ],
+    "mask": [
+      [
+        "mask",
+        "file"
+      ]
+    ],
+    "startTime": [
+      [
+        "source_slice",
+        "start_time"
+      ]
+    ],
+    "windowStart": [
+      [
+        "regen_slice",
+        "start_time"
+      ]
+    ],
+    "takeStart": [
+      [
+        "take_slice",
+        "start_time"
+      ]
+    ],
+    "maskStart": [
+      [
+        "mask_slice",
+        "start_time"
+      ]
+    ],
+    "duration": [
+      [
+        "source_slice",
+        "duration"
+      ],
+      [
+        "regen_slice",
+        "duration"
+      ],
+      [
+        "take_slice",
+        "duration"
+      ],
+      [
+        "mask_slice",
+        "duration"
+      ]
+    ],
+    "canvasWidth": [
+      [
+        "take_scaled",
+        "width"
+      ],
+      [
+        "take_mask_img",
+        "width"
+      ]
+    ],
+    "canvasHeight": [
+      [
+        "take_scaled",
+        "height"
+      ],
+      [
+        "take_mask_img",
+        "height"
+      ]
+    ],
+    "takeX": [
+      [
+        "base",
+        "x"
+      ]
+    ],
+    "takeY": [
+      [
+        "base",
+        "y"
+      ]
+    ],
+    "regionWidth": [
+      [
+        "regen_mask_img",
+        "width"
+      ]
+    ],
+    "regionHeight": [
+      [
+        "regen_mask_img",
+        "height"
+      ]
+    ],
+    "regenWidth": [
+      [
+        "regen_scaled",
+        "width"
+      ],
+      [
+        "regen_trim",
+        "width"
+      ]
+    ],
+    "regenHeight": [
+      [
+        "regen_scaled",
+        "height"
+      ],
+      [
+        "regen_trim",
+        "height"
+      ]
+    ],
+    "trimX": [
+      [
+        "regen_trim",
+        "x"
+      ]
+    ],
+    "trimY": [
+      [
+        "regen_trim",
+        "y"
+      ]
+    ],
+    "regenX": [
+      [
+        "composite",
+        "x"
+      ]
+    ],
+    "regenY": [
+      [
+        "composite",
+        "y"
+      ]
+    ],
+    "maskGrow": [
+      [
+        "take_grow",
+        "expand"
+      ],
+      [
+        "regen_grow",
+        "expand"
+      ]
+    ],
+    "feather": [
+      [
+        "take_feather",
+        "left"
+      ],
+      [
+        "take_feather",
+        "top"
+      ],
+      [
+        "take_feather",
+        "right"
+      ],
+      [
+        "take_feather",
+        "bottom"
+      ],
+      [
+        "regen_feather",
+        "left"
+      ],
+      [
+        "regen_feather",
+        "top"
+      ],
+      [
+        "regen_feather",
+        "right"
+      ],
+      [
+        "regen_feather",
+        "bottom"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "save",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "duration": 3,
+    "startTime": 0,
+    "maskGrow": 8,
+    "windowStart": 0,
+    "canvasWidth": 320,
+    "canvasHeight": 180,
+    "takeStart": 0,
+    "maskStart": 0,
+    "takeX": 0,
+    "takeY": 0,
+    "regionWidth": 316,
+    "regionHeight": 180,
+    "regenWidth": 316,
+    "regenHeight": 179,
+    "trimX": 0,
+    "trimY": 0,
+    "regenX": 2,
+    "regenY": 0,
+    "feather": 12
+  },
+  "limits": {}
+}

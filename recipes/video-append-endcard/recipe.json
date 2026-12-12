@@ -1,0 +1,130 @@
+{
+  "id": "video-append-endcard",
+  "title": "Append an end card to an ad and keep the ad's sound (picture stream-copied; core ConcatenateVideo)",
+  "does": "concat",
+  "status": "needs-glue",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "image": {
+      "type": "string",
+      "media": "image",
+      "description": "The input picture."
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1280,
+      "multipleOf": 2
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 720,
+      "multipleOf": 2
+    },
+    "fps": {
+      "type": "integer",
+      "description": "Frames per second.",
+      "default": 30
+    },
+    "duration": {
+      "type": "integer",
+      "description": "Length in seconds.",
+      "default": 2
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    }
+  },
+  "required": [
+    "image",
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "15",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "n/a (no model; ComfyUI core)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-append-endcard.json)",
+  "notes": "video = the ad (LoadVideo and LoadAudio read the same upload), image = the card; width, height and fps must be the clip's own (from its header), duration = the card's seconds (2 by default). The ad's picture is copied packet by packet (bit-identical, never decoded); the card is encoded as H.264 at the clip's size and fps, and the ad's sound is padded with card-length silence (AudioConcat) and passed as complete_audio. Silent ads (LoadAudio stops with \"No audio stream found in the file\", checked): the provider drops nodes 2, 12 and 13 and the complete_audio input of node 14, and the result has no sound track. LIMIT: only for clips the open engine made (ComfyUI CreateVideo/SaveVideo, sRGB-tagged H.264). Clips from other encoders (cloud models, uploads, ffmpeg/libx264, tagged or not) fail in core v0.41 with \"Video chunk 1 could not be encoded compatibly: extradata ... color space\"; for those use still-to-clip + video-concat-sound1-2 (decodes everything, keeps clip 1's sound). Tested on CPU: a ComfyUI-made 2 s 320x180 25 fps clip with sound + a 2 s card -> 4.000 s, 100 frames in 0.3-2.9 s; the ad's 50 frames decode bit-identical to the source (framemd5) and silencedetect finds silence from 2.00 s. Silent ad + a 1.5 s card with nodes 2, 12 and 13 dropped: 3.52 s, 88 frames, no sound track (keeping node 12 as complete_audio instead gives a sound track only the card's 1.5 s long). The fixture clip from ffmpeg failed with the extradata / colour-space error above (the limit reproduced).",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ],
+      [
+        "2",
+        "audio"
+      ]
+    ],
+    "image": [
+      [
+        "3",
+        "image"
+      ]
+    ],
+    "width": [
+      [
+        "4",
+        "value"
+      ]
+    ],
+    "height": [
+      [
+        "5",
+        "value"
+      ]
+    ],
+    "fps": [
+      [
+        "6",
+        "value"
+      ]
+    ],
+    "duration": [
+      [
+        "7",
+        "value"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "15",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "duration": 2
+  },
+  "limits": {
+    "dimensionMultiple": 2
+  }
+}

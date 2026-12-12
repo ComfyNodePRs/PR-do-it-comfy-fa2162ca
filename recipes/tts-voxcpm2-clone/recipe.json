@@ -1,0 +1,110 @@
+{
+  "id": "tts-voxcpm2-clone",
+  "title": "VoxCPM2 voice clone (controllable from a clip, ultimate with its transcript; 48 kHz)",
+  "does": "tts",
+  "status": "untested",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "examples": [
+        "Hello! This voice was cloned from a short reference clip."
+      ]
+    },
+    "audio": {
+      "type": "string",
+      "media": "audio",
+      "description": "The input sound."
+    },
+    "voiceTranscript": {
+      "type": "string",
+      "description": "Sets prompt_text on VoxCPM2 voice clone (VoxCPM2_Clone).",
+      "default": ""
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "device": {
+      "type": "string",
+      "description": "Sets device on VoxCPM2 voice clone (VoxCPM2_Clone).",
+      "default": "cuda"
+    }
+  },
+  "required": [
+    "audio",
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "3",
+      "kind": "audio"
+    }
+  ],
+  "needs": {
+    "vramGb": 8,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [
+      {
+        "name": "ComfyUI-VoxCPM2",
+        "repo": "https://github.com/Saganaki22/ComfyUI-VoxCPM2/tree/0e52a6cd006769e030d0e1ae907ffebbbfac4f5f"
+      }
+    ],
+    "autoDownloads": [
+      "ComfyUI-VoxCPM2 downloads openbmb/VoxCPM2 (whole repository; 32279effe8c19989596f05d353d1447f51d9e915 when this was written: model.safetensors 4.58 GB, audiovae.pth 0.38 GB) into models/tts/VoxCPM/VoxCPM2 on first run"
+    ]
+  },
+  "licence": "VoxCPM2 weights Apache-2.0 (OpenBMB); ComfyUI-VoxCPM2 code Apache-2.0",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": false
+  },
+  "source": "hand-built (scripts/comfy/hand-built/tts-voxcpm2-clone.json)",
+  "notes": "VoxCPM2_Clone(reference_audio = the voice sample, at most 50 s; prompt_text = what it says: given, the closest (\"ultimate\") clone, empty, the \"controllable\" clone; text = the line; the same model settings as tts-voxcpm2, denoiser and ASR off, 3 retries on a babbling or silent take). A saved voice from Design a voice passes its take and the take's line, so it is cloned the ultimate way. Output MP3 V0. Get consent for cloned voices.",
+  "bind": {
+    "prompt": [
+      [
+        "2",
+        "text"
+      ]
+    ],
+    "audio": [
+      [
+        "1",
+        "audio"
+      ]
+    ],
+    "voiceTranscript": [
+      [
+        "2",
+        "prompt_text"
+      ]
+    ],
+    "seed": [
+      [
+        "2",
+        "seed"
+      ]
+    ],
+    "device": [
+      [
+        "2",
+        "device"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "3",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {},
+  "limits": {
+    "maxDurationSec": 300
+  },
+  "validationError": "HTTP 400: missing_node_type: Node 'VoxCPM2 voice clone' not found. The custom node may not be installed. (Node ID '#2')"
+}

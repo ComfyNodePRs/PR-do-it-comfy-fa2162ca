@@ -1,0 +1,76 @@
+{
+  "id": "video-sdr-to-hdr-exr",
+  "title": "SDR to HDR as OpenEXR frames (scene-linear Rec.2020, half float) plus a 10-bit HLG preview (core, no model)",
+  "does": "sdr-to-hdr",
+  "status": "needs-glue",
+  "inputs": {
+    "video": {
+      "type": "string",
+      "media": "video",
+      "description": "The input clip."
+    },
+    "peakNits": {
+      "type": "integer",
+      "description": "Sets algorithm.target_luminance on Expand to Rec.2020 HLG (strength: target peak nits) (ImageSDRToHDR).",
+      "default": 650
+    }
+  },
+  "required": [
+    "video"
+  ],
+  "outputs": [
+    {
+      "node": "6",
+      "kind": "video",
+      "role": "preview"
+    },
+    {
+      "node": "4",
+      "kind": "image",
+      "role": "frames"
+    }
+  ],
+  "needs": {
+    "vramGb": 0,
+    "diskGb": 0,
+    "models": [],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "n/a (no model; ComfyUI core)",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": true
+  },
+  "source": "hand-built (scripts/comfy/hand-built/video-sdr-to-hdr-exr.json)",
+  "notes": "params.format exr of the sdr-to-hdr operation (the parity studio's \"EXR 16-bit: uncompressed frame sequence for compositing\"). The same ImageSDRToHDR expansion as video-sdr-to-hdr; SaveImageAdvanced writes each frame as a half-float EXR with input_color_space HDR, i.e. the inverse HLG curve: scene-linear light in Rec.2020 primaries, highlights above 1.0 kept. Node 6 saves the 10-bit HLG MP4 with the clip's sound as the result to watch (role preview); Fuobe zips the frames (role frames) and attaches the zip to it. Decodes the whole clip: RAM grows with the length (Fuobe refuses a clip too long for the memory it has). Tested through Fuobe on CPU (2 s 160x96 30 fps clip with sound): 60 half-float EXR frames zipped onto an H.264 High 10 HLG (arib-std-b67, bt2020) preview with AAC.",
+  "bind": {
+    "video": [
+      [
+        "1",
+        "file"
+      ]
+    ],
+    "peakNits": [
+      [
+        "3",
+        "algorithm.target_luminance"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "6",
+        "filename_prefix"
+      ],
+      [
+        "4",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "peakNits": 650
+  },
+  "limits": {}
+}

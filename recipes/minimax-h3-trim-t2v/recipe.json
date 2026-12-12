@@ -1,0 +1,183 @@
+{
+  "id": "minimax-h3-trim-t2v",
+  "title": "MiniMax H3 Text to Video + Audio on an 8-12 GB GPU (FastH3 Trim, 8 steps, experimental)",
+  "does": "t2v",
+  "status": "needs-glue",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "description": "What to make, in words. Describe subject, action, setting, light and camera.",
+      "default": ""
+    },
+    "width": {
+      "type": "integer",
+      "description": "Output width in pixels. Prefer aspect_ratio and resolution.",
+      "default": 1344,
+      "multipleOf": 32
+    },
+    "height": {
+      "type": "integer",
+      "description": "Output height in pixels. Prefer aspect_ratio and resolution.",
+      "default": 768,
+      "multipleOf": 32
+    },
+    "frames": {
+      "type": "integer",
+      "description": "Number of frames. Prefer duration (seconds).",
+      "default": 124,
+      "maximum": 362
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Random seed. Same seed and inputs give the same result. Left out, the harness picks one.",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "integer",
+      "description": "Sampling steps. More is slower; the default is what the recipe was tested with.",
+      "default": 8
+    },
+    "unet": {
+      "type": "string",
+      "description": "Sets unet_name on 🟨 FastH3 TRIM DIFFUSION MODEL (UNETLoader).",
+      "default": "fastvideo_fasth3_trim_8step_int8_convrot.safetensors"
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "description": "Shape of the result, like \"16:9\", \"9:16\", \"1:1\" or \"auto\" (the input picture's shape). Sets width and height."
+    },
+    "resolution": {
+      "type": "string",
+      "description": "Size tier: \"480p\", \"720p\", \"1080p\" (short side) or \"1K\", \"2K\" (area). Left out, the tested size is kept."
+    },
+    "duration": {
+      "type": "number",
+      "description": "Length in seconds. Sets frames for you.",
+      "exclusiveMinimum": 0
+    }
+  },
+  "required": [
+    "prompt"
+  ],
+  "outputs": [
+    {
+      "node": "174",
+      "kind": "video"
+    }
+  ],
+  "needs": {
+    "vramGb": 12,
+    "diskGb": 38.4,
+    "models": [
+      {
+        "file": "minimax_h3_video_vae_int8_convrot.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Kijai/MiniMax-H3-experimental/resolve/f5c3b1d5a63e008a691fca1b6096fd57a5307536/minimax_h3_video_vae_int8_convrot.safetensors",
+        "sizeGb": 3.17
+      },
+      {
+        "file": "minimax_h3_audio_vae_fp32.safetensors",
+        "folder": "vae",
+        "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/1c41cfca8ebba91d0af792a05c5761fb2c3a7975/vae/minimax_h3_audio_vae_fp32.safetensors",
+        "sizeGb": 0.61
+      },
+      {
+        "file": "fastvideo_fasth3_trim_8step_int8_convrot.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/FastVideo/FastVideo-FastH3-Trim-Comfy/resolve/f66c13dc17391dd4da99242a407918b92bf7d5fc/diffusion_models/fastvideo_fasth3_trim_8step_int8_convrot.safetensors",
+        "sizeGb": 18.92
+      },
+      {
+        "file": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "folder": "text_encoders",
+        "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/1c41cfca8ebba91d0af792a05c5761fb2c3a7975/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "sizeGb": 15.69
+      },
+      {
+        "file": "fastvideo_fasth3_trim_8step_fp8.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/FastVideo/FastVideo-FastH3-Trim-Comfy/resolve/f66c13dc17391dd4da99242a407918b92bf7d5fc/diffusion_models/fastvideo_fasth3_trim_8step_fp8.safetensors",
+        "sizeGb": 19.68,
+        "optional": true
+      },
+      {
+        "file": "fastvideo_fasth3_trim_8step_nvfp4.safetensors",
+        "folder": "diffusion_models",
+        "url": "https://huggingface.co/FastVideo/FastVideo-FastH3-Trim-Comfy/resolve/f66c13dc17391dd4da99242a407918b92bf7d5fc/diffusion_models/fastvideo_fasth3_trim_8step_nvfp4.safetensors",
+        "sizeGb": 11.89,
+        "optional": true
+      }
+    ],
+    "nodePacks": [],
+    "autoDownloads": []
+  },
+  "licence": "MiniMax H3 Community License (the H3 FL2VA model, its video and audio VAEs, the packaged Qwen3-VL text encoder): territory EXCLUDES the US, the EU, the UK and South Korea; commercial use above US$20M yearly revenue needs MiniMax's written authorization; show \"MiniMax H3\" on the product's interface; no outputs used to improve other AI models · Qwen3-VL-32B base Apache-2.0 · FastH3 V2 and FastH3 Trim (FastVideo): MiniMax H3 Community License",
+  "tested": {
+    "comfyui": "0.42.0",
+    "commit": "5841c187a76ffdb565c14d9565aacbdb9a54b056",
+    "passed": false
+  },
+  "source": "hand-built (scripts/comfy/hand-built/minimax-h3-trim-t2v.json)",
+  "notes": "Text to video with sound on FastVideo's FastH3 Trim (FastVideo/FastVideo-FastH3-Trim-Comfy @ f66c13dc, 2026-10-06): 42 of H3's 50 blocks with a shared rank-16 timestep basis, 8-step DMD2 (checkpoint 300), experimental and below FastH3 V2 in quality. The FastH3 template's graph with unet = the Trim file: int8 ConvRot (18.92 GB, the default, any recent NVIDIA card), fp8 (19.68 GB, Ada and newer, for a PyTorch without CUDA 13) or NVFP4 (11.89 GB, Blackwell); MiniMaxH3SigmaShift 10 / 3, Comfy Kitchen attention, BlockSparseAttention vsa 10%, BasicScheduler simple 8 steps, res_multistep, CFG 1. vramGb 12 is the int8 / fp8 file partly offloaded; the 8 GB figure is FastVideo's test with the NVFP4 file and memory capped at 8 GB on an RTX 4090 (82 s for 5 s at 480p). FastVideo's timings (5 s with sound): RTX 5090 13.4 s at 480p, 35.4 s at 768p; RTX 4090 43.9 s / 132.8 s; none measured here. Text to video only: the Trim cards name eight-step text-to-video and no frame conditioning. Canvas: 768 px on the short side, at most 768 x 1344, multiples of 32 (16:9 1344x768, 4:3 1024x768, 1:1 768x768, 9:16 768x1344). frames = length at 24 fps on the 17n+5 grid (73 = 3.04 s, 124 = 5.17 s, 243 = 10.13 s, 362 = 15.08 s; trained on 5-15 s). The prompt reads best in MiniMax's layout: an alignment line for the reference frames, then integrated_multimodal_description, overall_soundscape and non_diegetic_music. The sound is generated with the picture (stereo) and saved with it. Files: the FastH3 diffusion file, the Qwen3-VL 32B NVFP4-AWQ text encoder (15.69 GB; every FastH3 template pairs it with every diffusion file; offloaded after encoding), the int8 video VAE (3.17 GB) and the audio VAE (0.61 GB). MiniMax H3 Community License: not licensed for use in the US, EU, UK or South Korea.",
+  "bind": {
+    "prompt": [
+      [
+        "131",
+        "prompt"
+      ]
+    ],
+    "width": [
+      [
+        "131",
+        "width"
+      ]
+    ],
+    "height": [
+      [
+        "131",
+        "height"
+      ]
+    ],
+    "frames": [
+      [
+        "131",
+        "length"
+      ]
+    ],
+    "seed": [
+      [
+        "129",
+        "noise_seed"
+      ]
+    ],
+    "steps": [
+      [
+        "124",
+        "steps"
+      ]
+    ],
+    "unet": [
+      [
+        "127",
+        "unet_name"
+      ]
+    ],
+    "filenamePrefix": [
+      [
+        "174",
+        "filename_prefix"
+      ]
+    ]
+  },
+  "defaults": {
+    "width": 1344,
+    "height": 768,
+    "frames": 124,
+    "steps": 8,
+    "fps": 24
+  },
+  "limits": {
+    "maxFrames": 362,
+    "dimensionMultiple": 32
+  }
+}
