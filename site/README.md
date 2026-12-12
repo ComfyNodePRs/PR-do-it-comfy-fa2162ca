@@ -13,7 +13,7 @@ Source for the animated pages and GIFs, built with the [Stageshow](https://githu
   stageshow/            ← a clone of benjitaylor/skills, then `npm install`
   ├── kit/
   ├── duet/     ← site/duet     (+ public/img from docs/duet/img)
-  ├── connect/  ← site/connect  (its pictures come from duet/public)
+  ├── connect/  ← site/connect  (no pictures of its own)
   └── shots/    ← site/shots
 ```
 
@@ -31,7 +31,12 @@ OUT=/path/to/do-it-comfy/docs/duet npx vite build duet --config duet/vite.config
 OUT=/path/to/do-it-comfy/docs/connect npx vite build connect --config connect/vite.config.ts --emptyOutDir
 ```
 
-`--emptyOutDir` clears the folder, so copy `poster.webp` and `LICENSE-stageshow.txt` back afterwards.
+`--emptyOutDir` clears the folder, so copy `poster.webp` and `LICENSE-stageshow.txt` back afterwards. The connect
+build also copies `duet/public/img` into `docs/connect/img`, but the connect page uses none of it, so it's gitignored.
+
+The built pages stay committed: the build needs a clone of the kit and an `npm install` that this repo doesn't pin,
+so CI can't rebuild them the same way every time. Counts quoted in the scenes are kept in sync by
+`scripts/sync.py`, in both `site/` and the built bundles.
 
 ## GIFs
 

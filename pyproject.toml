@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "do-it-comfy"
 version = "0.1.0"
-description = "Do It Comfy: 284 GPU-tested ComfyUI recipes behind six MCP tools, so AI agents can make images, video, sound and 3D on your GPU."
+description = "Do It Comfy: 284 ComfyUI recipes (187 GPU-tested and ready to run) behind six MCP tools, so AI agents can make images, video, sound and 3D on your GPU."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"

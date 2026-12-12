@@ -6,3 +6,6 @@ build/
 *.egg-info/
 node_modules/
 .DS_Store
+
+# vite copies duet/public into the connect build too; the connect page uses none of it
+docs/connect/img/

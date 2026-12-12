@@ -301,7 +301,7 @@ Each recipe is a folder: `recipes/<id>/workflow.json` (the ComfyUI API graph) an
   MiniMax H3's canvas rules (76). The harness lists these but refuses to run them.
 - `untested` `(¬_¬)`: didn't pass the GPU test (21).
 
-Browse them all on the [docs site](https://saitec.github.io/do-it-comfy/#recipes) or in `recipes/index.json`.
+Browse them all in [`recipes/`](recipes/), or in one file: [`recipes/index.json`](recipes/index.json).
 
 <a id="security"></a>
 ## (╯°□°)╯ Security
@@ -344,15 +344,21 @@ python scripts/import_fuobe.py ../Fuobe --catalog build/catalog.json
 
 `build/catalog.json` comes from `node scripts/dump_catalog.mjs ../Fuobe build/catalog.json` (needs `esbuild`).
 
-To rebuild the gallery (needs Pillow and ffmpeg), then `GALLERY.md`:
+To rebuild the gallery pictures (needs Pillow and ffmpeg):
 
 ```bash
 python scripts/build_gallery.py ../Fuobe
 ```
 
+The recipe cards are the one source of truth. `recipes/index.json`, `GALLERY.md`, the presets' `ready` flags and
+every count quoted in this README, `pyproject.toml` and the pages are generated from the cards, `presets/` and
+`docs/gallery/gallery.json`. After changing any of those, run:
+
 ```bash
-python scripts/write_gallery_md.py
+python scripts/sync.py
 ```
+
+The tests fail if anything is out of date (`python scripts/sync.py --check`).
 
 The pages in `docs/duet/` and `docs/connect/`, and the GIFs in `docs/stages/`, are built from `site/`: see
 [site/README.md](site/README.md).

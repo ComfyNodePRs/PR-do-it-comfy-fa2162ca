@@ -2,15 +2,15 @@
 
     python scripts/import_fuobe.py /path/to/Fuobe [--catalog build/catalog.json]
 
-Reads workflows/comfyui/manifest.json (284 GPU-tested ComfyUI graphs with named inputs) and writes:
+Reads workflows/comfyui/manifest.json (ComfyUI graphs with named inputs and a GPU test result) and writes:
 
     recipes/<id>/recipe.json   the card an agent reads: inputs as JSON Schema, needs, licence, test status
     recipes/<id>/workflow.json the ComfyUI API graph, unchanged
-    recipes/index.json         one line per card, for fast search
     presets/*.json             motions, effects and apps (only with --catalog, made by scripts/dump_catalog.mjs)
 
 A card is "ready" when Fuobe's GPU check passed and the graph runs from its inputs alone. The rest are shipped as
 "needs-glue" (Fuobe rewrites the graph in code before it runs) or "untested", and the harness refuses to run them.
+Then it runs scripts/sync.py, which writes recipes/index.json and the other generated copies.
 """
 
 from __future__ import annotations
@@ -330,7 +330,6 @@ def main() -> int:
         shutil.rmtree(out)
     out.mkdir()
     cards = {}
-    index = []
     for w in manifest["workflows"]:
         wf = json.loads((src / w["file"]).read_text())
         card = build_card(w, wf, w["id"] in glue, comfy)
@@ -339,24 +338,6 @@ def main() -> int:
         d.mkdir()
         (d / "recipe.json").write_text(json.dumps(card, indent=2, ensure_ascii=False) + "\n")
         (d / "workflow.json").write_text(json.dumps(wf, indent=1, ensure_ascii=False) + "\n")
-        index.append(
-            {
-                "id": card["id"],
-                "title": card["title"],
-                "does": card["does"],
-                "status": card["status"],
-                "vramGb": card["needs"]["vramGb"],
-                "diskGb": card["needs"]["diskGb"],
-                "licence": card["licence"],
-                "inputs": sorted(card["inputs"]),
-            }
-        )
-    (out / "index.json").write_text(json.dumps({"comfyui": comfy, "recipes": index}, indent=1, ensure_ascii=False) + "\n")
-    # The docs site's recipe browser (GitHub Pages serves docs/ only).
-    docs = ROOT / "docs"
-    docs.mkdir(exist_ok=True)
-    slim = [{k: r[k] for k in ("id", "title", "does", "status", "vramGb", "diskGb", "licence")} for r in index]
-    (docs / "recipes.json").write_text(json.dumps(slim, separators=(",", ":"), ensure_ascii=False) + "\n")
 
     ready = sum(1 for c in cards.values() if c["status"] == "ready")
     print(f"{len(cards)} recipes, {ready} ready, {len(glue)} need glue")
@@ -368,7 +349,9 @@ def main() -> int:
         for kind, items in presets.items():
             (pdir / f"{kind}.json").write_text(json.dumps(items, indent=1, ensure_ascii=False) + "\n")
             print(f"{kind}: {len(items)} presets, {sum(i['ready'] for i in items)} on ready recipes")
-    return 0
+    # recipes/index.json, GALLERY.md and every quoted count are generated from the cards.
+    import sync
+    return sync.main([])
 
 
 if __name__ == "__main__":

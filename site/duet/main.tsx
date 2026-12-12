@@ -8,7 +8,7 @@ type Scene = { id: string; head: string; line: string; Stage: ComponentType; too
 
 const SCENES: Scene[] = [
   { id: 'first', head: 'Your studio texts you first.', line: 'Duet spots new product photos in your Drive and offers to make launch visuals on your own ComfyUI.', Stage: FirstMessage },
-  { id: 'find', tool: 'find', head: 'It only picks what your GPU can run.', line: '284 tested recipes, checked against your card before anything downloads.', Stage: FindScene },
+  { id: 'find', tool: 'find', head: 'It only picks what your GPU can run.', line: '187 ready, GPU-tested recipes, checked against your card before anything downloads.', Stage: FindScene },
   { id: 'prepare', tool: 'prepare', head: 'It asks before it downloads.', line: 'Every file, its size and its source. Nothing moves until you tap.', Stage: PrepareScene },
   { id: 'presets', tool: 'presets', head: 'Pick a shot by name.', line: '497 presets: camera moves, effects and one-job apps, each tuned on a tested graph.', Stage: PresetScene },
   { id: 'run', tool: 'run · check', head: 'It renders, and watches the queue.', line: 'The graph fills itself in, ComfyUI does the work, and the clip lands in the thread.', Stage: RunScene },
