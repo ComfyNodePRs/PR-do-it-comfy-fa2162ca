@@ -24,6 +24,13 @@ ComfyUI, under the MIT licence (Copyright (c) 2026 workingprototype and the Fuob
 and Muse is Meta's. Their screens are drawn plainly, without logos, from public docs; the pages are not made or
 endorsed by any of them.
 
+## Sloosh clay critters
+
+The clay animals on the site, in the banner and in this README (`docs/critters/`, `assets/critters/`) are from the
+[Sloosh design system](https://sloosh-design-system.tech-9ce.workers.dev/critters), used unchanged and placed by its
+rules: bare on yellow or light paper, in a yellow disc on dark, one at a time. They are not covered by this repo's
+MIT licence.
+
 ## Workflow sources
 
 Each card's `source` names where its graph started (ComfyUI's templates, a model vendor's example, a node pack's

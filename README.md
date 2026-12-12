@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.png" alt="Do It Comfy: a matte black critter with half-lidded cream eyes on Sloosh yellow" width="100%"></p>
+<p align="center"><img src="assets/banner.png" alt="Do It Comfy: Purl, the black clay cat with half-shut cream eyes, on Sloosh yellow" width="100%"></p>
 
 <h1 align="center">Every interface is a harness now.</h1>
 
@@ -46,6 +46,8 @@ It runs inside the ComfyUI you already have, as one node pack with no extra Pyth
 <a id="watch"></a>
 ## (ノ◕ヮ◕)ノ✧ Watch it work
 
+<img align="right" src="assets/critters/bird-tilt.gif" width="112" alt="Sloo, the clay bird, tilting its head">
+
 Fifteen short films, one beat each: setting the harness up in a cloud agent, then what it does once it's there.
 
 <table>
@@ -60,6 +62,8 @@ Fifteen short films, one beat each: setting the harness up in a cloud agent, the
 
 <a id="connect"></a>
 ## ┌( ಠ‿ಠ)┘ Connect a cloud agent
+
+<img align="right" src="assets/critters/dog-wag.gif" width="112" alt="Boof, the clay dog, wagging">
 
 Claude (and Duet), Grok Bot and Muse run in the cloud, so they need a public HTTPS address for your ComfyUI. A tunnel
 gives you one. But a tunnel publishes **all** of ComfyUI, its own `/prompt` API included, so put
@@ -173,6 +177,8 @@ inside what the model was tested with.
 <a id="install"></a>
 ## ⊂(◉‿◉)つ Install
 
+<img align="right" src="assets/critters/squirrel.gif" width="112" alt="Stash, the clay squirrel, holding an acorn">
+
 **1. Add the node pack to ComfyUI.** Restart ComfyUI after.
 
 ```bash
@@ -259,6 +265,8 @@ Inputs that save the agent work:
 <a id="recipe-cards"></a>
 ## ᕦ(ò‿ó)ᕤ Recipe cards
 
+<img align="right" src="assets/critters/mouse-sniff.gif" width="112" alt="Squeak, the clay mouse, sniffing the air">
+
 Each recipe is a folder: `recipes/<id>/workflow.json` (the ComfyUI API graph) and `recipes/<id>/recipe.json` (the card).
 
 ```text
@@ -316,6 +324,8 @@ The code is MIT. Recipes, presets, the sizing rules and every gallery picture co
 [Fuobe](https://github.com/workingprototype/Fuobe) (MIT): see [NOTICE.md](NOTICE.md). Every model has its own licence, shown on its card. Some limit commercial use, and
 MiniMax H3's licence excludes the US, EU, UK and South Korea. This is an independent project, not made or endorsed
 by Comfy Org, Anthropic, xAI or Meta.
+The clay critters (Purl, Sloo, Boof, Squeak, Fin, Stash, the hen and the lizard) are from the
+[Sloosh design system](https://sloosh-design-system.tech-9ce.workers.dev/critters) and are not covered by the MIT licence.
 
 <a id="develop"></a>
 ## ( ˘ω˘ ) Develop

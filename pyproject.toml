@@ -30,7 +30,7 @@ comfyui-harness = "comfyui_harness.cli:main"  # old name, kept working
 [tool.comfy]
 PublisherId = "saitec"
 DisplayName = "Do It Comfy"
-Icon = "https://raw.githubusercontent.com/saitec/do-it-comfy/main/assets/critter.svg"
+Icon = "https://raw.githubusercontent.com/saitec/do-it-comfy/main/docs/critters/cat-disc-180.png"
 includes = ["recipes", "presets", "web"]
 
 [tool.hatch.build.targets.wheel]

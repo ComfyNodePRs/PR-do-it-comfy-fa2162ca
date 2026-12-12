@@ -1,5 +1,6 @@
 import { StrictMode, useEffect, useState, type ComponentType } from 'react'
 import { createRoot } from 'react-dom/client'
+import purl from '../purl-disc.webp'
 import { BriefScene, FindScene, FirstMessage, GalleryScene, PrepareScene, PresetScene, RunScene, SurfacesScene } from './scenes'
 import './page.css'
 
@@ -70,10 +71,7 @@ function Page() {
     <>
       <header className="pg-bar">
         <a className="pg-logo" href="https://github.com/saitec/do-it-comfy">
-          <span className="pg-eyes" aria-hidden>
-            <i />
-            <i />
-          </span>
+          <img src={purl} alt="" width={32} height={32} />
           do it comfy
         </a>
         <span className="pg-bar__mid">inside Claude Duet</span>

@@ -1,5 +1,6 @@
 import { StrictMode, useEffect, useMemo, useState, type ComponentType } from 'react'
 import { createRoot } from 'react-dom/client'
+import purl from '../purl-disc.webp'
 import { FindScene } from '../duet/scenes'
 import { ClaudeScene, EveryScene, GrokScene, MuseScene, ServeScene } from './scenes'
 import '../duet/page.css'
@@ -203,10 +204,7 @@ function Page() {
     <>
       <header className="pg-bar">
         <a className="pg-logo" href="../">
-          <span className="pg-eyes" aria-hidden>
-            <i />
-            <i />
-          </span>
+          <img src={purl} alt="" width={32} height={32} />
           do it comfy
         </a>
         <span className="pg-bar__mid">connect an agent</span>

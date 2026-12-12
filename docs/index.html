@@ -6,7 +6,8 @@
 <title>Do It Comfy</title>
 <meta name="description" content="Every interface is a harness now. Your agent drives ComfyUI: 284 GPU-tested recipes, 497 presets, six MCP tools. No new UI.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="critter.svg">
+<link rel="icon" href="critters/cat-disc-64.png" type="image/png">
+<link rel="apple-touch-icon" href="critters/cat-disc-180.png">
 <meta property="og:image" content="banner.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Bowlby+One&family=JetBrains+Mono:wght@400;600&family=Geist:wght@400;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -33,15 +34,10 @@ p.lede{font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:620px}
 code,kbd,pre{font-family:var(--mono)}
 section{padding:96px 0}
 
-/* logo: Sloosh-style eyes in a black chip, then the wordmark */
+/* logo: Purl the clay cat in a Sloosh-yellow disc, then the wordmark */
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
-.eyes{display:inline-flex;gap:5px;background:#0a0a0a;border-radius:10px;padding:7px 8px;box-shadow:inset 0 0 0 1px light-dark(transparent,#333)}
-.eye{width:16px;height:16px;border-radius:50%;background:var(--cream);position:relative;overflow:hidden}
-.eye::before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#0a0a0a;left:6px;top:6px;transition:transform .25s}
-.eye::after{content:"";position:absolute;left:0;right:0;top:0;height:42%;background:#0a0a0a;border-bottom:1.5px solid #3a3a3a;animation:blink 6s infinite}
-.logo:hover .eye::before{transform:translate(-2px,-1px)}
+.logo img{width:34px;height:34px;display:block}
 .word{font:800 22px/1 var(--head);letter-spacing:-.02em}
-@keyframes blink{0%,46%,50%,100%{height:42%}48%{height:100%}}
 
 /* buttons */
 .key{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:12px;
@@ -75,17 +71,22 @@ nav .key{min-height:40px;font-size:14px}
 .copy{position:absolute;top:10px;right:10px;background:#262626;color:#e5e5e5;border:0;border-radius:8px;font:600 12px/1 var(--mono);padding:7px 10px;cursor:pointer}
 .copy:hover{background:#404040}
 
-/* critter stage */
-.stage{position:relative;width:100%;aspect-ratio:1;background:var(--y);border-radius:32px;box-shadow:inset 0 -10px 0 0 var(--edge)}
-.critter{position:absolute;left:50%;bottom:12%;width:78%;transform:translateX(-50%);animation:bob 3.2s ease-in-out infinite}
-.critter.small{width:28%;left:78%;bottom:10%;animation-delay:-1.3s}
-.shadow{position:absolute;left:50%;bottom:9%;width:62%;height:5%;transform:translateX(-50%);border-radius:50%;background:#0a0a0a;opacity:.16}
-@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
-.critter .lid{transform-box:fill-box;transform-origin:50% 0;animation:lid 5.5s infinite}
-.critter.small .lid{animation-delay:-2s}
-@keyframes lid{0%,44%,50%,100%{transform:scaleY(1)}47%{transform:scaleY(2.2)}}
-.critter .pupil{transition:transform .35s}
-@media (prefers-reduced-motion:reduce){.critter,.critter .lid,.eye::after{animation:none}}
+/* critter stage: Purl the cat, bare on yellow */
+.stage{position:relative;width:100%;aspect-ratio:1;background:var(--y);border-radius:32px;box-shadow:inset 0 -10px 0 0 var(--edge);overflow:hidden}
+.stage .pal{position:absolute;inset:4% 4% 6%;width:auto;height:auto;background:none}
+.stage video{width:100%;height:100%}
+
+/* one calm clay critter per section, as company */
+.head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.pal{width:132px;height:132px;flex:none}
+.pal video{width:100%;height:100%;display:block;object-fit:contain}
+.band .pal{background:var(--y);border-radius:50%}
+@media (prefers-color-scheme:dark){.pal{background:var(--y);border-radius:50%}}
+@media (max-width:700px){.head{align-items:start}.pal{width:84px;height:84px}}
+.empty{display:grid;justify-items:center;text-align:center;gap:6px;padding:40px 16px 48px}
+.empty .pal{width:120px;height:120px;margin-bottom:6px}
+.empty h3{margin:0}
+.empty p{color:var(--mute);margin-bottom:10px}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -213,16 +214,10 @@ a.surface{color:inherit;text-decoration:none}
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <radialGradient id="clay" cx="0.36" cy="0.3" r="0.8"><stop offset="0" stop-color="#2b2b2b"/><stop offset="0.55" stop-color="#141414"/><stop offset="1" stop-color="#0a0a0a"/></radialGradient>
-    <symbol id="body" viewBox="0 0 200 200"><path d="M30 130 C24 84 58 46 104 44 C150 42 180 78 176 124 C173 160 142 178 100 178 C58 178 34 164 30 130 Z" fill="url(#clay)"/><path d="M58 70 C70 58 88 52 104 52" fill="none" stroke="#3a3a3a" stroke-width="3" stroke-linecap="round" opacity=".5"/></symbol>
-  </defs>
-</svg>
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Do It Comfy, home"><span class="eyes" aria-hidden="true"><span class="eye"></span><span class="eye"></span></span><span class="word">do it comfy</span></a>
+    <a class="logo" href="#top" aria-label="Do It Comfy, home"><img src="critters/cat-disc-64.png" alt="" width="34" height="34"><span class="word">do it comfy</span></a>
     <div class="links"><a href="#make">What it makes</a><a href="#surfaces">Surfaces</a><a href="#how">How it works</a><a href="#recipes">Recipes</a><a href="#install">Install</a><a href="#watch">Watch</a><a href="connect/">Connect an agent</a></div>
     <a class="key" href="https://github.com/saitec/do-it-comfy">GitHub</a>
   </div>
@@ -247,18 +242,8 @@ a.surface{color:inherit;text-decoration:none}
 <span class="ok">✓ done</span>  output/harness/wan22-i2v-14b/…_00001_.mp4</pre>
       </div>
     </div>
-    <div class="stage" aria-hidden="true">
-      <div class="shadow"></div>
-      <svg class="critter" viewBox="0 0 200 200" data-look>
-        <use href="#body"/>
-        <g><clipPath id="hl"><ellipse cx="78" cy="108" rx="17" ry="19"/></clipPath><g clip-path="url(#hl)"><ellipse cx="78" cy="108" rx="17" ry="19" fill="#F4EAD5"/><circle class="pupil" cx="82" cy="115" r="7" fill="#0a0a0a"/><g class="lid"><rect x="58" y="86" width="40" height="19" fill="#161616"/><path d="M60 105 Q78 109 96 105" fill="none" stroke="#3a3a3a" stroke-width="2"/></g></g></g>
-        <g><clipPath id="hr"><ellipse cx="124" cy="106" rx="17" ry="19"/></clipPath><g clip-path="url(#hr)"><ellipse cx="124" cy="106" rx="17" ry="19" fill="#F4EAD5"/><circle class="pupil" cx="128" cy="113" r="7" fill="#0a0a0a"/><g class="lid"><rect x="104" y="84" width="40" height="19" fill="#161616"/><path d="M106 103 Q124 107 142 103" fill="none" stroke="#3a3a3a" stroke-width="2"/></g></g></g>
-      </svg>
-      <svg class="critter small" viewBox="0 0 200 200" data-look>
-        <use href="#body"/>
-        <g><clipPath id="sl"><ellipse cx="78" cy="108" rx="17" ry="19"/></clipPath><g clip-path="url(#sl)"><ellipse cx="78" cy="108" rx="17" ry="19" fill="#F4EAD5"/><circle class="pupil" cx="72" cy="112" r="7" fill="#0a0a0a"/><g class="lid"><rect x="58" y="86" width="40" height="17" fill="#161616"/><path d="M60 103 Q78 107 96 103" fill="none" stroke="#3a3a3a" stroke-width="2"/></g></g></g>
-        <g><clipPath id="sr"><ellipse cx="124" cy="106" rx="17" ry="19"/></clipPath><g clip-path="url(#sr)"><ellipse cx="124" cy="106" rx="17" ry="19" fill="#F4EAD5"/><circle class="pupil" cx="118" cy="110" r="7" fill="#0a0a0a"/><g class="lid"><rect x="104" y="84" width="40" height="17" fill="#161616"/><path d="M106 101 Q124 105 142 101" fill="none" stroke="#3a3a3a" stroke-width="2"/></g></g></g>
-      </svg>
+    <div class="stage">
+      <div class="pal" aria-hidden="true"><video muted loop playsinline preload="none" poster="critters/cat.webp" data-pal><source src="critters/cat.mov" type='video/mp4; codecs="hvc1"'><source src="critters/cat.webm" type="video/webm"></video></div>
     </div>
   </div>
 </header>
@@ -276,9 +261,14 @@ a.surface{color:inherit;text-decoration:none}
 
 <section id="watch">
   <div class="wrap">
-    <p class="eyebrow">Watch it work</p>
-    <h2>Fifteen short films of the harness.</h2>
-    <p class="lede">Each one is a single beat: setting it up in a cloud agent, finding a recipe, asking before a download, rendering, and recovering when a run fails.</p>
+    <div class="head">
+      <div>
+      <p class="eyebrow">Watch it work</p>
+      <h2>Fifteen short films of the harness.</h2>
+      <p class="lede">Each one is a single beat: setting it up in a cloud agent, finding a recipe, asking before a download, rendering, and recovering when a run fails.</p>
+      </div>
+      <div class="pal" aria-hidden="true"><video muted loop playsinline preload="none" poster="critters/bird-tilt.webp" data-pal><source src="critters/bird-tilt.mov" type='video/mp4; codecs="hvc1"'><source src="critters/bird-tilt.webm" type="video/webm"></video></div>
+    </div>
     <div class="watch">
       <figure><img src="stages/connect-every.gif" alt="One server, every agent: Claude, Grok Bot and Muse calling the same find tool." loading="lazy" width="500" height="640"><figcaption><b>One server, every agent</b>Claude, Grok Bot and Muse calling the same find tool.</figcaption></figure>
       <figure><img src="stages/connect-serve.gif" alt="A safe public address: Token, Caddy, tunnel: only /harness/mcp gets through." loading="lazy" width="500" height="640"><figcaption><b>A safe public address</b>Token, Caddy, tunnel: only /harness/mcp gets through.</figcaption></figure>
@@ -301,9 +291,14 @@ a.surface{color:inherit;text-decoration:none}
 
 <section id="surfaces">
   <div class="wrap">
-    <p class="eyebrow">One harness, every surface</p>
-    <h2>Your agent is the interface.</h2>
-    <p class="lede">The harness speaks MCP, so any place an agent can work is now a front end for ComfyUI. Same six tools, same recipes, same files on your disk.</p>
+    <div class="head">
+      <div>
+      <p class="eyebrow">One harness, every surface</p>
+      <h2>Your agent is the interface.</h2>
+      <p class="lede">The harness speaks MCP, so any place an agent can work is now a front end for ComfyUI. Same six tools, same recipes, same files on your disk.</p>
+      </div>
+      <div class="pal" aria-hidden="true"><video muted loop playsinline preload="none" poster="critters/dog-wag.webp" data-pal><source src="critters/dog-wag.mov" type='video/mp4; codecs="hvc1"'><source src="critters/dog-wag.webm" type="video/webm"></video></div>
+    </div>
     <div class="surfaces">
       <div class="surface"><div class="bar"><i></i><i></i><i></i><b>terminal</b></div><div class="body"><h3>Claude Code</h3><p>A plugin with the MCP server and 23 skills: product shoots, faceless videos, ad sets, thumbnails.</p><div class="say"><b>&gt;</b> shoot this bottle on marble, four angles</div></div></div>
       <div class="surface"><div class="bar"><i></i><i></i><i></i><b>chat</b></div><div class="body"><h3>Claude Desktop and other MCP apps</h3><p>Add the server to the app's MCP settings. Ask in plain words; the agent finds the recipe and runs it.</p><div class="say"><b>&gt;</b> make my logo a 5 s spinning 3D clip</div></div></div>
@@ -318,9 +313,14 @@ a.surface{color:inherit;text-decoration:none}
 
 <section id="how">
   <div class="wrap">
-    <p class="eyebrow">How it works</p>
-    <h2>The graph is already built. The agent only fills it in.</h2>
-    <p class="lede">Agents are good at deciding what to make and bad at wiring nodes. Every recipe here is a ComfyUI graph that rendered on a real GPU, with its inputs named and typed. The agent never touches the graph.</p>
+    <div class="head">
+      <div>
+      <p class="eyebrow">How it works</p>
+      <h2>The graph is already built. The agent only fills it in.</h2>
+      <p class="lede">Agents are good at deciding what to make and bad at wiring nodes. Every recipe here is a ComfyUI graph that rendered on a real GPU, with its inputs named and typed. The agent never touches the graph.</p>
+      </div>
+      <div class="pal" aria-hidden="true"><video muted loop playsinline preload="none" poster="critters/mouse-sniff.webp" data-pal><source src="critters/mouse-sniff.mov" type='video/mp4; codecs="hvc1"'><source src="critters/mouse-sniff.webm" type="video/webm"></video></div>
+    </div>
     <div class="flow"><svg viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="harness-flow-title harness-flow-desc">
       <title id="harness-flow-title">How a request flows through the harness</title>
       <desc id="harness-flow-desc">An AI agent calls the harness over MCP; the harness reads a recipe card and presets, sends a filled graph to ComfyUI, which saves outputs the agent collects.</desc>
@@ -427,9 +427,14 @@ a.surface{color:inherit;text-decoration:none}
 
 <section id="make" style="padding-top:0">
   <div class="wrap">
-    <p class="eyebrow">What it makes</p>
-    <h2>Ask for any of these by name.</h2>
-    <p class="lede">Every tile was rendered on ComfyUI by the graphs this harness ships. Hover to play, tap for the exact call your agent makes.</p>
+    <div class="head">
+      <div>
+      <p class="eyebrow">What it makes</p>
+      <h2>Ask for any of these by name.</h2>
+      <p class="lede">Every tile was rendered on ComfyUI by the graphs this harness ships. Hover to play, tap for the exact call your agent makes.</p>
+      </div>
+      <div class="pal" aria-hidden="true"><video muted loop playsinline preload="none" poster="critters/fish-bubble.webp" data-pal><source src="critters/fish-bubble.mov" type='video/mp4; codecs="hvc1"'><source src="critters/fish-bubble.webm" type="video/webm"></video></div>
+    </div>
     <div class="tabs" id="tabs" role="group" aria-label="Gallery"></div>
     <div class="search"><input id="gq" type="search" placeholder="Search: dolly, swap, neon, product…" aria-label="Search the gallery"></div>
     <div class="wall" id="wall"></div>
@@ -481,14 +486,25 @@ a.surface{color:inherit;text-decoration:none}
     <div class="table"><div class="scroll">
       <table><thead><tr><th>Recipe</th><th>Job</th><th>VRAM</th><th>Download</th><th>Licence</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
     </div></div>
+    <div class="empty" id="empty" hidden>
+      <div class="pal" aria-hidden="true"><video muted loop playsinline preload="none" poster="critters/lizard.webp" data-pal><source src="critters/lizard.mov" type='video/mp4; codecs="hvc1"'><source src="critters/lizard.webm" type="video/webm"></video></div>
+      <h3>No recipe matches that.</h3>
+      <p>Try fewer words, another job, or turn off Ready only.</p>
+      <button class="key" id="clearQ" type="button">Show every recipe</button>
+    </div>
     <p class="count" id="count"></p>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow" style="color:#a3a3a3">Why a harness</p>
-    <h2>Nobody needs one more creative app.</h2>
+    <div class="head">
+      <div>
+      <p class="eyebrow" style="color:#a3a3a3">Why a harness</p>
+      <h2>Nobody needs one more creative app.</h2>
+      </div>
+      <div class="pal" aria-hidden="true"><video muted loop playsinline preload="none" poster="critters/hen.webp" data-pal><source src="critters/hen.mov" type='video/mp4; codecs="hvc1"'><source src="critters/hen.webm" type="video/webm"></video></div>
+    </div>
     <p>The canvas made ComfyUI the place where new models land first. Agents can now do the clicking, from wherever you already work. What they lack is a graph that works the first time, and a way to know what a machine can run before it downloads 40 GB.</p>
     <div class="grid">
       <div class="box"><h3>Tested, not generated</h3><p>Agents that build graphs node by node fail on the details: wrong frame counts, sizes off the model's grid, missing loaders. Here the graph is fixed and known to render.</p></div>
@@ -500,8 +516,13 @@ a.surface{color:inherit;text-decoration:none}
 
 <section id="install">
   <div class="wrap">
-    <p class="eyebrow">Install</p>
-    <h2>Two steps. Pick your agent.</h2>
+    <div class="head">
+      <div>
+      <p class="eyebrow">Install</p>
+      <h2>Two steps. Pick your agent.</h2>
+      </div>
+      <div class="pal" aria-hidden="true"><video muted loop playsinline preload="none" poster="critters/squirrel.webp" data-pal><source src="critters/squirrel.mov" type='video/mp4; codecs="hvc1"'><source src="critters/squirrel.webm" type="video/webm"></video></div>
+    </div>
     <div class="install">
       <div class="step">
         <h3>1. Add the node pack to ComfyUI</h3>
@@ -533,7 +554,7 @@ a.surface{color:inherit;text-decoration:none}
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Back to top"><span class="eyes" aria-hidden="true"><span class="eye"></span><span class="eye"></span></span><span class="word">do it comfy</span></a>
+    <a class="logo" href="#top" aria-label="Back to top"><img src="critters/cat-disc-64.png" alt="" width="34" height="34"><span class="word">do it comfy</span></a>
     <p>MIT licensed. The recipes, presets, sizing rules and every preview picture come from <a href="https://github.com/workingprototype/Fuobe">Fuobe</a> (MIT), resized for this site. Each model has its own licence: read the card before commercial work. Not affiliated with Comfy Org.</p>
   </div>
 </footer>
@@ -545,17 +566,15 @@ document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", asyn
   setTimeout(() => (b.textContent = "Copy"), 1600);
 }));
 
-// Critters glance toward the pointer: eyes only, no mouths.
-const pupils = [...document.querySelectorAll("[data-look] .pupil")];
-addEventListener("pointermove", e => {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  for (const p of pupils) {
-    const r = p.ownerSVGElement.getBoundingClientRect();
-    const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 400));
-    const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / 400));
-    p.style.transform = `translate(${dx * 4}px, ${dy * 3}px)`;
-  }
-}, { passive: true });
+// Clay critters play only while on screen; reduced motion keeps the poster.
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const palIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (e.isIntersecting && !calm.matches) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
+}), { rootMargin: "120px" }) : null;
+function palWatch(v) { if (palIO && v && !v.dataset.watched) { v.dataset.watched = "1"; palIO.observe(v); } }
+document.querySelectorAll("video[data-pal]").forEach(palWatch);
+calm.addEventListener?.("change", () => calm.matches && document.querySelectorAll("video[data-pal]").forEach(v => v.pause()));
 
 // Recipe browser
 const JOBS = ["all", "t2i", "edit", "t2v", "i2v", "flf2v", "v2v", "upscale-image", "upscale-video", "music", "tts", "sfx", "image-to-3d", "lipsync", "bg-remove"];
@@ -584,7 +603,16 @@ function render() {
     <td>${esc(r.licence || "not listed")}</td>
     <td><span class="st ${r.status === "ready" ? "ready" : r.status === "needs-glue" ? "glue" : "untested"}">${esc(r.status)}</span></td></tr>`).join("");
   $("count").textContent = `${list.length} of ${rows.length} recipes`;
+  const none = rows.length > 0 && list.length === 0;
+  $("empty").hidden = !none;
+  document.querySelector("#recipes .table").hidden = none;
+  if (none) palWatch($("empty").querySelector("video"));
 }
+$("clearQ").addEventListener("click", () => {
+  $("q").value = ""; $("readyOnly").checked = false; job = "all";
+  document.querySelectorAll(".filter[data-job]").forEach(x => x.setAttribute("aria-pressed", x.dataset.job === "all"));
+  render();
+});
 fetch("recipes.json").then(r => r.json()).then(data => {
   rows = data;
   document.querySelector('[data-stat="recipes"]').textContent = data.length;
