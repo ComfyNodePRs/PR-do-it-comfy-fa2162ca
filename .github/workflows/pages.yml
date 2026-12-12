@@ -1,8 +1,7 @@
+# Publishes docs/ to GitHub Pages. Turn Pages on first (Settings > Pages > Source: GitHub Actions),
+# then run this from the Actions tab. Add a push trigger here once it works.
 name: pages
 on:
-  push:
-    branches: [main]
-    paths: ["docs/**"]
   workflow_dispatch:
 permissions:
   contents: read
