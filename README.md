@@ -9,6 +9,7 @@ wherever your agent lives becomes a full creative studio. Nobody needs one more 
 <a href="#install"><b>Install</b></a> ·
 <a href="https://saitec.github.io/comfyui-harness/"><b>Docs site</b></a> ·
 <a href="GALLERY.md"><b>Gallery</b></a> ·
+<a href="https://saitec.github.io/comfyui-harness/duet/"><b>Inside Claude Duet</b></a> ·
 <a href="#the-tools"><b>Tools</b></a> ·
 <a href="skills/"><b>Skills</b></a>
 </p>
@@ -70,6 +71,18 @@ agent turns the name into a call:
 
 <p align="center"><a href="GALLERY.md"><b>See all of it in the gallery →</b></a><br>
 <sub>500 presets, 316 templates, 30 film looks, 27 FX tools and 193 worked examples: 1607 pictures in all.</sub></p>
+
+## Inside Claude Duet
+
+A walk-through in eight scenes of the harness as a connector in a proactive agent: Duet sees new product photos,
+`find`s a recipe your GPU can run, asks before `prepare` downloads anything, picks a preset, `run`s and `check`s the
+job, and puts the clips in tomorrow's brief. Open
+[the Duet page](https://saitec.github.io/comfyui-harness/duet/) (or `docs/duet/index.html` locally).
+
+<p align="center"><a href="https://saitec.github.io/comfyui-harness/duet/"><img src="docs/duet/poster.webp" alt="Duet's thread: the harness's find tool lists four image-to-video recipes against a 24 GB GPU; LTX-2 is marked too big" width="760"></a></p>
+
+It is a concept: Duet runs Claude Marketplace connectors and plugins, so this shows the harness packaged as one, and
+Duet works from the cloud, so your ComfyUI has to be reachable with `HARNESS_TOKEN` set.
 
 ## Why
 

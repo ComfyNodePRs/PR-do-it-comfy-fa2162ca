@@ -1,0 +1,589 @@
+/* The Duet scenes. Everything is scoped under .dp; the harness's yellow marks
+   only what changed (a pick, progress, a fit), black is the primary action. */
+
+.dp {
+  --hy: #fecc15;
+  --hy-edge: #af8705;
+  --hy-soft: #fff6cf;
+  --hy-text: #7a5d00;
+}
+
+.dp .ss-stage {
+  overflow: hidden;
+  background: transparent;
+  --ss-accent: #d9a600;
+  --ss-accent-2: #d9a600;
+  --ss-accent-soft: var(--hy-soft);
+  --ss-accent-text: var(--hy-text);
+  --ss-radius-pill: 6px;
+}
+
+/* The phone: inset top, off the bottom; the composer is below the crop */
+.dp .dp-phone {
+  position: absolute;
+  top: 34px;
+  left: 70px;
+}
+
+.dp .ss-stage[data-layout='compact'] .dp-phone {
+  top: 22px;
+  left: 16px;
+}
+
+.dp .dp-head {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  border-bottom: 1px solid var(--ss-line);
+}
+
+.dp .dp-title {
+  color: var(--ss-text-strong);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* The thread: an explicit height so it pins its newest message inside the
+   crop, never below it */
+.dp .dp-thread {
+  flex: none;
+  height: 585px;
+  max-height: none;
+  padding: 0 18px 4px;
+  overflow: hidden;
+  font-size: 14px;
+  mask-image: linear-gradient(to bottom, transparent, #000 28px);
+}
+
+.dp .ss-stage[data-layout='compact'] .dp-thread {
+  height: 550px;
+  padding: 0 16px 4px;
+  font-size: 13px;
+}
+
+.dp .dp-past {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.dp .dp-past + .dp-past {
+  margin-top: 10px;
+}
+
+.dp .dp-past-q {
+  justify-self: end;
+  margin-bottom: 6px;
+}
+
+.dp .ss-thread[data-app='chat'] [data-from='them'] > .ss-bubble {
+  color: var(--ss-text-strong);
+}
+
+.dp .dp-a {
+  display: grid;
+  gap: 10px;
+}
+
+.dp .dp-line {
+  color: var(--ss-text-strong);
+  line-height: 1.5;
+}
+
+/* The tool line: what Claude apps show while a connector's tool runs */
+.dp .dp-tool {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ss-text);
+  font-size: 12px;
+}
+
+.dp .dp-tool code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--ss-ink-1);
+  color: var(--ss-text-strong);
+  font: 500 11.5px/1.3 ui-monospace, 'JetBrains Mono', monospace;
+}
+
+.dp .dp-tool__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hy);
+  box-shadow: 0 0 0 3px var(--hy-soft);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dp .dp-tool__dot[data-done] {
+  background: var(--ss-success);
+  box-shadow: 0 0 0 3px var(--ss-success-soft);
+}
+
+/* Cards in the thread */
+.dp .dp-card {
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--ss-surface);
+  box-shadow: inset 0 0 0 1px var(--ss-line), 0 1px 2px rgb(0 0 0 / 0.04);
+}
+
+.dp .dp-card__head,
+.dp .dp-card__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px 8px;
+  color: var(--ss-text-strong);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.dp .dp-recipe,
+.dp .dp-model {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 62px;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 9px;
+  color: var(--ss-text-strong);
+  font-size: 13px;
+  transition: opacity 0.3s ease;
+}
+
+.dp .dp-model {
+  grid-template-columns: minmax(0, 1fr) auto;
+  height: 32px;
+}
+
+.dp .dp-recipe[data-out] {
+  opacity: 0.45;
+}
+
+.dp .dp-recipe__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dp .dp-recipe__gb {
+  color: var(--ss-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.dp .dp-recipe__fit {
+  display: grid;
+  justify-items: end;
+}
+
+/* The download: a meter that fills under the list, then the button confirms
+   on itself */
+.dp .dp-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  height: 0;
+  padding: 0 10px;
+  overflow: hidden;
+  opacity: 0;
+  transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.dp .dp-progress[data-on] {
+  height: 30px;
+  opacity: 1;
+}
+
+.dp .dp-progress__n {
+  color: var(--ss-text);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dp .dp-meter {
+  --ss-accent: var(--hy);
+  --ss-accent-2: var(--hy);
+}
+
+.dp .dp-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px 4px 4px;
+}
+
+.dp .dp-btn {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: #0a0a0a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.3s ease, opacity 0.3s ease;
+}
+
+.dp .dp-btn .ss-states__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dp .dp-btn[data-phase='done'] {
+  background: var(--ss-success);
+}
+
+.dp .dp-btn .ss-check__ring { stroke: rgb(255 255 255 / 0.45); }
+.dp .dp-btn .ss-check__fill { fill: #fff; }
+.dp .dp-btn .ss-check__tick { stroke: var(--ss-success); }
+
+.dp .dp-btn--quiet {
+  background: var(--ss-ink-1);
+  color: var(--ss-text-strong);
+}
+
+.dp .dp-btn--quiet[data-gone] {
+  opacity: 0;
+}
+
+/* Photos and choices in the first message */
+.dp .dp-photos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.dp .dp-photos img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.dp .dp-chips {
+  display: flex;
+  gap: 8px;
+}
+
+.dp .dp-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--ss-line);
+  color: var(--ss-text-strong);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dp .dp-chip[data-on] {
+  background: var(--hy);
+  box-shadow: inset 0 -3px 0 0 var(--hy-edge);
+  color: #0a0a0a;
+}
+
+/* Presets: a two by two grid of fixed tiles; a pick fills one, the others go quiet */
+.dp .dp-presets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.dp .dp-preset {
+  display: grid;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--ss-surface);
+  box-shadow: inset 0 0 0 1px var(--ss-line);
+  transition: box-shadow 0.25s ease, opacity 0.3s ease;
+}
+
+.dp .dp-preset img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.dp .dp-preset__name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+  color: var(--ss-text-strong);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.dp .dp-preset__mark {
+  display: grid;
+  --ss-success: #0a0a0a;
+}
+
+.dp .dp-preset__mark .ss-check:not([data-on]) {
+  opacity: 0;
+}
+
+.dp .dp-preset[data-on] {
+  background: var(--hy-soft);
+  box-shadow: inset 0 0 0 2px var(--hy);
+}
+
+.dp .dp-presets[data-answered] .dp-preset:not([data-on]) {
+  opacity: 0.45;
+}
+
+/* The job: the input still, then the clip in the same frame */
+.dp .dp-job {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--ss-surface);
+  box-shadow: inset 0 0 0 1px var(--ss-line);
+}
+
+.dp .dp-job__media {
+  position: relative;
+  display: grid;
+  aspect-ratio: 3 / 2;
+  background: var(--ss-ink-1);
+}
+
+.dp .dp-job__media img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.5s ease, filter 0.5s ease;
+}
+
+.dp .dp-job[data-phase='queued'] .dp-job__clip,
+.dp .dp-job[data-phase='running'] .dp-job__clip {
+  opacity: 0.55;
+  filter: grayscale(0.6);
+}
+
+.dp .dp-job__still {
+  opacity: 0;
+}
+
+.dp .dp-job__foot {
+  display: grid;
+  gap: 9px;
+  padding: 12px 12px 14px;
+}
+
+.dp .dp-job__status {
+  color: var(--ss-text-strong);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dp .dp-job__foot .ss-states {
+  justify-self: start;
+}
+
+.dp .dp-job__status--done {
+  font-weight: 600;
+}
+
+/* The gallery: one thing many times, off every edge, one tile in focus */
+.dp-grid-stage .ss-stage {
+  background: #0a0a0a;
+  border-radius: 28px;
+}
+
+.dp .dp-grid {
+  position: absolute;
+  top: -70px;
+  left: -60px;
+  display: grid;
+  grid-template-columns: repeat(4, 170px);
+  gap: 14px;
+  transform: rotate(0deg);
+}
+
+.dp .ss-stage[data-layout='compact'] .dp-grid {
+  grid-template-columns: repeat(3, 150px);
+  left: -50px;
+}
+
+.dp .dp-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #171717;
+  opacity: 0.5;
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+}
+
+.dp .dp-tile img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.dp .dp-tile__cap {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 3px;
+  padding: 28px 10px 10px;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.82), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.dp .dp-tile__cap b {
+  color: #fafafa;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dp .dp-tile__cap code {
+  color: var(--hy);
+  font: 500 10.5px/1.2 ui-monospace, 'JetBrains Mono', monospace;
+}
+
+.dp .dp-tile[data-on] {
+  z-index: 1;
+  opacity: 1;
+  transform: scale(1.12);
+  box-shadow: 0 0 0 2px var(--hy), 0 24px 48px rgb(0 0 0 / 0.5);
+}
+
+.dp .dp-tile[data-on] .dp-tile__cap {
+  opacity: 1;
+}
+
+/* Every surface: a terminal in corner bleed, the phone straddling its edge */
+.dp .dp-term {
+  position: absolute;
+  top: 40px;
+  left: 28px;
+  width: 560px;
+  height: 400px;
+  box-shadow: var(--ss-shadow-hero);
+  --ss-term-path: var(--hy);
+}
+
+.dp .ss-stage[data-layout='compact'] .dp-term {
+  left: 16px;
+  width: 420px;
+}
+
+.dp .dp-term__ask {
+  margin: 6px 0 10px;
+  color: #fafafa;
+}
+
+.dp .dp-term__row {
+  display: grid;
+  padding: 3px 0 5px;
+  white-space: nowrap;
+}
+
+.dp .dp-term__row > :last-child::before {
+  content: '⎿  ';
+  color: #6b6b6b;
+}
+
+.dp .dp-term__row .dim {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.dp .dp-sat {
+  position: absolute;
+  top: 300px;
+  right: 34px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dp .ss-stage[data-layout='compact'] .dp-sat {
+  top: 372px;
+  right: 14px;
+}
+
+.dp .dp-sat[data-on] {
+  opacity: 1;
+  transform: none;
+}
+
+.dp .dp-sat__body {
+  display: grid;
+  gap: 10px;
+  padding: 44px 14px 4px;
+}
+
+.dp .dp-sat__title {
+  justify-self: center;
+  margin-bottom: 4px;
+  color: var(--ss-text-strong);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dp .dp-sat__body img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* The brief: rows tick in order */
+.dp .dp-brief {
+  gap: 0;
+  padding: 4px 6px;
+}
+
+.dp .dp-brief__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--ss-line);
+  color: var(--ss-text);
+  font-size: 13px;
+  transition: color 0.3s ease;
+}
+
+.dp .dp-brief__row:last-child {
+  border-bottom: 0;
+}
+
+.dp .dp-brief__row[data-on] {
+  color: var(--ss-text-strong);
+}
+
+.dp .dp-brief__thumbs {
+  display: flex;
+}
+
+.dp .dp-brief__thumbs img {
+  width: 26px;
+  height: 26px;
+  margin-left: -6px;
+  border: 2px solid var(--ss-surface);
+  border-radius: 8px;
+  object-fit: cover;
+}

@@ -17,6 +17,12 @@ ComfyUI, under the MIT licence (Copyright (c) 2026 workingprototype and the Fuob
   reels in `docs/media/gifs/`), resized to WebP and the clips cut to short loops by `scripts/build_gallery.py`. Fuobe
   says every preview was rendered locally on ComfyUI, with the open models its cards list.
 
+## Stageshow (MIT)
+
+`docs/duet/` is built with the React kit from [Stageshow](https://github.com/benjitaylor/skills) (MIT, Copyright (c)
+2026 Benji Taylor; the licence ships as `docs/duet/LICENSE-stageshow.txt`). Its product photos and clips are Fuobe renders, as above. Claude Duet is Anthropic's product; the page
+is a concept, not made or endorsed by Anthropic.
+
 ## Workflow sources
 
 Each card's `source` names where its graph started (ComfyUI's templates, a model vendor's example, a node pack's
