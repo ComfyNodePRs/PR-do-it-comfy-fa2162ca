@@ -1,7 +1,7 @@
 ---
 name: cinematic-video-prompter
 description: Decide the scene, then write a production-safe prompt for a single cinematic video clip on local open models (Wan, LTX, HunyuanVideo) - subject, action in time order, camera, lens, light, mood, sound - and pick the recipe, start frame, duration and resolution so the clip comes out right the first time. Use when the user wants one cinematic clip, asks for help writing a video prompt, or a previous take came out wrong.
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # Cinematic Video Prompter (CINEDANCE)

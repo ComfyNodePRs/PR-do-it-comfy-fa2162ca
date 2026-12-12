@@ -1,7 +1,7 @@
 ---
 name: audio-generation
 description: Make audio with local open models - voice-overs, dialogue between voices, music tracks and beds, sound effects, sound for a silent video, voice changing and cloning, stem splitting and voice clean-up - and write prompts each kind of model understands. Use for "a jingle", "background music", "a whoosh sound", "add sound to this video", "make this sound like me" or "a conversation between two characters".
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # Audio Generation

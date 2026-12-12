@@ -71,7 +71,7 @@ function ToolLine({ tool, done }: { tool: string; done?: boolean }) {
   return (
     <div className="dp-tool">
       <span className="dp-tool__dot" data-done={done || undefined} />
-      <span>ComfyUI Harness</span>
+      <span>Do It Comfy</span>
       <code>{tool}</code>
     </div>
   )

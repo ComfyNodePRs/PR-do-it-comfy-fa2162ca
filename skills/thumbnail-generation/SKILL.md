@@ -1,7 +1,7 @@
 ---
 name: thumbnail-generation
 description: Make cinematic, click-worthy YouTube and Instagram thumbnails and video covers, from concept to a final high-resolution frame with short bold text, optionally with the user's own face. Use for a thumbnail, a video cover, a YouTube cover or a Reels or Shorts cover.
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # Thumbnail Generator

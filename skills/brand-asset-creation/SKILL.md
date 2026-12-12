@@ -1,7 +1,7 @@
 ---
 name: brand-asset-creation
 description: Create logos and a brand kit from scratch or from the user's existing logo - logo concepts, palette, typography direction, a one-page brand board, a vector logo, and branded mockups (merch, packaging, signage, social templates). Use for a new brand identity, a logo, a palette, a brand board, or branded mockups.
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # Brand Asset Creation

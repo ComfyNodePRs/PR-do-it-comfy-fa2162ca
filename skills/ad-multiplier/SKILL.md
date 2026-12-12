@@ -1,7 +1,7 @@
 ---
 name: ad-multiplier
 description: Turn one winning video ad into testable variants (a new hook, a new CTA, a new setting, subject or product) while keeping the original's timing, structure and audio. Use when the user has a 4-30 s video ad and asks for A/B versions, new hooks, or the same ad with another product.
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # Ad Multiplier

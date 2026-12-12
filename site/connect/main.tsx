@@ -5,7 +5,7 @@ import { ClaudeScene, EveryScene, GrokScene, MuseScene, ServeScene } from './sce
 import '../duet/page.css'
 import './page.css'
 
-const REPO = 'https://github.com/saitec/comfyui-harness'
+const REPO = 'https://github.com/saitec/do-it-comfy'
 
 type Scene = { id: string; head: string; line: string; Stage: ComponentType }
 
@@ -39,13 +39,13 @@ function steps(agent: AgentId, base: string, token: string): Step[] {
     case 'claude':
       return [
         { text: 'In Claude, open Customize › Connectors and choose Add custom connector.' },
-        { text: 'Name it ComfyUI Harness, and paste the server URL:', code: mcp },
+        { text: 'Name it Do It Comfy, and paste the server URL:', code: mcp },
         { text: 'Open Advanced settings, pick No sign-in, and add a request header:', code: `Authorization: Bearer ${tok}` },
         { text: 'Turn it on for a chat from the + menu. Duet uses the same connectors.' },
       ]
     case 'grok':
       return [
-        { text: 'Ask Grok Bot in chat:', code: `Add an MCP server named "ComfyUI Harness" at ${mcp} (remote HTTPS) with an X-API-Key header.` },
+        { text: 'Ask Grok Bot in chat:', code: `Add an MCP server named "Do It Comfy" at ${mcp} (remote HTTPS) with an X-API-Key header.` },
         { text: 'On the approval card, check the URL and set the header value:', code: `X-API-Key: ${tok}` },
         { text: 'If it only takes a URL, use this one. The key then sits in the URL, so keep it private:', code: `${mcp}?key=${tok}` },
       ]
@@ -68,7 +68,7 @@ function steps(agent: AgentId, base: string, token: string): Step[] {
       return [
         {
           text: 'Add to ~/.codex/config.toml. Codex runs the stdio server, which talks to ComfyUI on your machine directly:',
-          code: `[mcp_servers.comfyui]\ncommand = "uvx"\nargs = ["--from", "git+${REPO}", "comfyui-harness", "--comfy", "http://127.0.0.1:8188"]`,
+          code: `[mcp_servers.comfyui]\ncommand = "uvx"\nargs = ["--from", "git+${REPO}", "do-it-comfy", "--comfy", "http://127.0.0.1:8188"]`,
         },
       ]
   }
@@ -78,7 +78,7 @@ function serve(token: string) {
   return [
     `export HARNESS_TOKEN=${token || '<your token>'}`,
     'python main.py &',
-    'caddy run --config custom_nodes/comfyui-harness/deploy/Caddyfile &',
+    'caddy run --config custom_nodes/do-it-comfy/deploy/Caddyfile &',
     'cloudflared tunnel --url http://localhost:8190',
   ].join('\n')
 }
@@ -207,7 +207,7 @@ function Page() {
             <i />
             <i />
           </span>
-          harness
+          do it comfy
         </a>
         <span className="pg-bar__mid">connect an agent</span>
         <a className="pg-bar__link" href="#configure">

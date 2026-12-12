@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner.png" alt="Harness for ComfyUI" width="100%"></p>
+<p align="center"><img src="docs/banner.png" alt="Do It Comfy" width="100%"></p>
 
 # What you can make
 

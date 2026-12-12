@@ -1,7 +1,7 @@
 ---
 name: video-montage
 description: Assemble and finish existing video files - trim, join clips into one file, lay music or a voice under them, burn in captions, smooth or upscale, and export - returning one finished render. Use for "stitch these", "make a montage", "put music on this", "burn in subtitles", and as the final step other skills hand off to.
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # Video Montage

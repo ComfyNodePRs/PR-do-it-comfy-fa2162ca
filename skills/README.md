@@ -1,9 +1,9 @@
 # Skills `ᕦ(ò‿ó)ᕤ`
 
-Creative playbooks for agents that drive Harness for ComfyUI. Each folder holds one `SKILL.md`
+Creative playbooks for agents that drive Do It Comfy. Each folder holds one `SKILL.md`
 in the Agent Skills format. They use only the six harness tools (`find`, `describe`, `prepare`,
 `run`, `check`, `presets`) and local open models. For how to drive the harness itself, see
-`comfyui-harness/SKILL.md`.
+`do-it-comfy/SKILL.md`.
 
 | Skill | What for |
 |---|---|

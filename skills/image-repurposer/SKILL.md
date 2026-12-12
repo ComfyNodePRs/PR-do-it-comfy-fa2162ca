@@ -1,7 +1,7 @@
 ---
 name: image-repurposer
 description: Adapt an existing creative image for every platform - extend it to new aspect ratios without cropping the subject, build a platform pack, swap text or an offer inside the image, translate in-image text, or swap the subject of a master template. Use only when the user supplies an image and wants it adapted, not for new images from scratch.
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # Image Repurposer

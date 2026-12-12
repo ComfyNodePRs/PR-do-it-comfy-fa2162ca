@@ -62,7 +62,7 @@ export function EveryScene() {
               </div>
               <div className="cx-call">
                 <span className="cx-dot" data-done={s.done > i || undefined} />
-                <span>ComfyUI Harness</span>
+                <span>Do It Comfy</span>
                 <code>find</code>
               </div>
               <div className="cx-result">
@@ -158,7 +158,7 @@ export function ClaudeScene() {
               <div className="cx-added">
                 <div className="cx-added__row">
                   <span className="cx-mark" />
-                  <span className="cx-added__name">ComfyUI Harness</span>
+                  <span className="cx-added__name">Do It Comfy</span>
                   <Badge>Custom</Badge>
                   <Toggle on />
                 </div>
@@ -168,7 +168,7 @@ export function ClaudeScene() {
             <Collapse open={!s.added}>
               <div className="cx-form">
                 <div className="cx-form__title">Add custom connector</div>
-                <Field label="Name" value="ComfyUI Harness" />
+                <Field label="Name" value="Do It Comfy" />
                 <Field label="Remote MCP server URL" value={s.url} placeholder="https://" focused={s.focus === 'url'} box={{ 'data-target': 'url', 'data-cursor': 'ibeam' }} />
                 <div className="cx-adv" data-target="adv" data-cursor="pointer" data-open={s.adv || undefined}>
                   Advanced settings <span className="cx-chev">›</span>
@@ -244,7 +244,7 @@ export function GrokScene() {
                 <div className="cx-approve__title">Add MCP server?</div>
                 <dl>
                   <dt>Name</dt>
-                  <dd>ComfyUI Harness</dd>
+                  <dd>Do It Comfy</dd>
                   <dt>Type</dt>
                   <dd>Remote HTTPS</dd>
                   <dt>URL</dt>
@@ -314,7 +314,7 @@ export function MuseScene() {
                 <div className="cx-m__row cx-m__row--new">
                   <span className="cx-mark cx-mark--lg" />
                   <span className="cx-m__name">
-                    ComfyUI Harness
+                    Do It Comfy
                     <small>Connected · 6 tools</small>
                   </span>
                   <Toggle on />

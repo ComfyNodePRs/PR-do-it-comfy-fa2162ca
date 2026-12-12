@@ -1,7 +1,7 @@
 ---
 name: product-photoshoot
 description: Studio product photos without a studio - packshots on clean backgrounds, brand-colour backdrops, lifestyle scenes, macro details, turntable clips and 3D models, from the user's own product photo. Use for product photos, packshots, e-commerce or catalog images, or "make my product look premium"; not for ads with headlines (marketing-cards) or full marketplace sets (amazon-listing-images).
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # Product Photoshoot

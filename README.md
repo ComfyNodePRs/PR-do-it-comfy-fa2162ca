@@ -1,16 +1,16 @@
-<p align="center"><img src="assets/banner.png" alt="Harness for ComfyUI: a matte black critter with half-lidded cream eyes on Sloosh yellow" width="100%"></p>
+<p align="center"><img src="assets/banner.png" alt="Do It Comfy: a matte black critter with half-lidded cream eyes on Sloosh yellow" width="100%"></p>
 
 <h1 align="center">Every interface is a harness now.</h1>
 
-<p align="center"><b>Your agent drives ComfyUI.</b> The terminal, the chat window, your editor, the canvas, a cloud agent on your phone:<br>
+<p align="center"><b>Do It Comfy: your agent drives ComfyUI.</b> The terminal, the chat window, your editor, the canvas, a cloud agent on your phone:<br>
 wherever your agent lives becomes a full creative studio. Nobody needs one more app. <code>( ◕‿◕ )</code></p>
 
 <p align="center">
 <a href="#install"><b>Install</b></a> ·
-<a href="https://saitec.github.io/comfyui-harness/connect/"><b>Connect an agent</b></a> ·
+<a href="https://saitec.github.io/do-it-comfy/connect/"><b>Connect an agent</b></a> ·
 <a href="#watch"><b>Watch it work</b></a> ·
 <a href="GALLERY.md"><b>Gallery</b></a> ·
-<a href="https://saitec.github.io/comfyui-harness/"><b>Docs site</b></a> ·
+<a href="https://saitec.github.io/do-it-comfy/"><b>Docs site</b></a> ·
 <a href="#the-tools"><b>Tools</b></a> ·
 <a href="skills/"><b>Skills</b></a>
 </p>
@@ -79,7 +79,7 @@ From the ComfyUI folder:
 ```bash
 export HARNESS_TOKEN=$(openssl rand -hex 24)
 python main.py &
-caddy run --config custom_nodes/comfyui-harness/deploy/Caddyfile &
+caddy run --config custom_nodes/do-it-comfy/deploy/Caddyfile &
 cloudflared tunnel --url http://localhost:8190
 ```
 
@@ -92,7 +92,7 @@ Then add `https://<your-tunnel>/harness/mcp` to the agent:
 | **Muse** | Settings › Connectors › Add custom connector (or ask Muse) | its credential prompt: header `X-API-Key`, never in the chat |
 
 The harness takes the token as `Authorization: Bearer`, `X-API-Key`, `X-Harness-Token` or, for URL-only clients,
-`?key=`. **[The setup page](https://saitec.github.io/comfyui-harness/connect/)** writes every step for your address and
+`?key=`. **[The setup page](https://saitec.github.io/do-it-comfy/connect/)** writes every step for your address and
 a fresh token, with copy buttons. A quick tunnel changes address each time; use a named tunnel to keep one. Menus
 follow each product's public docs as of December 2026 and may change.
 
@@ -110,7 +110,7 @@ files on your disk.
 | **Cursor, VS Code, Zed** | Assets made next to the code that uses them | *"fill public/ with 6 hero shots for this page"* |
 | **Codex and other agents** | The stdio server, talking to any ComfyUI on your network | `run(preset: "effect-sand-storm", …)` |
 | **The ComfyUI canvas** | A sidebar tab: MCP address, every recipe, *Open on canvas* | click a card |
-| **Scripts and CI** | The same tools as shell commands | `comfyui-harness run --preset motion-dolly-in image=shot.jpg` |
+| **Scripts and CI** | The same tools as shell commands | `do-it-comfy run --preset motion-dolly-in image=shot.jpg` |
 
 <p align="center"><img src="docs/diagrams/harness-flow.svg" alt="An AI agent calls the harness over MCP. The harness reads a recipe card and presets, then sends a filled graph to ComfyUI, which saves the outputs." width="100%"></p>
 
@@ -147,9 +147,9 @@ agent turns the name into a call:
 A walk-through in eight scenes of the harness as a connector in a proactive agent: Duet sees new product photos,
 `find`s a recipe your GPU can run, asks before `prepare` downloads anything, picks a preset, `run`s and `check`s the
 job, and puts the clips in tomorrow's brief. Open
-[the Duet page](https://saitec.github.io/comfyui-harness/duet/) (or `docs/duet/index.html` locally).
+[the Duet page](https://saitec.github.io/do-it-comfy/duet/) (or `docs/duet/index.html` locally).
 
-<p align="center"><a href="https://saitec.github.io/comfyui-harness/duet/"><img src="docs/duet/poster.webp" alt="Duet's thread: the harness's find tool lists four image-to-video recipes against a 24 GB GPU; LTX-2 is marked too big" width="760"></a></p>
+<p align="center"><a href="https://saitec.github.io/do-it-comfy/duet/"><img src="docs/duet/poster.webp" alt="Duet's thread: the harness's find tool lists four image-to-video recipes against a 24 GB GPU; LTX-2 is marked too big" width="760"></a></p>
 
 It is a concept: Duet works from the cloud, so your ComfyUI has to be reachable, [set up as above](#connect).
 
@@ -180,7 +180,7 @@ cd ComfyUI/custom_nodes
 ```
 
 ```bash
-git clone https://github.com/saitec/comfyui-harness
+git clone https://github.com/saitec/do-it-comfy
 ```
 
 The MCP server is now at `http://127.0.0.1:8188/harness/mcp`, and a **Harness** tab sits in the ComfyUI sidebar.
@@ -190,10 +190,10 @@ From that tab you can copy the address, browse recipes and open any recipe on th
 
 | Agent | How |
 |---|---|
-| Claude Code, with skills | `/plugin marketplace add saitec/comfyui-harness`, then `/plugin install comfyui-harness@comfyui-harness` |
+| Claude Code, with skills | `/plugin marketplace add saitec/do-it-comfy`, then `/plugin install do-it-comfy@do-it-comfy` |
 | Claude Code, MCP only | `claude mcp add --transport http comfyui http://127.0.0.1:8188/harness/mcp` |
 | Any MCP client (HTTP) | URL `http://127.0.0.1:8188/harness/mcp` |
-| Any MCP client (stdio) | `uvx --from git+https://github.com/saitec/comfyui-harness comfyui-harness --comfy http://127.0.0.1:8188` |
+| Any MCP client (stdio) | `uvx --from git+https://github.com/saitec/do-it-comfy do-it-comfy --comfy http://127.0.0.1:8188` |
 
 The stdio server talks to any ComfyUI from outside, so it works without step 1. It can also read local files and save
 results to disk. The Claude Code plugin uses it, so it needs [uv](https://docs.astral.sh/uv/); set `COMFYUI_URL` if
@@ -204,7 +204,7 @@ Codex (`~/.codex/config.toml`):
 ```toml
 [mcp_servers.comfyui]
 command = "uvx"
-args = ["--from", "git+https://github.com/saitec/comfyui-harness", "comfyui-harness"]
+args = ["--from", "git+https://github.com/saitec/do-it-comfy", "do-it-comfy"]
 ```
 
 <a id="use-it"></a>
@@ -230,11 +230,11 @@ check(job, wait: 300, save_to: "./out")             → done: ./out/..._00001_.m
 The same tools work from a shell, which is handy for scripts and for checking a setup:
 
 ```bash
-uvx --from git+https://github.com/saitec/comfyui-harness comfyui-harness find image to video --vram 16
+uvx --from git+https://github.com/saitec/do-it-comfy do-it-comfy find image to video --vram 16
 ```
 
 ```bash
-uvx --from git+https://github.com/saitec/comfyui-harness comfyui-harness run flux1-schnell-t2i prompt="a red fox in fresh snow" aspect_ratio=16:9 --wait 300 --save ./out
+uvx --from git+https://github.com/saitec/do-it-comfy do-it-comfy run flux1-schnell-t2i prompt="a red fox in fresh snow" aspect_ratio=16:9 --wait 300 --save ./out
 ```
 
 <a id="the-tools"></a>
@@ -293,7 +293,7 @@ Each recipe is a folder: `recipes/<id>/workflow.json` (the ComfyUI API graph) an
   MiniMax H3's canvas rules (76). The harness lists these but refuses to run them.
 - `untested` `(¬_¬)`: didn't pass the GPU test (21).
 
-Browse them all on the [docs site](https://saitec.github.io/comfyui-harness/#recipes) or in `recipes/index.json`.
+Browse them all on the [docs site](https://saitec.github.io/do-it-comfy/#recipes) or in `recipes/index.json`.
 
 <a id="security"></a>
 ## (╯°□°)╯ Security

@@ -1,7 +1,7 @@
 ---
 name: narration
 description: Speech narration in two modes, picked by the input - text plus a voice reference becomes finished narration takes in one consistent voice; a photo plus narration becomes a talking on-screen presenter clip. Use for a voice-over, a narrated read of a script, audiobook-style reading, or a talking presenter; not for music, sound effects or singing (audio-generation).
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # Narration

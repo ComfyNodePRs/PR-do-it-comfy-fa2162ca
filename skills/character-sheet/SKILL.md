@@ -1,7 +1,7 @@
 ---
 name: character-sheet
 description: Cast a character, lock the wardrobe, and make a verified multi-view reference sheet (front, side, back, portrait) to reuse for a recurring character across images and videos. Use for "character sheet", "turnaround", "model sheet", a mascot, or a story that needs the same person in many shots.
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # Character Sheet

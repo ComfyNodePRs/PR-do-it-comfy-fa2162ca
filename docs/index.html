@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harness for ComfyUI</title>
+<title>Do It Comfy</title>
 <meta name="description" content="Every interface is a harness now. Your agent drives ComfyUI: 284 GPU-tested recipes, 497 presets, six MCP tools. No new UI.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="critter.svg">
@@ -222,9 +222,9 @@ a.surface{color:inherit;text-decoration:none}
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Harness for ComfyUI, home"><span class="eyes" aria-hidden="true"><span class="eye"></span><span class="eye"></span></span><span class="word">harness</span></a>
+    <a class="logo" href="#top" aria-label="Do It Comfy, home"><span class="eyes" aria-hidden="true"><span class="eye"></span><span class="eye"></span></span><span class="word">do it comfy</span></a>
     <div class="links"><a href="#make">What it makes</a><a href="#surfaces">Surfaces</a><a href="#how">How it works</a><a href="#recipes">Recipes</a><a href="#install">Install</a><a href="#watch">Watch</a><a href="connect/">Connect an agent</a></div>
-    <a class="key" href="https://github.com/saitec/comfyui-harness">GitHub</a>
+    <a class="key" href="https://github.com/saitec/do-it-comfy">GitHub</a>
   </div>
 </nav>
 
@@ -310,7 +310,7 @@ a.surface{color:inherit;text-decoration:none}
       <div class="surface"><div class="bar"><i></i><i></i><i></i><b>editor</b></div><div class="body"><h3>Cursor, VS Code, Zed</h3><p>Generate the hero image, the app icons and the demo loop without leaving the code.</p><div class="say"><b>&gt;</b> fill public/ with 6 hero shots for this page</div></div></div>
       <div class="surface"><div class="bar"><i></i><i></i><i></i><b>codex</b></div><div class="body"><h3>Codex and other agents</h3><p>The stdio server runs anywhere uv does, and talks to any ComfyUI on your network.</p><div class="say"><b>&gt;</b> run(preset: "effect-sand-storm", …)</div></div></div>
       <div class="surface"><div class="bar"><i></i><i></i><i></i><b>comfyui</b></div><div class="body"><h3>The ComfyUI canvas</h3><p>A sidebar panel shows the MCP URL, every recipe and its models, and opens any card on the canvas.</p><div class="say"><b>&gt;</b> Open on canvas</div></div></div>
-      <div class="surface"><div class="bar"><i></i><i></i><i></i><b>shell</b></div><div class="body"><h3>Scripts and CI</h3><p>The same tools as commands. Batch a catalogue overnight, or render assets in a build.</p><div class="say"><b>$</b> comfyui-harness run --preset motion-dolly-in image=shot.jpg</div></div></div>
+      <div class="surface"><div class="bar"><i></i><i></i><i></i><b>shell</b></div><div class="body"><h3>Scripts and CI</h3><p>The same tools as commands. Batch a catalogue overnight, or render assets in a build.</p><div class="say"><b>$</b> do-it-comfy run --preset motion-dolly-in image=shot.jpg</div></div></div>
       <a class="surface" href="connect/"><div class="bar"><i></i><i></i><i></i><b>cloud</b></div><div class="body"><h3>Claude, Duet, Grok Bot, Muse</h3><p>Cloud agents reach your GPU through a tunnel, with only the harness let through. The setup page writes every step for you.</p><div class="say"><b>&gt;</b> Connect an agent →</div></div></a>
     </div>
   </div>
@@ -506,15 +506,15 @@ a.surface{color:inherit;text-decoration:none}
       <div class="step">
         <h3>1. Add the node pack to ComfyUI</h3>
         <p>No extra Python packages. Restart ComfyUI after.</p>
-        <div class="term"><button class="copy" data-copy="cd ComfyUI/custom_nodes && git clone https://github.com/saitec/comfyui-harness">Copy</button><pre><b>cd</b> ComfyUI/custom_nodes
-<b>git clone</b> https://github.com/saitec/comfyui-harness</pre></div>
+        <div class="term"><button class="copy" data-copy="cd ComfyUI/custom_nodes && git clone https://github.com/saitec/do-it-comfy">Copy</button><pre><b>cd</b> ComfyUI/custom_nodes
+<b>git clone</b> https://github.com/saitec/do-it-comfy</pre></div>
         <p>Or skip this step and use the stdio server below: it talks to any ComfyUI from outside.</p>
       </div>
       <div class="step">
         <h3>2a. Claude Code</h3>
         <p>The plugin adds the MCP server and the skills.</p>
-        <div class="term"><button class="copy" data-copy="/plugin marketplace add saitec/comfyui-harness">Copy</button><pre><b>/plugin marketplace add</b> saitec/comfyui-harness
-<b>/plugin install</b> comfyui-harness@comfyui-harness</pre></div>
+        <div class="term"><button class="copy" data-copy="/plugin marketplace add saitec/do-it-comfy">Copy</button><pre><b>/plugin marketplace add</b> saitec/do-it-comfy
+<b>/plugin install</b> do-it-comfy@do-it-comfy</pre></div>
       </div>
       <div class="step">
         <h3>2b. Any MCP client, over HTTP</h3>
@@ -524,8 +524,8 @@ a.surface{color:inherit;text-decoration:none}
       <div class="step">
         <h3>2c. Any MCP client, over stdio</h3>
         <p>Reads local files and saves results to disk. Needs <code>uv</code>.</p>
-        <div class="term"><button class="copy" data-copy="uvx --from git+https://github.com/saitec/comfyui-harness comfyui-harness --comfy http://127.0.0.1:8188">Copy</button><pre><b>uvx</b> --from git+https://github.com/saitec/comfyui-harness \
-  comfyui-harness --comfy http://127.0.0.1:8188</pre></div>
+        <div class="term"><button class="copy" data-copy="uvx --from git+https://github.com/saitec/do-it-comfy do-it-comfy --comfy http://127.0.0.1:8188">Copy</button><pre><b>uvx</b> --from git+https://github.com/saitec/do-it-comfy \
+  do-it-comfy --comfy http://127.0.0.1:8188</pre></div>
       </div>
     </div>
   </div>
@@ -533,7 +533,7 @@ a.surface{color:inherit;text-decoration:none}
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Back to top"><span class="eyes" aria-hidden="true"><span class="eye"></span><span class="eye"></span></span><span class="word">harness</span></a>
+    <a class="logo" href="#top" aria-label="Back to top"><span class="eyes" aria-hidden="true"><span class="eye"></span><span class="eye"></span></span><span class="word">do it comfy</span></a>
     <p>MIT licensed. The recipes, presets, sizing rules and every preview picture come from <a href="https://github.com/workingprototype/Fuobe">Fuobe</a> (MIT), resized for this site. Each model has its own licence: read the card before commercial work. Not affiliated with Comfy Org.</p>
   </div>
 </footer>

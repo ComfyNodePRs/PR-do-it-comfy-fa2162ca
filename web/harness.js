@@ -158,15 +158,15 @@ async function render(el) {
 }
 
 app.registerExtension({
-  name: "comfyui-harness.panel",
+  name: "do-it-comfy.panel",
   async setup() {
     const tabs = app.extensionManager?.registerSidebarTab;
     if (!tabs) return; // older frontends: the MCP server works without the panel
     app.extensionManager.registerSidebarTab({
-      id: "comfyui-harness",
+      id: "do-it-comfy",
       icon: "pi pi-eye",
       title: "Harness",
-      tooltip: "Harness for ComfyUI: recipes and the MCP address",
+      tooltip: "Do It Comfy: recipes and the MCP address",
       type: "custom",
       render: (el) => {
         render(el);

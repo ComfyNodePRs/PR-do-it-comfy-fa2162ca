@@ -1,7 +1,7 @@
 ---
 name: short-film
 description: Direct a photoreal multi-clip short film or scripted scene - logline, shot list, consistent characters across shots, one clip per shot, then the clips joined with score and sound. Use when the result is two or more clips, several scenes, or a video over about 10 seconds with recurring characters, including "stitch them into one" briefs; not for creator formats (ugc-video) or motion graphics (motion-design).
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # Short Film

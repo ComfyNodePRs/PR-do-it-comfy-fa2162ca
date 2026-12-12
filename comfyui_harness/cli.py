@@ -1,9 +1,9 @@
-"""comfyui-harness: the MCP server over stdio, for agents that start local servers (Claude Code, Codex, Cursor...).
+"""do-it-comfy: the MCP server over stdio, for agents that start local servers (Claude Code, Codex, Cursor...).
 
-    uvx comfyui-harness                         # stdio MCP, ComfyUI at http://127.0.0.1:8188
-    uvx comfyui-harness --comfy http://gpu-box:8188
-    uvx comfyui-harness find "image to video"    # the tools from a shell
-    uvx comfyui-harness run flux1-schnell-t2i prompt="a red fox in snow" --wait 300 --save ./out
+    uvx do-it-comfy                         # stdio MCP, ComfyUI at http://127.0.0.1:8188
+    uvx do-it-comfy --comfy http://gpu-box:8188
+    uvx do-it-comfy find "image to video"    # the tools from a shell
+    uvx do-it-comfy run flux1-schnell-t2i prompt="a red fox in snow" --wait 300 --save ./out
 """
 
 from __future__ import annotations
@@ -58,7 +58,7 @@ def _value(text: str):
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(prog="comfyui-harness", description="Harness for ComfyUI: GPU-tested recipes for AI agents.")
+    ap = argparse.ArgumentParser(prog="do-it-comfy", description="Do It Comfy: GPU-tested recipes for AI agents.")
     ap.add_argument("--comfy", default=os.environ.get("COMFYUI_URL", DEFAULT_URL), help="ComfyUI address (env COMFYUI_URL)")
     ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = ap.add_subparsers(dest="cmd")

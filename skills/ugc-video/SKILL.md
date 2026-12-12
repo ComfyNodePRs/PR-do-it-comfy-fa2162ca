@@ -1,7 +1,7 @@
 ---
 name: ugc-video
 description: Make finished UGC-style videos in six creator formats - creator review, product-only voice-over, unboxing, wearable try-on, step-by-step tutorial and app or website tour - from a product photo and optionally a creator photo. Use for a UGC video, a creator-style review, a TikTok or Reels ad with a person talking about the product, an unboxing or a try-on; not for scripts alone (youtube-script) or cinematic commercials (short-film).
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # UGC Video

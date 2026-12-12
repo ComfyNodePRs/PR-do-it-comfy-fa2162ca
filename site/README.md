@@ -22,13 +22,13 @@ Source for the animated pages and GIFs, built with the [Stageshow](https://githu
 ```bash
 git clone --depth 1 https://github.com/benjitaylor/skills.git /tmp/skills
 cd /tmp/skills/stageshow && npm install
-cp -r /path/to/comfyui-harness/site/{duet,connect,shots} .
-mkdir -p duet/public && cp -r /path/to/comfyui-harness/docs/duet/img duet/public/img
+cp -r /path/to/do-it-comfy/site/{duet,connect,shots} .
+mkdir -p duet/public && cp -r /path/to/do-it-comfy/docs/duet/img duet/public/img
 ```
 
 ```bash
-OUT=/path/to/comfyui-harness/docs/duet npx vite build duet --config duet/vite.config.ts --emptyOutDir
-OUT=/path/to/comfyui-harness/docs/connect npx vite build connect --config connect/vite.config.ts --emptyOutDir
+OUT=/path/to/do-it-comfy/docs/duet npx vite build duet --config duet/vite.config.ts --emptyOutDir
+OUT=/path/to/do-it-comfy/docs/connect npx vite build connect --config connect/vite.config.ts --emptyOutDir
 ```
 
 `--emptyOutDir` clears the folder, so copy `poster.webp` and `LICENSE-stageshow.txt` back afterwards.
@@ -38,7 +38,7 @@ OUT=/path/to/comfyui-harness/docs/connect npx vite build connect --config connec
 ```bash
 npx vite build shots --config shots/vite.config.ts
 npx vite preview shots --config shots/vite.config.ts --port 4440 &
-node shots/record-gifs.js /path/to/comfyui-harness/docs/stages
+node shots/record-gifs.js /path/to/do-it-comfy/docs/stages
 ```
 
 Needs Playwright with Chromium, and ffmpeg. Each stage plays three times slower while 2× frames are taken twelve

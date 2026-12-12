@@ -1,7 +1,7 @@
 ---
-name: comfyui-harness
-description: Make images, video, sound and 3D on the user's own ComfyUI through the comfyui-harness MCP tools (find, describe, prepare, run, check, presets). Use whenever the user wants something generated or edited locally with open models, or mentions ComfyUI.
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+name: do-it-comfy
+description: Make images, video, sound and 3D on the user's own ComfyUI through the do-it-comfy MCP tools (find, describe, prepare, run, check, presets). Use whenever the user wants something generated or edited locally with open models, or mentions ComfyUI.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # Drive the harness

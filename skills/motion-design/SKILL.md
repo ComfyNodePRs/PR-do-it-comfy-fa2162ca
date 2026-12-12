@@ -1,7 +1,7 @@
 ---
 name: motion-design
 description: Make motion-design reels in five modes - abstract loops, high-energy kinetic graphics, animated typography, animated infographics, and product-only commercials - from a brief, a style reference, product photos or a storyboard, on local video models. Use for a motion-graphics video, kinetic typography, an animated infographic, an abstract loop, or a product reel without people; not for live-action stories (short-film) or editing existing footage.
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # Motion Design

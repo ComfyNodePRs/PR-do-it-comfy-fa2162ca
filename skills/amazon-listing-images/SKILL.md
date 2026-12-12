@@ -1,7 +1,7 @@
 ---
 name: amazon-listing-images
 description: Build a compliant marketplace listing image set from the user's product photo - the main image on pure white, secondary images (lifestyle, benefits, dimensions, in the box, detail) and A+ modules. Use for Amazon, Etsy, eBay or Shopify listing images, "main image", "secondary images" or "A+ content".
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # Marketplace Listing Images

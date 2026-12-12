@@ -16,7 +16,7 @@ const SCENES: Scene[] = [
   { id: 'brief', head: 'Tomorrow, it’s in your brief.', line: 'Your GPU works overnight, and Duet tells you what it made.', Stage: BriefScene, extra: 'install' },
 ]
 
-const INSTALL = 'cd ComfyUI/custom_nodes && git clone https://github.com/saitec/comfyui-harness'
+const INSTALL = 'cd ComfyUI/custom_nodes && git clone https://github.com/saitec/do-it-comfy'
 
 function Install() {
   const [done, setDone] = useState(false)
@@ -69,15 +69,15 @@ function Page() {
   return (
     <>
       <header className="pg-bar">
-        <a className="pg-logo" href="https://github.com/saitec/comfyui-harness">
+        <a className="pg-logo" href="https://github.com/saitec/do-it-comfy">
           <span className="pg-eyes" aria-hidden>
             <i />
             <i />
           </span>
-          harness
+          do it comfy
         </a>
         <span className="pg-bar__mid">inside Claude Duet</span>
-        <a className="pg-key" href="https://github.com/saitec/comfyui-harness">GitHub</a>
+        <a className="pg-key" href="https://github.com/saitec/do-it-comfy">GitHub</a>
         <span className="pg-progress" style={{ transform: `scaleX(${progress})` }} />
       </header>
       <main>

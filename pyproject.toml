@@ -3,9 +3,9 @@ requires = ["hatchling>=1.24"]
 build-backend = "hatchling.build"
 
 [project]
-name = "comfyui-harness"
+name = "do-it-comfy"
 version = "0.1.0"
-description = "Harness for ComfyUI: 284 GPU-tested ComfyUI recipes behind six MCP tools, so AI agents can make images, video, sound and 3D on your GPU."
+description = "Do It Comfy: 284 GPU-tested ComfyUI recipes behind six MCP tools, so AI agents can make images, video, sound and 3D on your GPU."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
@@ -18,18 +18,19 @@ classifiers = [
 ]
 
 [project.urls]
-Repository = "https://github.com/saitec/comfyui-harness"
-Documentation = "https://saitec.github.io/comfyui-harness/"
-"Bug Tracker" = "https://github.com/saitec/comfyui-harness/issues"
+Repository = "https://github.com/saitec/do-it-comfy"
+Documentation = "https://saitec.github.io/do-it-comfy/"
+"Bug Tracker" = "https://github.com/saitec/do-it-comfy/issues"
 
 [project.scripts]
-comfyui-harness = "comfyui_harness.cli:main"
+do-it-comfy = "comfyui_harness.cli:main"
+comfyui-harness = "comfyui_harness.cli:main"  # old name, kept working
 
 # Comfy Registry (comfy node publish)
 [tool.comfy]
 PublisherId = "saitec"
-DisplayName = "Harness for ComfyUI"
-Icon = "https://raw.githubusercontent.com/saitec/comfyui-harness/main/assets/critter.svg"
+DisplayName = "Do It Comfy"
+Icon = "https://raw.githubusercontent.com/saitec/do-it-comfy/main/assets/critter.svg"
 includes = ["recipes", "presets", "web"]
 
 [tool.hatch.build.targets.wheel]

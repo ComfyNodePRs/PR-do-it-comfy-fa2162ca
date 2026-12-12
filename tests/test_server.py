@@ -54,7 +54,7 @@ class Routes(AioHTTPTestCase):
     async def test_mcp_round_trip(self):
         res = await self.rpc("initialize", {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "t"}})
         self.assertEqual(res.status, 200)
-        self.assertEqual((await res.json())["result"]["serverInfo"]["name"], "comfyui-harness")
+        self.assertEqual((await res.json())["result"]["serverInfo"]["name"], "do-it-comfy")
         res = await self.rpc("notifications/initialized", id_=None)
         self.assertEqual(res.status, 202)
         res = await self.rpc("tools/call", {"name": "run", "arguments": {"recipe": "flux1-schnell-t2i", "inputs": {"prompt": "a fox"}, "wait": 10}})

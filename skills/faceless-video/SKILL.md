@@ -1,7 +1,7 @@
 ---
 name: faceless-video
 description: Produce a finished narrated, illustrated video - explainer, channel episode, history or documentary piece, story, or kids video - with a narrator over stylised scenes, music and captions. Use for "a faceless video", a YouTube/TikTok episode with narration over visuals, or a narrated story; not for script-only requests (youtube-script) or an on-screen presenter (narration).
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # Faceless Video

@@ -40,7 +40,7 @@ async def handle(harness: Harness, msg) -> dict | list | None:
             result = {
                 "protocolVersion": asked if asked in PROTOCOL_VERSIONS else PROTOCOL_VERSIONS[0],
                 "capabilities": {"tools": {"listChanged": False}},
-                "serverInfo": {"name": "comfyui-harness", "title": "Harness for ComfyUI", "version": __version__},
+                "serverInfo": {"name": "do-it-comfy", "title": "Do It Comfy", "version": __version__},
                 "instructions": INSTRUCTIONS,
             }
         elif method == "ping":

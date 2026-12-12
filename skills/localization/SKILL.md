@@ -1,7 +1,7 @@
 ---
 name: localization
 description: Localise videos, voice-overs, subtitles and copy into other languages - dub a video in the speaker's own voice with optional lip sync, translate subtitles with their timing, or translate ad copy and in-image text. Use for "dub this video", "the same video in Spanish", translated subtitles, or a voice-over in another language.
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # Translate and Dub

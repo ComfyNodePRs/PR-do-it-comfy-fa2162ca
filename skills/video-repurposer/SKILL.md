@@ -1,7 +1,7 @@
 ---
 name: video-repurposer
 description: Turn one existing video into platform-ready cuts - reframe to new aspect ratios for TikTok, Reels, Shorts, YouTube, LinkedIn or X, cut a long video into short moments, burn in captions, translate or dub - and check each result before delivery. Use when the user supplies a video and wants it adapted ("make this vertical", "cut this into shorts", "add captions"); not for new footage.
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # Video Repurposer

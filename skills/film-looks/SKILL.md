@@ -1,7 +1,7 @@
 ---
 name: film-looks
 description: Write photo prompts that give a picture a film or camera look - night colour film, slide, black and white, tintype, instant film, a movie still, toy and odd cameras, colour grades, light leaks, double exposure - for text-to-image recipes such as MOSS-Image, or as a regrade of an existing photo. Use when the user wants an analogue, vintage, black-and-white, instant-print or lo-fi camera look.
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # Film Looks

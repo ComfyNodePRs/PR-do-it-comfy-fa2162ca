@@ -1,7 +1,7 @@
 ---
 name: youtube-script
 description: Write a complete YouTube script with a full spoken body in one of six genres - business and finance, tech review, commentary or video essay, storytelling or documentary, true crime, explainer and education - plus hook options, timestamps, production cues, a retention map, and a hand-off to narrate or produce it locally. Use for "write the script for my video", a video script, or an outline with hooks.
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # YouTube Script

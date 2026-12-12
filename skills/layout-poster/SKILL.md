@@ -1,7 +1,7 @@
 ---
 name: layout-poster
 description: Plan a poster, ad, flyer, menu or cover as a layout of boxes (headline, product, price, button) with the exact words, and render it with an image recipe that reads box layouts (MOSS-Image) or as positioned words on other text-capable recipes. Use when the words and the subject must land in given places, or the user asks for a layout.
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # Layout Poster
@@ -76,4 +76,4 @@ Adapted from OpenMOSS MOSS-Image, `skills/moss-image-prompt-enhancer/SKILL.md` a
 `references/layout.md` at commit 2b46b1e0e13b5aaec253879e0d006a42564b8b27
 (https://github.com/OpenMOSS/MOSS-Image), via Fuobe's layout-poster skill. Copyright OpenMOSS.
 Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
-Changed: rewritten for Harness for ComfyUI; the agent compiles the layout itself; shortened.
+Changed: rewritten for Do It Comfy; the agent compiles the layout itself; shortened.

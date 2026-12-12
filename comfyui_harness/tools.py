@@ -545,7 +545,7 @@ def _download(dl: Download) -> None:
     part = dl.dest.with_name(dl.dest.name + ".part")
     try:
         dl.dest.parent.mkdir(parents=True, exist_ok=True)
-        req = urllib.request.Request(dl.url, headers={"User-Agent": "comfyui-harness"})
+        req = urllib.request.Request(dl.url, headers={"User-Agent": "do-it-comfy"})
         token = os.environ.get("HF_TOKEN")
         if token and "huggingface.co" in dl.url:
             req.add_header("Authorization", f"Bearer {token}")

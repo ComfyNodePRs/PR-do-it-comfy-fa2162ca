@@ -1,7 +1,7 @@
 ---
 name: video-remix
 description: Remix a reference edit for the user's subject - recreate a short video's cuts, camera motion and soundtrack with the user's own person or product - or restyle and cut the user's own footage to a brief. Use when the user gives a reference video plus subject photos and says "make this edit with me" or "do this trend with my product", or "edit my footage like this".
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # Video Remix

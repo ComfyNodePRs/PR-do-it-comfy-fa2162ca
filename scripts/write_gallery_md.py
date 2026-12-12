@@ -36,7 +36,7 @@ def main() -> None:
     n_pics = sum(1 for _ in (ROOT / "docs/gallery").rglob("*.webp"))
 
     L: list[str] = []
-    L.append('<p align="center"><img src="docs/banner.png" alt="Harness for ComfyUI" width="100%"></p>\n')
+    L.append('<p align="center"><img src="docs/banner.png" alt="Do It Comfy" width="100%"></p>\n')
     L.append("# What you can make\n")
     L.append('<p align="center"><code>(ﾉ◕ヮ◕)ﾉ✧  one picture in, a whole launch out  ✧ヽ(◕ヮ◕ヽ)</code></p>\n')
     L.append(

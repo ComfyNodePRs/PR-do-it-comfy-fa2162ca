@@ -1,7 +1,7 @@
 ---
 name: marketing-cards
 description: Make posters, Meta and Instagram ad creatives and promo cards built around the user's own product photo, with a designed layout, a headline, short copy and a call to action, plus optional animated versions. Use for "make a poster", "an Instagram ad", "a sale banner" or "a promo card" when the user has a product photo; for plain product photos use product-photoshoot.
-compatibility: Needs Harness for ComfyUI (MCP server comfyui-harness) and a ComfyUI with a GPU.
+compatibility: Needs Do It Comfy (MCP server do-it-comfy) and a ComfyUI with a GPU.
 ---
 
 # Marketing Cards

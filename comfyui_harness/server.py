@@ -111,7 +111,7 @@ def setup(prompt_server=None) -> Harness:
         idx = recipes.index()
         return web.json_response(
             {
-                "name": "Harness for ComfyUI",
+                "name": "Do It Comfy",
                 "version": __version__,
                 "mcp": "/harness/mcp",
                 "recipes": len(idx),

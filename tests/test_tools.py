@@ -78,7 +78,7 @@ class Tools(unittest.TestCase):
     def test_protocol(self):
         init = self.rpc("initialize", {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "t"}})
         self.assertEqual(init["result"]["protocolVersion"], "2025-06-18")
-        self.assertEqual(init["result"]["serverInfo"]["name"], "comfyui-harness")
+        self.assertEqual(init["result"]["serverInfo"]["name"], "do-it-comfy")
         self.assertIsNone(asyncio.run(mcp.handle(self.rpc.h, {"jsonrpc": "2.0", "method": "notifications/initialized"})))
         names = [t["name"] for t in self.rpc("tools/list")["result"]["tools"]]
         self.assertEqual(names, ["find", "describe", "prepare", "run", "check", "presets"])

@@ -1,9 +1,9 @@
 {
-  "name": "comfyui-harness",
+  "name": "do-it-comfy",
   "owner": { "name": "saitec" },
   "plugins": [
     {
-      "name": "comfyui-harness",
+      "name": "do-it-comfy",
       "source": "./",
       "description": "Drive your ComfyUI from Claude Code: GPU-tested recipes, presets and creative playbooks."
     }
