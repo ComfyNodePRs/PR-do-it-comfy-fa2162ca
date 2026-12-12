@@ -13,6 +13,9 @@ ComfyUI, under the MIT licence (Copyright (c) 2026 workingprototype and the Fuob
 - `comfyui_harness/tools.py`: `explain_comfy_error` and output collection follow `src/lib/comfy.ts` and
   `src/server/providers/comfyui.ts`.
 - `skills/`: adapted from Fuobe's playbooks (`skills/`).
+- `docs/gallery/` and `GALLERY.md`: Fuobe's preview renders (`public/previews/`, `public/examples/` and the showcase
+  reels in `docs/media/gifs/`), resized to WebP and the clips cut to short loops by `scripts/build_gallery.py`. Fuobe
+  says every preview was rendered locally on ComfyUI, with the open models its cards list.
 
 ## Workflow sources
 

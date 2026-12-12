@@ -1,19 +1,75 @@
 <p align="center"><img src="assets/banner.png" alt="Harness for ComfyUI: a matte black critter with half-lidded cream eyes on Sloosh yellow" width="100%"></p>
 
-# Harness for ComfyUI
+<h1 align="center">Every interface is a harness now.</h1>
 
-**ComfyUI, minus the UI.** Your agent picks a GPU-tested recipe, fills in its inputs and gets the files back. There's no
-graph to wire and no new app to learn.
+<p align="center"><b>Your agent drives ComfyUI.</b> The terminal, the chat window, your editor, the canvas itself:<br>
+wherever your agent lives becomes a full creative studio. Nobody needs one more app.</p>
 
-- **284 recipes**: ComfyUI graphs with named, typed inputs. 187 run straight from their inputs; the rest are listed with
-  what they still need.
+<p align="center">
+<a href="#install"><b>Install</b></a> ·
+<a href="https://saitec.github.io/comfyui-harness/"><b>Docs site</b></a> ·
+<a href="GALLERY.md"><b>Gallery</b></a> ·
+<a href="#the-tools"><b>Tools</b></a> ·
+<a href="skills/"><b>Skills</b></a>
+</p>
+
+<table>
+<tr><td width="50%"><img src="docs/gallery/showcase/motions.webp" alt="Twelve camera motions playing side by side" width="100%"></td><td width="50%"><img src="docs/gallery/showcase/effects.webp" alt="Twelve effects playing side by side" width="100%"></td></tr>
+<tr><td width="50%"><img src="docs/gallery/showcase/apps.webp" alt="Twelve apps showing their results" width="100%"></td><td width="50%"><img src="docs/gallery/showcase/fx.webp" alt="Twelve FX tools: swaps, motion control, green screen, depth" width="100%"></td></tr>
+</table>
+
+Your agent picks a GPU-tested recipe, fills in its inputs and gets the files back. There's no graph to wire, no
+node to find and no new app to learn.
+
+- **284 recipes**: ComfyUI graphs with named, typed inputs. 187 run straight from their inputs; the rest are listed
+  with what they still need.
+- **497 presets**: 108 camera motions, 255 effects and 134 apps, each a tuned prompt on a tested recipe.
 - **6 tools** over MCP: `find`, `describe`, `prepare`, `run`, `check`, `presets`.
-- **497 presets**: 108 camera motions, 255 effects and 134 apps, each with a tuned prompt.
-- **Skills**: creative playbooks (product shoots, UGC ads, thumbnails, short films and more) written for these tools.
+- **23 skills**: creative playbooks (product shoots, UGC ads, thumbnails, short films and more) written for these tools.
 
 It runs inside the ComfyUI you already have, as one node pack with no extra Python packages.
 
+## Your agent is the interface
+
+The harness speaks MCP, so any place an agent works is a front end for ComfyUI. Same tools, same recipes, same
+files on your disk.
+
+| Where you work | What you get | Ask it |
+|---|---|---|
+| **Claude Code** (terminal) | The plugin: MCP server plus 23 creative skills | *"shoot this bottle on marble, four angles"* |
+| **Claude Desktop and other MCP apps** | The stdio server in the app's MCP settings | *"make my logo a 5 s spinning 3D clip"* |
+| **Cursor, VS Code, Zed** | Assets made next to the code that uses them | *"fill public/ with 6 hero shots for this page"* |
+| **Codex and other agents** | The stdio server, talking to any ComfyUI on your network | `run(preset: "effect-sand-storm", …)` |
+| **The ComfyUI canvas** | A sidebar tab: MCP address, every recipe, *Open on canvas* | click a card |
+| **Scripts and CI** | The same tools as shell commands | `comfyui-harness run --preset motion-dolly-in image=shot.jpg` |
+
 <p align="center"><img src="docs/diagrams/harness-flow.svg" alt="An AI agent calls the harness over MCP. The harness reads a recipe card and presets, then sends a filled graph to ComfyUI, which saves the outputs." width="100%"></p>
+
+## What it makes
+
+Every picture here was rendered on ComfyUI by the graphs this repo ships. Ask for any of them by name, and the
+agent turns the name into a call:
+
+```text
+> turn this photo into a 5 s clip, slow dolly in
+  run(preset: "motion-dolly-in", inputs: {image: "photo.jpg", duration: 5})
+```
+
+<table>
+<tr><td align="center" width="25%"><img src="docs/gallery/loops/motion-dolly-in.webp" alt="Dolly In: The camera performs a smooth, steady dolly in toward the subject, gradually tightening the framing" width="100%"><br><b>Dolly In</b><br><sub><code>motion-dolly-in</code></sub></td><td align="center" width="25%"><img src="docs/gallery/loops/motion-crane-up.webp" alt="Crane Up: The camera cranes up smoothly, rising above the subject to reveal the scene from above" width="100%"><br><b>Crane Up</b><br><sub><code>motion-crane-up</code></sub></td><td align="center" width="25%"><img src="docs/gallery/loops/motion-fpv-drone.webp" alt="FPV Drone: Fast FPV drone flight diving and banking through the scene, then racing past the subject" width="100%"><br><b>FPV Drone</b><br><sub><code>motion-fpv-drone</code></sub></td><td align="center" width="25%"><img src="docs/gallery/loops/motion-bullet-time.webp" alt="Bullet Time: Bullet time: the action freezes in mid-air while the camera sweeps around the subject in a fast arc" width="100%"><br><b>Bullet Time</b><br><sub><code>motion-bullet-time</code></sub></td></tr>
+<tr><td align="center" width="25%"><img src="docs/gallery/loops/effect-sand-storm.webp" alt="Sand Storm: A powerful wall of sand sweeps through the scene, swirling dust engulfing the subject as visibility drops" width="100%"><br><b>Sand Storm</b><br><sub><code>effect-sand-storm</code></sub></td><td align="center" width="25%"><img src="docs/gallery/loops/effect-levitation.webp" alt="Levitation: The subject slowly levitates off the ground, floating weightlessly" width="100%"><br><b>Levitation</b><br><sub><code>effect-levitation</code></sub></td><td align="center" width="25%"><img src="docs/gallery/loops/effect-outfit-switch.webp" alt="Outfit Switch: The subject spins and their outfit instantly switches to a completely different look with a flash of light" width="100%"><br><b>Outfit Switch</b><br><sub><code>effect-outfit-switch</code></sub></td><td align="center" width="25%"><img src="docs/gallery/loops/effect-disintegration.webp" alt="Disintegration: The subject disintegrates into thousands of particles of dust that blow away in the wind" width="100%"><br><b>Disintegration</b><br><sub><code>effect-disintegration</code></sub></td></tr>
+<tr><td align="center" width="25%"><img src="docs/gallery/loops/app-relight.webp" alt="Relight: Change the lighting of any photo" width="100%"><br><b>Relight</b><br><sub><code>app-relight</code></sub></td><td align="center" width="25%"><img src="docs/gallery/loops/app-product-360.webp" alt="Product 360: Spin your product on a turntable" width="100%"><br><b>Product 360</b><br><sub><code>app-product-360</code></sub></td><td align="center" width="25%"><img src="docs/gallery/loops/app-3d-figure.webp" alt="3D Figure: You as a collectible figurine, with box" width="100%"><br><b>3D Figure</b><br><sub><code>app-3d-figure</code></sub></td><td align="center" width="25%"><img src="docs/gallery/loops/app-restore-photo.webp" alt="Restore Photo: An old print back sharp and clean, with the same faces" width="100%"><br><b>Restore Photo</b><br><sub><code>app-restore-photo</code></sub></td></tr>
+</table>
+
+**Before and after**: what went in, and what came out.
+
+<table>
+<tr><td align="center" width="50%"><img src="docs/gallery/examples/app-melting-doodle/1/in-image.webp" alt="Melting Doodle, before" width="48%"> <img src="docs/gallery/examples/app-melting-doodle/1/out.webp" alt="Melting Doodle, after" width="48%"><br><b>Melting Doodle</b> <sub><code>app-melting-doodle</code></sub></td><td align="center" width="50%"><img src="docs/gallery/examples/app-comic-book/1/in-image.webp" alt="Comic Book, before" width="48%"> <img src="docs/gallery/examples/app-comic-book/1/out.webp" alt="Comic Book, after" width="48%"><br><b>Comic Book</b> <sub><code>app-comic-book</code></sub></td></tr>
+<tr><td align="center" width="50%"><img src="docs/gallery/examples/effect-act-natural/1/in-image.webp" alt="Act Natural, before" width="48%"> <img src="docs/gallery/examples/effect-act-natural/1/out.webp" alt="Act Natural, after" width="48%"><br><b>Act Natural</b> <sub><code>effect-act-natural</code></sub></td><td align="center" width="50%"><img src="docs/gallery/examples/app-renaissance/1/in-image.webp" alt="Renaissance, before" width="48%"> <img src="docs/gallery/examples/app-renaissance/1/out.webp" alt="Renaissance, after" width="48%"><br><b>Renaissance</b> <sub><code>app-renaissance</code></sub></td></tr>
+</table>
+
+<p align="center"><a href="GALLERY.md"><b>See all of it in the gallery →</b></a><br>
+<sub>500 presets, 316 templates, 30 film looks, 27 FX tools and 193 worked examples: 1607 pictures in all.</sub></p>
 
 ## Why
 
@@ -141,8 +197,8 @@ Browse them all on the [docs site](https://saitec.github.io/comfyui-harness/#rec
 
 ## Licences
 
-The code is MIT. Recipes, presets and the sizing rules come from [Fuobe](https://github.com/workingprototype/Fuobe)
-(MIT): see [NOTICE.md](NOTICE.md). Every model has its own licence, shown on its card. Some limit commercial use, and
+The code is MIT. Recipes, presets, the sizing rules and every gallery picture come from
+[Fuobe](https://github.com/workingprototype/Fuobe) (MIT): see [NOTICE.md](NOTICE.md). Every model has its own licence, shown on its card. Some limit commercial use, and
 MiniMax H3's licence excludes the US, EU, UK and South Korea. This is an independent project, not made or endorsed
 by Comfy Org.
 
@@ -161,3 +217,13 @@ python scripts/import_fuobe.py ../Fuobe --catalog build/catalog.json
 ```
 
 `build/catalog.json` comes from `node scripts/dump_catalog.mjs ../Fuobe build/catalog.json` (needs `esbuild`).
+
+To rebuild the gallery (needs Pillow and ffmpeg), then `GALLERY.md`:
+
+```bash
+python scripts/build_gallery.py ../Fuobe
+```
+
+```bash
+python scripts/write_gallery_md.py
+```

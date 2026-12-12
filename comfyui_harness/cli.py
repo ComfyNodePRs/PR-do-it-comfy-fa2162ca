@@ -72,7 +72,7 @@ def main(argv=None) -> int:
     p = sub.add_parser("prepare", help="what a recipe still needs")
     p.add_argument("recipe")
     r = sub.add_parser("run", help="run a recipe: name=value inputs")
-    r.add_argument("recipe")
+    r.add_argument("recipe", nargs="?", help="recipe id (leave out with --preset)")
     r.add_argument("inputs", nargs="*", help="name=value (values are JSON when they parse)")
     r.add_argument("--preset")
     r.add_argument("--wait", type=float, default=0)
@@ -94,6 +94,13 @@ def main(argv=None) -> int:
     if args.cmd in (None, "serve"):
         asyncio.run(serve_stdio(harness))
         return 0
+
+    if args.cmd == "run":
+        if args.recipe and "=" in args.recipe:     # `run --preset x image=a.jpg`
+            args.inputs.insert(0, args.recipe)
+            args.recipe = None
+        if not args.recipe and not args.preset:
+            ap.error("run needs a recipe id or --preset")
 
     calls = {
         "find": lambda: ("find", {"query": " ".join(args.query) or None, "does": args.does, "max_vram_gb": args.vram}),
